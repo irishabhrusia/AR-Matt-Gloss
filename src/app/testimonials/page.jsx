@@ -201,7 +201,6 @@ export function Testimonials() {
                   key={i}
                   className="tc rvl in"
                   data-t={r.t.join('|')}
-                  style={{ background: r.c }}
                 >
                   <span className="qq">“</span>
                   <div className="st">★★★★★</div>
@@ -220,7 +219,7 @@ export function Testimonials() {
         </div>
       </section>
 
-      <section>
+      <section style={{ background: '#ffffff', padding: '90px 0 100px' }}>
         <div className="w">
           <div className="hd rvl">
             <div>
@@ -239,24 +238,24 @@ export function Testimonials() {
         </div>
       </section>
 
-      <section className="dk" id="contact">
+      <section className="dk" id="contact" style={{ background: '#B0BBC0', color: '#111111' }}>
         <div className="w">
           <div className="qt">
             <div className="rvl">
-              <div className="eb">Free quote</div>
-              <h2>Join our <em>happy clients.</em></h2>
-              <p className="lead">
+              <div className="eb" style={{ color: '#8F6A00' }}>Free quote</div>
+              <h2 style={{ color: '#111111' }}>Join our <em style={{ color: '#8F6A00', fontStyle: 'normal' }}>happy clients.</em></h2>
+              <p className="lead" style={{ color: '#334155' }}>
                 Tell us about your project and we’ll reply with expert advice and a fair, no-obligation quote within 24 hours.
               </p>
-              <div className="ct">
+              <div className="ct" style={{ color: '#111111' }}>
                 <div>
-                  <svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652
+                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ph" /></svg>07309 092376 / 02034 880652
                 </div>
                 <div>
-                  <svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
+                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
                 </div>
                 <div>
-                  <svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
+                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
                 </div>
               </div>
             </div>
