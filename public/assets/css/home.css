@@ -404,14 +404,19 @@ nav>a.on:after,
     right: 24px;
     top: 50%;
     transform: translateY(-62%);
-    font-size: clamp(3rem, 10.6vw, 10rem);
-    line-height: .92;
+    font-size: clamp(2.6rem, 9.5vw, 8.8rem);
+    line-height: .95;
+    letter-spacing: -.03em;
     color: #fff;
     mix-blend-mode: difference;
     pointer-events: none;
     z-index: 2;
     max-width: 1240px;
-    margin: 0 auto
+    margin: 0 auto;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    word-break: normal;
+    white-space: pre-line
 }
 
 .hint {
@@ -2628,6 +2633,13 @@ footer :focus-visible,
     .hero#home {
         height: clamp(600px, 90vh, 760px);
         cursor: auto
+    }
+
+    #home.hero h1,
+    .hero#home h1 {
+        font-size: clamp(2.2rem, 11vw, 3.8rem);
+        line-height: .98;
+        transform: translateY(-56%)
     }
 }
 

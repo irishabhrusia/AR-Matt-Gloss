@@ -24,6 +24,12 @@ export default function AdminDashboard() {
   const [portfolio, setPortfolio] = useState([]);
   const [reviews, setReviews] = useState([]);
 
+  // Local text input buffers for smooth typing (commas, newlines)
+  const [marqueeInput, setMarqueeInput] = useState(null);
+  const [newKeywordInput, setNewKeywordInput] = useState('');
+  const [whyBox1Input, setWhyBox1Input] = useState(null);
+  const [whyBox2Input, setWhyBox2Input] = useState(null);
+
   // Filter states
   const [statusFilter, setStatusFilter] = useState('All');
   const [serviceFilter, setServiceFilter] = useState('All');
@@ -54,7 +60,18 @@ export default function AdminDashboard() {
       ]);
 
       if (resQueries.success) setQueries(resQueries.queries || []);
-      if (resSettings.success) setSettings(resSettings.settings || {});
+      if (resSettings.success) {
+        setSettings(resSettings.settings || {});
+        if (resSettings.settings?.home?.marquee) {
+          setMarqueeInput(resSettings.settings.home.marquee.join(', '));
+        }
+        if (resSettings.settings?.home?.why?.box1Items) {
+          setWhyBox1Input(resSettings.settings.home.why.box1Items.join('\n'));
+        }
+        if (resSettings.settings?.home?.why?.box2Items) {
+          setWhyBox2Input(resSettings.settings.home.why.box2Items.join('\n'));
+        }
+      }
       if (resServices.success) setServices(resServices.services || []);
       if (resPortfolio.success) setPortfolio(resPortfolio.portfolio || []);
       if (resReviews.success) setReviews(resReviews.reviews || []);
@@ -1562,14 +1579,34 @@ export default function AdminDashboard() {
                       <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Main Headline *</label>
                       <input
                         type="text"
-                        value={settings?.hero?.headline || ''}
+                        value={settings?.hero?.headline ?? 'Make your walls unforgettable.'}
                         onChange={(e) => updateSettingField('hero', 'headline', e.target.value)}
                         placeholder="Make your walls unforgettable."
                         style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.88rem', fontWeight: 700 }}
                       />
-                      <p style={{ margin: '8px 0 0', fontSize: '0.78rem', color: '#64748b' }}>
-                        The main headline displayed on the homepage interactive paint canvas.
-                      </p>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '8px', flexWrap: 'wrap', gap: '8px' }}>
+                        <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                          Original text: <strong style={{ color: '#0f172a' }}>Make your walls unforgettable.</strong>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            updateSettingField('hero', 'headline', 'Make your walls unforgettable.');
+                          }}
+                          style={{
+                            background: '#f1f5f9',
+                            border: '1px solid #cbd5e1',
+                            borderRadius: '6px',
+                            padding: '4px 10px',
+                            fontSize: '0.74rem',
+                            fontWeight: 700,
+                            color: '#0f172a',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          ↺ Restore Original Headline
+                        </button>
+                      </div>
                     </div>
                   </div>
                 )}
@@ -1583,21 +1620,113 @@ export default function AdminDashboard() {
                     </div>
 
                     <div>
-                      <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Ticker Keywords (comma-separated)</label>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                        <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>
+                          Ticker Keywords (comma-separated: type comma &apos;,&apos; to add words)
+                        </label>
+                        <span style={{ fontSize: '0.72rem', color: '#16a34a', fontWeight: 700 }}>
+                          ✓ Live Typing Enabled
+                        </span>
+                      </div>
                       <textarea
                         rows={2}
-                        value={(settings?.home?.marquee || ['Interior', 'Exterior', 'Limewash', 'Wallpaper', 'Feature walls', 'Spray painting']).join(', ')}
-                        onChange={(e) => updateHomeMarquee(e.target.value.split(',').map((x) => x.trim()).filter(Boolean))}
-                        style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.86rem' }}
+                        value={
+                          marqueeInput !== null
+                            ? marqueeInput
+                            : (settings?.home?.marquee || ['Interior', 'Exterior', 'Limewash', 'Wallpaper', 'Feature walls', 'Spray painting']).join(', ')
+                        }
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setMarqueeInput(val);
+                          const items = val.split(',').map((x) => x.trim()).filter(Boolean);
+                          updateHomeMarquee(items);
+                        }}
+                        style={{ width: '100%', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.86rem', lineHeight: '1.5' }}
                         placeholder="Interior, Exterior, Limewash, Wallpaper, Feature walls, Spray painting"
                       />
                     </div>
+
+                    {/* Quick Add Word Input Form */}
+                    <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                      <input
+                        type="text"
+                        value={newKeywordInput}
+                        onChange={(e) => setNewKeywordInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            if (newKeywordInput.trim()) {
+                              const current = settings?.home?.marquee || ['Interior', 'Exterior', 'Limewash', 'Wallpaper', 'Feature walls', 'Spray painting'];
+                              const next = [...current, newKeywordInput.trim()];
+                              updateHomeMarquee(next);
+                              setMarqueeInput(next.join(', '));
+                              setNewKeywordInput('');
+                            }
+                          }
+                        }}
+                        placeholder="+ Type word and click Add or press Enter"
+                        style={{ flex: 1, padding: '7px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', background: '#f8fafc', fontSize: '0.82rem' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (newKeywordInput.trim()) {
+                            const current = settings?.home?.marquee || ['Interior', 'Exterior', 'Limewash', 'Wallpaper', 'Feature walls', 'Spray painting'];
+                            const next = [...current, newKeywordInput.trim()];
+                            updateHomeMarquee(next);
+                            setMarqueeInput(next.join(', '));
+                            setNewKeywordInput('');
+                          }
+                        }}
+                        style={{ padding: '7px 14px', borderRadius: '6px', background: '#0f172a', color: '#ffffff', border: 'none', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        + Add Word
+                      </button>
+                    </div>
+
+                    {/* Active Chips with Delete × */}
                     <div>
-                      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '6px' }}>Current Keywords Active in Ticker:</div>
+                      <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b', marginBottom: '6px' }}>Current Keywords Active in Ticker (Click ✕ to remove):</div>
                       <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                         {(settings?.home?.marquee || ['Interior', 'Exterior', 'Limewash', 'Wallpaper', 'Feature walls', 'Spray painting']).map((kw, idx) => (
-                          <span key={idx} style={{ background: '#fef3c7', color: '#92400e', padding: '4px 10px', borderRadius: '14px', fontSize: '0.76rem', fontWeight: 700, border: '1px solid #fde68a' }}>
-                            • {kw}
+                          <span
+                            key={idx}
+                            style={{
+                              background: '#fef3c7',
+                              color: '#92400e',
+                              padding: '4px 10px',
+                              borderRadius: '14px',
+                              fontSize: '0.76rem',
+                              fontWeight: 700,
+                              border: '1px solid #fde68a',
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: '6px',
+                            }}
+                          >
+                            <span>• {kw}</span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const current = settings?.home?.marquee || ['Interior', 'Exterior', 'Limewash', 'Wallpaper', 'Feature walls', 'Spray painting'];
+                                const next = current.filter((_, i) => i !== idx);
+                                updateHomeMarquee(next);
+                                setMarqueeInput(next.join(', '));
+                              }}
+                              style={{
+                                background: 'none',
+                                border: 'none',
+                                color: '#b45309',
+                                cursor: 'pointer',
+                                padding: 0,
+                                fontSize: '0.76rem',
+                                fontWeight: 800,
+                                lineHeight: 1,
+                              }}
+                              title={`Remove "${kw}"`}
+                            >
+                              ✕
+                            </button>
                           </span>
                         ))}
                       </div>
@@ -1856,13 +1985,27 @@ export default function AdminDashboard() {
                           <label style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', marginTop: '6px', display: 'block' }}>Items (one per line):</label>
                           <textarea
                             rows={4}
-                            value={(settings?.home?.why?.box1Items || [
-                              'Interior painting (walls, ceilings, woodwork)',
-                              'Exterior painting (houses, sheds, fences, roof tiles)',
-                              'Limewash, wallpaper, feature walls',
-                              'Surface preparation & repair',
-                            ]).join('\n')}
-                            onChange={(e) => updateHomeWhyList('box1Items', e.target.value.split('\n').map((x) => x.trim()).filter(Boolean))}
+                            value={
+                              whyBox1Input !== null
+                                ? whyBox1Input
+                                : (settings?.home?.why?.box1Items || [
+                                    'Interior painting (walls, ceilings, woodwork)',
+                                    'Exterior painting (houses, sheds, fences, roof tiles)',
+                                    'Limewash, wallpaper, feature walls',
+                                    'Surface preparation & repair',
+                                  ]).join('\n')
+                            }
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setWhyBox1Input(val);
+                              updateHomeWhyList(
+                                'box1Items',
+                                val
+                                  .split('\n')
+                                  .map((x) => x.trim())
+                                  .filter(Boolean)
+                              );
+                            }}
                             style={{ width: '100%', marginTop: '4px', padding: '8px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.8rem', lineHeight: '1.4' }}
                           />
                         </div>
@@ -1878,13 +2021,27 @@ export default function AdminDashboard() {
                           <label style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', marginTop: '6px', display: 'block' }}>Items (one per line):</label>
                           <textarea
                             rows={4}
-                            value={(settings?.home?.why?.box2Items || [
-                              'Professional and certified painters',
-                              'High-quality materials and finishes',
-                              'Fully insured and licensed',
-                              'Clean and tidy. Satisfaction guaranteed',
-                            ]).join('\n')}
-                            onChange={(e) => updateHomeWhyList('box2Items', e.target.value.split('\n').map((x) => x.trim()).filter(Boolean))}
+                            value={
+                              whyBox2Input !== null
+                                ? whyBox2Input
+                                : (settings?.home?.why?.box2Items || [
+                                    'Professional and certified painters',
+                                    'High-quality materials and finishes',
+                                    'Fully insured and licensed',
+                                    'Clean and tidy. Satisfaction guaranteed',
+                                  ]).join('\n')
+                            }
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setWhyBox2Input(val);
+                              updateHomeWhyList(
+                                'box2Items',
+                                val
+                                  .split('\n')
+                                  .map((x) => x.trim())
+                                  .filter(Boolean)
+                              );
+                            }}
                             style={{ width: '100%', marginTop: '4px', padding: '8px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.8rem', lineHeight: '1.4' }}
                           />
                         </div>
