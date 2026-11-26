@@ -14,6 +14,7 @@ export default function AdminDashboard() {
   const previewContainerRef = useRef(null);
   const [previewDevice, setPreviewDevice] = useState('desktop');
   const [previewScale, setPreviewScale] = useState(0.48);
+  const [previewHeight, setPreviewHeight] = useState(420);
   const [iframeKey, setIframeKey] = useState(0);
 
   // Data states
@@ -74,20 +75,31 @@ export default function AdminDashboard() {
       if (previewContainerRef.current) {
         const cw = previewContainerRef.current.clientWidth;
         if (cw > 0 && previewDevice === 'desktop') {
-          setPreviewScale(Math.min(cw / 1200, 0.65));
+          // Exactly scale 1240px to fit 100% of container width cw with no dead right space
+          setPreviewScale(cw / 1240);
         } else {
           setPreviewScale(1);
         }
       }
     };
     computeScale();
-    const t = setTimeout(computeScale, 250);
+    const t1 = setTimeout(computeScale, 150);
+    const t2 = setTimeout(computeScale, 450);
     window.addEventListener('resize', computeScale);
+
+    let observer = null;
+    if (typeof ResizeObserver !== 'undefined' && previewContainerRef.current) {
+      observer = new ResizeObserver(() => computeScale());
+      observer.observe(previewContainerRef.current);
+    }
+
     return () => {
-      clearTimeout(t);
+      clearTimeout(t1);
+      clearTimeout(t2);
       window.removeEventListener('resize', computeScale);
+      if (observer) observer.disconnect();
     };
-  }, [previewDevice, activeTab]);
+  }, [previewDevice, activeTab, previewHeight]);
 
   // Sync settings to live iframe in real time
   useEffect(() => {
@@ -1531,7 +1543,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Split Screen Layout: Left Form Controls, Right Live Browser Preview */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1.15fr 1fr', gap: '24px', alignItems: 'start' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
 
               {/* LEFT SIDE: Section Form Editors */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -2294,7 +2306,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* RIGHT SIDE: 1:1 Real Website Live Preview Mockup Frame */}
-              <div style={{ position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 }}>
 
                 {/* Mockup Toolbar Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
@@ -2345,6 +2357,46 @@ export default function AdminDashboard() {
                       </button>
                     </div>
 
+                    {/* Height Presets Toggle */}
+                    <div style={{ display: 'flex', background: '#e2e8f0', padding: '2px', borderRadius: '8px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewHeight(420)}
+                        title="Compact View (420px)"
+                        style={{
+                          padding: '4px 8px',
+                          borderRadius: '6px',
+                          border: 'none',
+                          background: previewHeight === 420 ? '#ffffff' : 'transparent',
+                          color: previewHeight === 420 ? '#0f172a' : '#64748b',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          boxShadow: previewHeight === 420 ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+                        }}
+                      >
+                        Compact
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPreviewHeight(560)}
+                        title="Large View (560px)"
+                        style={{
+                          padding: '4px 8px',
+                          borderRadius: '6px',
+                          border: 'none',
+                          background: previewHeight === 560 ? '#ffffff' : 'transparent',
+                          color: previewHeight === 560 ? '#0f172a' : '#64748b',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          boxShadow: previewHeight === 560 ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+                        }}
+                      >
+                        Large
+                      </button>
+                    </div>
+
                     <button
                       type="button"
                       onClick={() => setIframeKey((k) => k + 1)}
@@ -2388,12 +2440,12 @@ export default function AdminDashboard() {
                     style={{
                       position: 'relative',
                       width: '100%',
-                      height: '700px',
+                      height: `${previewHeight}px`,
                       overflow: 'hidden',
                       background: previewDevice === 'desktop' ? '#ffffff' : '#0f172a',
-                      display: 'flex',
+                      display: previewDevice === 'desktop' ? 'block' : 'flex',
                       justifyContent: 'center',
-                      alignItems: previewDevice === 'desktop' ? 'flex-start' : 'center',
+                      alignItems: 'center',
                     }}
                   >
                     {previewDevice === 'desktop' ? (
@@ -2404,16 +2456,45 @@ export default function AdminDashboard() {
                         onLoad={handleIframeLoad}
                         title="Live Website Desktop Preview"
                         style={{
+                          position: 'absolute',
+                          top: 0,
+                          left: 0,
                           width: '1240px',
-                          height: `${700 / (previewScale || 0.48)}px`,
+                          height: `${Math.round(previewHeight / (previewScale || 0.4))}px`,
                           border: 'none',
-                          transform: `scale(${previewScale || 0.48})`,
+                          transform: `scale(${previewScale || 0.4})`,
                           transformOrigin: 'top left',
                           background: '#ffffff',
                         }}
                       />
                     ) : (
-                      <div style={{ width: '375px', height: '650px', borderRadius: '36px', overflow: 'hidden', border: '8px solid #334155', boxShadow: '0 20px 50px rgba(0,0,0,0.5)', background: '#ffffff', position: 'relative' }}>
+                      <div
+                        style={{
+                          width: '230px',
+                          height: `${Math.min(previewHeight - 20, 380)}px`,
+                          boxSizing: 'border-box',
+                          borderRadius: '26px',
+                          overflow: 'hidden',
+                          border: '7px solid #334155',
+                          boxShadow: '0 16px 40px rgba(0,0,0,0.5)',
+                          background: '#ffffff',
+                          position: 'relative',
+                        }}
+                      >
+                        {/* Notch */}
+                        <div
+                          style={{
+                            position: 'absolute',
+                            top: '4px',
+                            left: '50%',
+                            transform: 'translateX(-50%)',
+                            width: '38px',
+                            height: '3px',
+                            background: '#334155',
+                            borderRadius: '3px',
+                            zIndex: 10,
+                          }}
+                        />
                         <iframe
                           key={iframeKey}
                           ref={iframeRef}
@@ -2421,9 +2502,11 @@ export default function AdminDashboard() {
                           onLoad={handleIframeLoad}
                           title="Live Website Mobile Preview"
                           style={{
-                            width: '100%',
-                            height: '100%',
+                            width: '375px',
+                            height: `${Math.round((Math.min(previewHeight - 20, 380) - 14) / (216 / 375))}px`,
                             border: 'none',
+                            transform: `scale(${216 / 375})`,
+                            transformOrigin: 'top left',
                             background: '#ffffff',
                           }}
                         />
