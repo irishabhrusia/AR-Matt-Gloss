@@ -2,8 +2,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ImageUploadField from '@/components/ImageUploadField';
+import AdminLogin from '@/components/AdminLogin';
 
 export default function AdminDashboard() {
+  // Authentication states
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [authChecking, setAuthChecking] = useState(true);
+  const [adminUser, setAdminUser] = useState('admin');
+
   const [activeTab, setActiveTab] = useState('dashboard');
   const [aboutSubTab, setAboutSubTab] = useState('banner');
   const [homeSubTab, setHomeSubTab] = useState('all');
@@ -82,8 +88,36 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch (err) {
+      console.error('Logout error:', err);
+    } finally {
+      setIsAuthenticated(false);
+    }
+  };
+
   useEffect(() => {
-    fetchAllData();
+    const checkAuth = async () => {
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (data.authenticated) {
+          setIsAuthenticated(true);
+          setAdminUser(data.user || 'admin');
+          fetchAllData();
+        } else {
+          setIsAuthenticated(false);
+        }
+      } catch (err) {
+        console.error('Error verifying admin session:', err);
+        setIsAuthenticated(false);
+      } finally {
+        setAuthChecking(false);
+      }
+    };
+    checkAuth();
   }, []);
 
   // Compute scale for live preview iframe
@@ -554,6 +588,61 @@ export default function AdminDashboard() {
     { id: 'settings', label: 'Site Settings & Media' },
   ];
 
+  if (authChecking) {
+    return (
+      <div
+        style={{
+          height: '100vh',
+          width: '100vw',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'radial-gradient(ellipse at 50% 25%, #183329 0%, #0d1a15 60%, #060c0a 100%)',
+          color: '#ffffff',
+          fontFamily: "'Poppins', system-ui, sans-serif",
+        }}
+      >
+        <div
+          style={{
+            width: '54px',
+            height: '54px',
+            borderRadius: '16px',
+            background: 'linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #b45309 100%)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontWeight: 900,
+            fontSize: '1.4rem',
+            color: '#ffffff',
+            boxShadow: '0 8px 24px rgba(217, 119, 6, 0.4)',
+            marginBottom: '18px',
+          }}
+        >
+          AR
+        </div>
+        <div style={{ fontSize: '1rem', fontWeight: 700, color: '#fef3c7', letterSpacing: '0.02em' }}>
+          Verifying administrator credentials...
+        </div>
+        <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '6px' }}>
+          AR Matt &amp; Gloss Decorators Portal
+        </div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <AdminLogin
+        onLoginSuccess={(user) => {
+          setIsAuthenticated(true);
+          setAdminUser(user || 'admin');
+          fetchAllData();
+        }}
+      />
+    );
+  }
+
   return (
     <div style={{ display: 'flex', height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#f8fafc', color: '#1e293b', fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}>
 
@@ -695,6 +784,30 @@ export default function AdminDashboard() {
               ADMIN
             </span>
           </div>
+
+          <button
+            type="button"
+            onClick={handleLogout}
+            style={{
+              width: '100%',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '6px',
+              padding: '8px 12px',
+              borderRadius: '8px',
+              background: '#fef2f2',
+              border: '1px solid #fecaca',
+              color: '#b91c1c',
+              fontSize: '0.78rem',
+              fontWeight: 700,
+              cursor: 'pointer',
+              transition: 'all 0.15s ease',
+            }}
+          >
+            <span>Sign Out Admin</span>
+            <span>↪</span>
+          </button>
         </div>
       </aside>
 
@@ -740,6 +853,28 @@ export default function AdminDashboard() {
             >
               View Live Site ↗
             </Link>
+            <button
+              type="button"
+              onClick={handleLogout}
+              title="Sign Out of Admin"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '8px 14px',
+                borderRadius: '8px',
+                border: '1px solid #fecaca',
+                background: '#fef2f2',
+                color: '#b91c1c',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'all 0.15s ease',
+              }}
+            >
+              <span>Logout</span>
+              <span>↪</span>
+            </button>
           </div>
         </header>
 
