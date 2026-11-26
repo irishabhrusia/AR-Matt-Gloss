@@ -11,7 +11,6 @@ export default function AdminDashboard() {
   const [adminUser, setAdminUser] = useState('admin');
 
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [aboutSubTab, setAboutSubTab] = useState('banner');
   const [homeSubTab, setHomeSubTab] = useState('all');
   const [loading, setLoading] = useState(true);
 
@@ -583,7 +582,6 @@ export default function AdminDashboard() {
 
   const pageNavItems = [
     { id: 'home', label: 'Home Section', live: true },
-    { id: 'about', label: 'About Us Editor', live: true },
     { id: 'footer', label: 'Footer Manager' },
     { id: 'settings', label: 'Site Settings & Media' },
   ];
@@ -827,7 +825,6 @@ export default function AdminDashboard() {
               {activeTab === 'portfolio' && 'Portfolio & Projects Manager'}
               {activeTab === 'reviews' && 'Customer Reviews & Testimonials'}
               {(activeTab === 'home' || activeTab === 'hero') && 'Home Page Manager'}
-              {activeTab === 'about' && 'About Us Content Editor'}
               {activeTab === 'footer' && 'Dynamic Footer Manager'}
               {activeTab === 'settings' && 'Global Site Settings & Contact'}
             </h1>
@@ -959,12 +956,6 @@ export default function AdminDashboard() {
                 style={{ padding: '7px 14px', borderRadius: '8px', background: '#fff1f2', color: '#be123c', border: '1px solid #fecdd3', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
               >
                 🏠 Edit Home Section
-              </button>
-              <button
-                onClick={() => setActiveTab('about')}
-                style={{ padding: '7px 14px', borderRadius: '8px', background: '#f0f9ff', color: '#0369a1', border: '1px solid #bae6fd', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
-              >
-                ℹ️ Edit About Us
               </button>
             </div>
 
@@ -2651,271 +2642,6 @@ export default function AdminDashboard() {
                   💾 Save &amp; Publish Home Page
                 </button>
 
-              </div>
-
-            </div>
-
-          </div>
-        )}
-
-        {/* ========================================================= */}
-        {/* TAB 7: ABOUT US CONTENT EDITOR (SUB-TABS & SPLIT SCREEN)  */}
-        {/* ========================================================= */}
-        {activeTab === 'about' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
-
-            {/* Top Action Ribbon */}
-            <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <button
-                  onClick={() => setActiveTab('dashboard')}
-                  style={{ background: 'none', border: 'none', color: '#64748b', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
-                >
-                  ← Back to Dashboard
-                </button>
-                <div style={{ height: '18px', width: '1px', background: '#e2e8f0' }}></div>
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>About Us Content Editor</h3>
-                <span style={{ background: '#dcfce7', color: '#15803d', fontSize: '0.72rem', fontWeight: 800, padding: '3px 8px', borderRadius: '12px' }}>
-                  ● Live on Site
-                </span>
-              </div>
-              <button
-                onClick={() => handleSaveSettings('About Section')}
-                style={{ padding: '9px 20px', borderRadius: '8px', background: '#f59e0b', color: '#ffffff', border: 'none', fontSize: '0.85rem', fontWeight: 800, cursor: 'pointer', boxShadow: '0 4px 12px rgba(245, 158, 11, 0.3)' }}
-              >
-                🌐 Update Live Site
-              </button>
-            </div>
-
-            {/* Sub-Tabs (Matching Reference Video About Us Pills) */}
-            <div style={{ display: 'flex', gap: '10px', background: '#ffffff', padding: '8px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-              {[
-                { id: 'banner', label: '🖼️ Hero Banner' },
-                { id: 'stats', label: '📊 Stats Counters' },
-                { id: 'story', label: '📖 Our Story & Craft' },
-                { id: 'values', label: '✨ Core Values' },
-              ].map((st) => (
-                <button
-                  key={st.id}
-                  onClick={() => setAboutSubTab(st.id)}
-                  style={{
-                    padding: '8px 16px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    background: aboutSubTab === st.id ? '#fef3c7' : 'transparent',
-                    color: aboutSubTab === st.id ? '#92400e' : '#475569',
-                    fontSize: '0.84rem',
-                    fontWeight: aboutSubTab === st.id ? 800 : 600,
-                    cursor: 'pointer',
-                  }}
-                >
-                  {st.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Split Screen Layout */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 1.05fr', gap: '24px', alignItems: 'start' }}>
-
-              {/* Left Form Controls */}
-              <div style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-
-                {aboutSubTab === 'banner' && (
-                  <>
-                    <h4 style={{ margin: '0 0 4px', fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>HERO HEADER BANNER</h4>
-                    <div>
-                      <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Top Tagline</label>
-                      <input
-                        type="text"
-                        value={settings?.about?.tagline || ''}
-                        onChange={(e) => updateSettingField('about', 'tagline', e.target.value)}
-                        style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
-                      />
-                    </div>
-                    <div>
-                      <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Main Heading *</label>
-                      <input
-                        type="text"
-                        value={settings?.about?.headline || ''}
-                        onChange={(e) => updateSettingField('about', 'headline', e.target.value)}
-                        style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.88rem', fontWeight: 700 }}
-                      />
-                    </div>
-                    <div>
-                      <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Subtitle / Mission Statement</label>
-                      <textarea
-                        rows={3}
-                        value={settings?.about?.subtitle || ''}
-                        onChange={(e) => updateSettingField('about', 'subtitle', e.target.value)}
-                        style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.86rem', resize: 'vertical' }}
-                      />
-                    </div>
-                    <ImageUploadField
-                      label="Banner Background Photo"
-                      value={settings?.about?.bgImage || ''}
-                      onChange={(url) => updateSettingField('about', 'bgImage', url)}
-                      helperText="Click to upload banner image directly from your device"
-                    />
-                  </>
-                )}
-
-                {aboutSubTab === 'stats' && (
-                  <>
-                    <h4 style={{ margin: '0 0 4px', fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>NUMERICAL PROOF COUNTERS</h4>
-                    {(settings?.about?.stats || []).map((st, idx) => (
-                      <div key={idx} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 2fr', gap: '10px', alignItems: 'center' }}>
-                        <input
-                          type="text"
-                          value={st.number}
-                          placeholder="Number"
-                          onChange={(e) => {
-                            const copy = [...(settings?.about?.stats || [])];
-                            copy[idx].number = e.target.value;
-                            updateSettingField('about', 'stats', copy);
-                          }}
-                          style={{ padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 700 }}
-                        />
-                        <input
-                          type="text"
-                          value={st.suffix}
-                          placeholder="Suffix (+)"
-                          onChange={(e) => {
-                            const copy = [...(settings?.about?.stats || [])];
-                            copy[idx].suffix = e.target.value;
-                            updateSettingField('about', 'stats', copy);
-                          }}
-                          style={{ padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                        />
-                        <input
-                          type="text"
-                          value={st.label}
-                          placeholder="Metric Label"
-                          onChange={(e) => {
-                            const copy = [...(settings?.about?.stats || [])];
-                            copy[idx].label = e.target.value;
-                            updateSettingField('about', 'stats', copy);
-                          }}
-                          style={{ padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                        />
-                      </div>
-                    ))}
-                  </>
-                )}
-
-                {aboutSubTab === 'story' && (
-                  <>
-                    <h4 style={{ margin: '0 0 4px', fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>OUR STORY &amp; HERITAGE</h4>
-                    <div>
-                      <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Story Title</label>
-                      <input
-                        type="text"
-                        value={settings?.about?.storyTitle || ''}
-                        onChange={(e) => updateSettingField('about', 'storyTitle', e.target.value)}
-                        style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.88rem', fontWeight: 700 }}
-                      />
-                    </div>
-                    <div>
-                      <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Full Story Paragraph</label>
-                      <textarea
-                        rows={6}
-                        value={settings?.about?.storyText || ''}
-                        onChange={(e) => updateSettingField('about', 'storyText', e.target.value)}
-                        style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.86rem', resize: 'vertical', lineHeight: '1.6' }}
-                      />
-                    </div>
-                  </>
-                )}
-
-                {aboutSubTab === 'values' && (
-                  <>
-                    <h4 style={{ margin: '0 0 4px', fontSize: '1rem', fontWeight: 800, color: '#0f172a' }}>CORE WORK VALUES</h4>
-                    {(settings?.about?.values || []).map((val, idx) => (
-                      <div key={idx} style={{ padding: '12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        <div style={{ display: 'flex', gap: '8px' }}>
-                          <input
-                            type="text"
-                            value={val.icon}
-                            style={{ width: '50px', textAlign: 'center', padding: '6px', borderRadius: '6px', border: '1px solid #cbd5e1' }}
-                            onChange={(e) => {
-                              const copy = [...(settings?.about?.values || [])];
-                              copy[idx].icon = e.target.value;
-                              updateSettingField('about', 'values', copy);
-                            }}
-                          />
-                          <input
-                            type="text"
-                            value={val.title}
-                            placeholder="Value Title"
-                            style={{ flex: 1, padding: '6px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontWeight: 700 }}
-                            onChange={(e) => {
-                              const copy = [...(settings?.about?.values || [])];
-                              copy[idx].title = e.target.value;
-                              updateSettingField('about', 'values', copy);
-                            }}
-                          />
-                        </div>
-                        <input
-                          type="text"
-                          value={val.desc}
-                          placeholder="Description"
-                          style={{ padding: '6px 10px', borderRadius: '6px', border: '1px solid #cbd5e1', fontSize: '0.82rem' }}
-                          onChange={(e) => {
-                            const copy = [...(settings?.about?.values || [])];
-                            copy[idx].desc = e.target.value;
-                            updateSettingField('about', 'values', copy);
-                          }}
-                        />
-                      </div>
-                    ))}
-                  </>
-                )}
-
-              </div>
-
-              {/* Right Mockup Preview Frame */}
-              <div style={{ position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div style={{ background: '#0f172a', borderRadius: '16px', overflow: 'hidden', boxShadow: '0 14px 40px rgba(0,0,0,0.25)', border: '1px solid #334155' }}>
-                  <div style={{ background: '#1e293b', padding: '10px 16px', display: 'flex', alignItems: 'center', gap: '12px', borderBottom: '1px solid #334155' }}>
-                    <div style={{ display: 'flex', gap: '6px' }}>
-                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444' }}></span>
-                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b' }}></span>
-                      <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981' }}></span>
-                    </div>
-                    <div style={{ flex: 1, background: '#0f172a', borderRadius: '6px', padding: '4px 10px', fontSize: '0.72rem', color: '#94a3b8' }}>
-                      🔒 https://ar-mattandgloss-decorators.com/#why
-                    </div>
-                    <span style={{ fontSize: '0.68rem', color: '#64748b', fontWeight: 700 }}>LIVE SYNC</span>
-                  </div>
-
-                  <div style={{ background: '#ffffff', padding: '28px 24px', color: '#0f172a' }}>
-                    <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase' }}>
-                      {settings?.about?.tagline || 'WHO WE ARE'}
-                    </div>
-                    <h3 style={{ margin: '4px 0 10px', fontSize: '1.3rem', fontWeight: 900 }}>
-                      {settings?.about?.headline || 'Quality you can see.'}
-                    </h3>
-                    <p style={{ margin: '0 0 18px', color: '#475569', fontSize: '0.84rem', lineHeight: '1.6' }}>
-                      {settings?.about?.subtitle || 'Passionate painters and decorators.'}
-                    </p>
-
-                    {/* Stats bar */}
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px', background: '#f8fafc', padding: '12px', borderRadius: '8px', textAlign: 'center' }}>
-                      {(settings?.about?.stats || []).map((s, i) => (
-                        <div key={i}>
-                          <div style={{ fontSize: '1.1rem', fontWeight: 900, color: '#0f172a' }}>{s.number}{s.suffix}</div>
-                          <div style={{ fontSize: '0.68rem', color: '#64748b' }}>{s.label}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => handleSaveSettings('About Section')}
-                  style={{ width: '100%', padding: '12px', borderRadius: '10px', background: '#f59e0b', color: '#ffffff', fontWeight: 800, border: 'none', cursor: 'pointer', fontSize: '0.9rem', boxShadow: '0 4px 12px rgba(245, 158, 11, 0.25)' }}
-                >
-                  💾 Save &amp; Publish About Us Content
-                </button>
               </div>
 
             </div>

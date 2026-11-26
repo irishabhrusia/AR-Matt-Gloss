@@ -202,7 +202,7 @@ export function Testimonials() {
                   className="tc rvl in"
                   data-t={r.t.join('|')}
                 >
-                  <span className="qq">“</span>
+                  <span className="qq">““</span>
                   <div className="st">★★★★★</div>
                   <blockquote>“{r.q}”</blockquote>
                   <div className="who">
@@ -223,7 +223,7 @@ export function Testimonials() {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">Where our clients are</div>
+              <div className="eb">WHERE OUR CLIENTS ARE</div>
               <h2>Trusted across London and Surrey.</h2>
             </div>
             <p className="lead">
