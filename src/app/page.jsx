@@ -229,6 +229,21 @@ export function Home() {
       email: 'contact@ar-mattandgloss-decorators.com',
       address: '23 Church Road, Richmond, Surrey TW9 2QA',
     },
+    faqsTitle: 'FAQs',
+    faqs: [
+      {
+        q: 'Which areas do you cover?',
+        a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.',
+      },
+      {
+        q: 'Are you insured and licensed?',
+        a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.',
+      },
+      {
+        q: 'Do you offer colour advice?',
+        a: 'Yes. Free colour consultations come with every quote.',
+      },
+    ],
   });
   const [aboutData, setAboutData] = useState(null);
   const [servicesList, setServicesList] = useState(SERVICES);
@@ -253,6 +268,8 @@ export function Home() {
               process: { ...prev.process, ...(j.settings.home.process || {}) },
               testimonialsIntro: { ...prev.testimonialsIntro, ...(j.settings.home.testimonialsIntro || {}) },
               contactIntro: { ...prev.contactIntro, ...(j.settings.home.contactIntro || {}) },
+              faqsTitle: j.settings.home.faqsTitle || prev.faqsTitle,
+              faqs: Array.isArray(j.settings.home.faqs) ? j.settings.home.faqs : prev.faqs,
             }));
           }
           if (j.settings.about) setAboutData(j.settings.about);
@@ -325,6 +342,8 @@ export function Home() {
             process: { ...prev.process, ...(event.data.home.process || {}) },
             testimonialsIntro: { ...prev.testimonialsIntro, ...(event.data.home.testimonialsIntro || {}) },
             contactIntro: { ...prev.contactIntro, ...(event.data.home.contactIntro || {}) },
+            faqsTitle: event.data.home.faqsTitle || prev.faqsTitle,
+            faqs: Array.isArray(event.data.home.faqs) ? event.data.home.faqs : prev.faqs,
           }));
         }
       } else if (event.data?.type === 'AR_SCROLL_TO') {
@@ -1147,20 +1166,18 @@ export function Home() {
             </form>
           </div>
 
-          <div style={{ maxWidth: '820px', marginTop: '80px', color: '#111111' }}>
-            <div className="eb" style={{ color: '#8F6A00' }}>FAQs</div>
-            <details style={{ borderBottomColor: 'rgba(0, 0, 0, 0.18)' }}>
-              <summary style={{ color: '#111111' }}>Which areas do you cover?</summary>
-              <p style={{ color: '#222222' }}>Greater London, West London and Surrey, plus up to 30 miles outside the M25.</p>
-            </details>
-            <details style={{ borderBottomColor: 'rgba(0, 0, 0, 0.18)' }}>
-              <summary style={{ color: '#111111' }}>Are you insured and licensed?</summary>
-              <p style={{ color: '#222222' }}>Yes, fully insured and licensed, with a satisfaction guarantee on every job.</p>
-            </details>
-            <details style={{ borderBottomColor: 'rgba(0, 0, 0, 0.18)' }}>
-              <summary style={{ color: '#111111' }}>Do you offer colour advice?</summary>
-              <p style={{ color: '#222222' }}>Yes. Free colour consultations come with every quote.</p>
-            </details>
+          <div id="faqs" style={{ maxWidth: '820px', marginTop: '80px', color: '#111111' }}>
+            <div className="eb" style={{ color: '#8F6A00' }}>{homeData.faqsTitle || 'FAQs'}</div>
+            {(homeData.faqs && homeData.faqs.length > 0 ? homeData.faqs : [
+              { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+              { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+              { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+            ]).map((faq, fIdx) => (
+              <details key={fIdx} style={{ borderBottomColor: 'rgba(0, 0, 0, 0.18)' }}>
+                <summary style={{ color: '#111111' }}>{faq.q}</summary>
+                <p style={{ color: '#222222' }}>{faq.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>

@@ -173,6 +173,7 @@ export default function AdminDashboard() {
         limewash: 'limewash',
         why_process: 'why',
         testimonials_contact: 'testimonials',
+        faqs: 'faqs',
       };
       if (targetMap[homeSubTab]) {
         iframeRef.current.contentWindow.postMessage({
@@ -198,6 +199,7 @@ export default function AdminDashboard() {
         limewash: 'limewash',
         why_process: 'why',
         testimonials_contact: 'testimonials',
+        faqs: 'faqs',
       };
       if (targetMap[homeSubTab]) {
         setTimeout(() => {
@@ -277,6 +279,90 @@ export default function AdminDashboard() {
         },
       },
     }));
+  };
+
+  // Home FAQ Handlers
+  const updateFaqItem = (index, field, value) => {
+    setSettings((prev) => {
+      const curFaqs = Array.isArray(prev?.home?.faqs)
+        ? [...prev.home.faqs]
+        : [
+            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+          ];
+      curFaqs[index] = { ...curFaqs[index], [field]: value };
+      return {
+        ...prev,
+        home: {
+          ...(prev?.home || {}),
+          faqs: curFaqs,
+        },
+      };
+    });
+  };
+
+  const addFaqItem = () => {
+    setSettings((prev) => {
+      const curFaqs = Array.isArray(prev?.home?.faqs)
+        ? [...prev.home.faqs]
+        : [
+            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+          ];
+      return {
+        ...prev,
+        home: {
+          ...(prev?.home || {}),
+          faqs: [...curFaqs, { q: 'New Question?', a: 'Answer to the question goes here.' }],
+        },
+      };
+    });
+  };
+
+  const removeFaqItem = (index) => {
+    setSettings((prev) => {
+      const curFaqs = Array.isArray(prev?.home?.faqs)
+        ? [...prev.home.faqs]
+        : [
+            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+          ];
+      curFaqs.splice(index, 1);
+      return {
+        ...prev,
+        home: {
+          ...(prev?.home || {}),
+          faqs: curFaqs,
+        },
+      };
+    });
+  };
+
+  const moveFaqItem = (index, direction) => {
+    setSettings((prev) => {
+      const curFaqs = Array.isArray(prev?.home?.faqs)
+        ? [...prev.home.faqs]
+        : [
+            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+          ];
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= curFaqs.length) return prev;
+      const temp = curFaqs[index];
+      curFaqs[index] = curFaqs[targetIndex];
+      curFaqs[targetIndex] = temp;
+      return {
+        ...prev,
+        home: {
+          ...(prev?.home || {}),
+          faqs: curFaqs,
+        },
+      };
+    });
   };
 
   // Queries status change
@@ -1635,7 +1721,7 @@ export default function AdminDashboard() {
                   ● Live on Site
                 </span>
                 <span style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>
-                  (Dynamic Manager for All 7 Active Home Sections)
+                  (Dynamic Manager for All 8 Active Home Sections)
                 </span>
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -1666,6 +1752,7 @@ export default function AdminDashboard() {
                 { id: 'limewash', label: '4️⃣ Limewash Spotlight' },
                 { id: 'why_process', label: '5️⃣ Why Us & Process' },
                 { id: 'testimonials_contact', label: '6️⃣ Testimonials & Contact' },
+                { id: 'faqs', label: '7️⃣ Home FAQs' },
               ].map((st) => (
                 <button
                   key={st.id}
@@ -2420,6 +2507,150 @@ export default function AdminDashboard() {
                       </div>
                     </div>
                   </>
+                )}
+
+                {/* 7. HOMEPAGE FAQs (FREQUENTLY ASKED QUESTIONS) */}
+                {(homeSubTab === 'all' || homeSubTab === 'faqs' || homeSubTab === 'testimonials_contact') && (
+                  <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <span style={{ fontSize: '1.1rem' }}>❓</span>
+                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>9. FREQUENTLY ASKED QUESTIONS (FAQs)</h4>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={addFaqItem}
+                        style={{
+                          padding: '6px 12px',
+                          borderRadius: '6px',
+                          background: '#eff6ff',
+                          color: '#2563eb',
+                          border: '1px solid #bfdbfe',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '6px',
+                        }}
+                      >
+                        ➕ Add New Question
+                      </button>
+                    </div>
+
+                    <div>
+                      <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Section Eyebrow / Title</label>
+                      <input
+                        type="text"
+                        value={settings?.home?.faqsTitle ?? 'FAQs'}
+                        onChange={(e) => updateSettingField('home', 'faqsTitle', e.target.value)}
+                        placeholder="FAQs"
+                        style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 700 }}
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', marginTop: '4px' }}>
+                      {(Array.isArray(settings?.home?.faqs) ? settings.home.faqs : [
+                        { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+                        { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+                        { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+                      ]).map((faq, idx) => (
+                        <div
+                          key={idx}
+                          style={{
+                            background: '#f8fafc',
+                            border: '1px solid #e2e8f0',
+                            borderRadius: '10px',
+                            padding: '14px 16px',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '10px',
+                          }}
+                        >
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                            <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569' }}>
+                              FAQ Question #{idx + 1}
+                            </span>
+                            <div style={{ display: 'flex', gap: '6px' }}>
+                              <button
+                                type="button"
+                                disabled={idx === 0}
+                                onClick={() => moveFaqItem(idx, -1)}
+                                title="Move Up"
+                                style={{
+                                  padding: '2px 8px',
+                                  borderRadius: '4px',
+                                  border: '1px solid #cbd5e1',
+                                  background: '#ffffff',
+                                  cursor: idx === 0 ? 'not-allowed' : 'pointer',
+                                  opacity: idx === 0 ? 0.4 : 1,
+                                  fontSize: '0.72rem',
+                                }}
+                              >
+                                ⬆️
+                              </button>
+                              <button
+                                type="button"
+                                disabled={idx === ((settings?.home?.faqs && settings.home.faqs.length) || 3) - 1}
+                                onClick={() => moveFaqItem(idx, 1)}
+                                title="Move Down"
+                                style={{
+                                  padding: '2px 8px',
+                                  borderRadius: '4px',
+                                  border: '1px solid #cbd5e1',
+                                  background: '#ffffff',
+                                  cursor: idx === ((settings?.home?.faqs && settings.home.faqs.length) || 3) - 1 ? 'not-allowed' : 'pointer',
+                                  opacity: idx === ((settings?.home?.faqs && settings.home.faqs.length) || 3) - 1 ? 0.4 : 1,
+                                  fontSize: '0.72rem',
+                                }}
+                              >
+                                ⬇️
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => removeFaqItem(idx)}
+                                title="Delete Question"
+                                style={{
+                                  padding: '2px 8px',
+                                  borderRadius: '4px',
+                                  border: '1px solid #fecaca',
+                                  background: '#fef2f2',
+                                  color: '#dc2626',
+                                  cursor: 'pointer',
+                                  fontSize: '0.72rem',
+                                  fontWeight: 700,
+                                }}
+                              >
+                                🗑️
+                              </button>
+                            </div>
+                          </div>
+
+                          <div>
+                            <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>Question</label>
+                            <input
+                              type="text"
+                              value={faq.q || ''}
+                              onChange={(e) => updateFaqItem(idx, 'q', e.target.value)}
+                              placeholder="e.g. Which areas do you cover?"
+                              style={{ width: '100%', marginTop: '3px', padding: '8px 10px', borderRadius: '6px', background: '#ffffff', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 600 }}
+                            />
+                          </div>
+
+                          <div>
+                            <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>Answer</label>
+                            <textarea
+                              rows={2}
+                              value={faq.a || ''}
+                              onChange={(e) => updateFaqItem(idx, 'a', e.target.value)}
+                              placeholder="e.g. Greater London, West London and Surrey..."
+                              style={{ width: '100%', marginTop: '3px', padding: '8px 10px', borderRadius: '6px', background: '#ffffff', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
+                            />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 )}
 
               </div>

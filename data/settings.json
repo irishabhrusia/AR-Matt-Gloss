@@ -138,7 +138,22 @@
       "eyebrow": "Quick quote",
       "headline": "Tell us about your walls.",
       "lead": "Send a few details and we’ll reply with clear guidance and next steps. Prefer to talk? Call Marcus on 07309 092376."
-    }
+    },
+    "faqsTitle": "FAQs",
+    "faqs": [
+      {
+        "q": "Which areas do you cover?",
+        "a": "Greater London, West London and Surrey, plus up to 30 miles outside the M25."
+      },
+      {
+        "q": "Are you insured and licensed?",
+        "a": "Yes, fully insured and licensed, with a satisfaction guarantee on every job."
+      },
+      {
+        "q": "Do you offer colour advice?",
+        "a": "Yes. Free colour consultations come with every quote."
+      }
+    ]
   },
   "about": {
     "tagline": "WHO WE ARE",

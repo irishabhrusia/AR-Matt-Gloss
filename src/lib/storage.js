@@ -157,6 +157,23 @@ const SEED_SETTINGS = {
     hoursSunday: 'Sunday: on request',
     copyright: '© 2026 AR Matt & Gloss Decorators',
   },
+  home: {
+    faqsTitle: 'FAQs',
+    faqs: [
+      {
+        q: 'Which areas do you cover?',
+        a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.',
+      },
+      {
+        q: 'Are you insured and licensed?',
+        a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.',
+      },
+      {
+        q: 'Do you offer colour advice?',
+        a: 'Yes. Free colour consultations come with every quote.',
+      },
+    ],
+  },
 };
 
 // 3. Initial Seed Services
@@ -440,6 +457,7 @@ export function getSettings() {
     ...data,
     theme: { ...SEED_SETTINGS.theme, ...(data.theme || {}) },
     hero: { ...SEED_SETTINGS.hero, ...(data.hero || {}) },
+    home: { ...(SEED_SETTINGS.home || {}), ...(data.home || {}) },
     about: { ...SEED_SETTINGS.about, ...(data.about || {}) },
     announcement: { ...SEED_SETTINGS.announcement, ...(data.announcement || {}) },
     whatsapp: { ...SEED_SETTINGS.whatsapp, ...(data.whatsapp || {}) },
