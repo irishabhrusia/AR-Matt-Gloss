@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ImageUploadField from '@/components/ImageUploadField';
@@ -118,6 +118,7 @@ export default function AdminDashboard() {
       const targetMap = {
         hero: 'home',
         marquee: 'tr',
+        services: 'services',
         services_portfolio: 'services',
         limewash: 'limewash',
         why_process: 'why',
@@ -142,6 +143,7 @@ export default function AdminDashboard() {
       const targetMap = {
         hero: 'home',
         marquee: 'tr',
+        services: 'services',
         services_portfolio: 'services',
         limewash: 'limewash',
         why_process: 'why',
@@ -1490,7 +1492,7 @@ export default function AdminDashboard() {
                   ● Live on Site
                 </span>
                 <span style={{ fontSize: '0.76rem', color: '#64748b', fontWeight: 600 }}>
-                  (Dynamic Manager for All 8 Home Sections)
+                  (Dynamic Manager for All 7 Active Home Sections)
                 </span>
               </div>
               <div style={{ display: 'flex', gap: '10px' }}>
@@ -1515,9 +1517,9 @@ export default function AdminDashboard() {
               <span style={{ fontSize: '0.74rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', marginRight: '6px' }}>Filter Section:</span>
               {[
                 { id: 'all', label: '🌟 All Sections' },
-                { id: 'hero', label: '1️⃣ Hero Section' },
+                { id: 'hero', label: '1️⃣ Hero Headline' },
                 { id: 'marquee', label: '2️⃣ Marquee Ticker' },
-                { id: 'services_portfolio', label: '3️⃣ Services & Portfolio' },
+                { id: 'services', label: '3️⃣ Services' },
                 { id: 'limewash', label: '4️⃣ Limewash Spotlight' },
                 { id: 'why_process', label: '5️⃣ Why Us & Process' },
                 { id: 'testimonials_contact', label: '6️⃣ Testimonials & Contact' },
@@ -1550,126 +1552,26 @@ export default function AdminDashboard() {
 
                 {/* 1. HERO SECTION */}
                 {(homeSubTab === 'all' || homeSubTab === 'hero') && (
-                  <>
-                    <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
-                        <span style={{ fontSize: '1.1rem' }}>🎨</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>1. HERO SECTION HEADLINES &amp; COPY</h4>
-                      </div>
-
-                      <div>
-                        <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Main Headline *</label>
-                        <input
-                          type="text"
-                          value={settings?.hero?.headline || ''}
-                          onChange={(e) => updateSettingField('hero', 'headline', e.target.value)}
-                          placeholder="Make your walls unforgettable."
-                          style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.88rem', fontWeight: 700 }}
-                        />
-                      </div>
-
-                      <div>
-                        <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Subheading / Roller Hint</label>
-                        <input
-                          type="text"
-                          value={settings?.hero?.subheading || ''}
-                          onChange={(e) => updateSettingField('hero', 'subheading', e.target.value)}
-                          placeholder="Grab the roller. Paint this wall."
-                          style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.88rem' }}
-                        />
-                      </div>
-
-                      <div>
-                        <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Description / Trust Paragraph</label>
-                        <textarea
-                          rows={3}
-                          value={settings?.hero?.description || ''}
-                          onChange={(e) => updateSettingField('hero', 'description', e.target.value)}
-                          placeholder="28+ years. 1,247 happy clients. 4.9/5..."
-                          style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.86rem', resize: 'vertical', lineHeight: '1.5' }}
-                        />
-                      </div>
+                  <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
+                      <span style={{ fontSize: '1.1rem' }}>🎨</span>
+                      <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>1. HERO SECTION HEADLINE</h4>
                     </div>
 
-                    <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
-                        <span style={{ fontSize: '1.1rem' }}>🔘</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>HERO BUTTONS &amp; PHONE BADGE</h4>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Primary Button Text</label>
-                          <input
-                            type="text"
-                            value={settings?.hero?.primaryCtaText || ''}
-                            onChange={(e) => updateSettingField('hero', 'primaryCtaText', e.target.value)}
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Primary Button Link</label>
-                          <input
-                            type="text"
-                            value={settings?.hero?.primaryCtaLink || ''}
-                            onChange={(e) => updateSettingField('hero', 'primaryCtaLink', e.target.value)}
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Secondary Button Text</label>
-                          <input
-                            type="text"
-                            value={settings?.hero?.secondaryCtaText || ''}
-                            onChange={(e) => updateSettingField('hero', 'secondaryCtaText', e.target.value)}
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Phone Badge</label>
-                          <input
-                            type="text"
-                            value={settings?.hero?.phoneBadge || ''}
-                            onChange={(e) => updateSettingField('hero', 'phoneBadge', e.target.value)}
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px', marginTop: '6px' }}>
-                        <div>
-                          <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>Hero Years</label>
-                          <input
-                            type="text"
-                            value={settings?.hero?.statsYears || ''}
-                            onChange={(e) => updateSettingField('hero', 'statsYears', e.target.value)}
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>Hero Clients</label>
-                          <input
-                            type="text"
-                            value={settings?.hero?.statsClients || ''}
-                            onChange={(e) => updateSettingField('hero', 'statsClients', e.target.value)}
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: '0.72rem', fontWeight: 700, color: '#64748b' }}>Hero Rating</label>
-                          <input
-                            type="text"
-                            value={settings?.hero?.statsRating || ''}
-                            onChange={(e) => updateSettingField('hero', 'statsRating', e.target.value)}
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                      </div>
+                    <div>
+                      <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Main Headline *</label>
+                      <input
+                        type="text"
+                        value={settings?.hero?.headline || ''}
+                        onChange={(e) => updateSettingField('hero', 'headline', e.target.value)}
+                        placeholder="Make your walls unforgettable."
+                        style={{ width: '100%', marginTop: '6px', padding: '10px 12px', borderRadius: '8px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.88rem', fontWeight: 700 }}
+                      />
+                      <p style={{ margin: '8px 0 0', fontSize: '0.78rem', color: '#64748b' }}>
+                        The main headline displayed on the homepage interactive paint canvas.
+                      </p>
                     </div>
-                  </>
+                  </div>
                 )}
 
                 {/* 2. MARQUEE TICKER */}
@@ -1703,114 +1605,48 @@ export default function AdminDashboard() {
                   </div>
                 )}
 
-                {/* 3. SERVICES & PORTFOLIO */}
-                {(homeSubTab === 'all' || homeSubTab === 'services_portfolio') && (
-                  <>
-                    <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
-                        <span style={{ fontSize: '1.1rem' }}>🎨</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>3. SERVICES SHOWCASE INTRO</h4>
-                      </div>
+                {/* 3. SERVICES SHOWCASE INTRO */}
+                {(homeSubTab === 'all' || homeSubTab === 'services' || homeSubTab === 'services_portfolio') && (
+                  <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
+                      <span style={{ fontSize: '1.1rem' }}>🎨</span>
+                      <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>3. SERVICES SHOWCASE INTRO</h4>
+                    </div>
 
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Eyebrow Kicker</label>
-                          <input
-                            type="text"
-                            value={settings?.home?.servicesIntro?.eyebrow || ''}
-                            onChange={(e) => updateHomeNestedField('servicesIntro', 'eyebrow', e.target.value)}
-                            placeholder="Services · What we do best"
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Main Title</label>
-                          <input
-                            type="text"
-                            value={settings?.home?.servicesIntro?.headline || ''}
-                            onChange={(e) => updateHomeNestedField('servicesIntro', 'headline', e.target.value)}
-                            placeholder="Every surface. One crew."
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 700 }}
-                          />
-                        </div>
-                      </div>
-
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                       <div>
-                        <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Subtitle / Narrative Description</label>
-                        <textarea
-                          rows={2}
-                          value={settings?.home?.servicesIntro?.subtitle || ''}
-                          onChange={(e) => updateHomeNestedField('servicesIntro', 'subtitle', e.target.value)}
-                          placeholder="Every home has a story. Choose what you’d like to transform..."
+                        <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Eyebrow Kicker</label>
+                        <input
+                          type="text"
+                          value={settings?.home?.servicesIntro?.eyebrow || ''}
+                          onChange={(e) => updateHomeNestedField('servicesIntro', 'eyebrow', e.target.value)}
+                          placeholder="Services · What we do best"
                           style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
+                        />
+                      </div>
+                      <div>
+                        <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Main Title</label>
+                        <input
+                          type="text"
+                          value={settings?.home?.servicesIntro?.headline || ''}
+                          onChange={(e) => updateHomeNestedField('servicesIntro', 'headline', e.target.value)}
+                          placeholder="Every surface. One crew."
+                          style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 700 }}
                         />
                       </div>
                     </div>
 
-                    <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
-                        <span style={{ fontSize: '1.1rem' }}>🖼️</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>4. PORTFOLIO SHOWCASE INTRO</h4>
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Eyebrow Kicker</label>
-                          <input
-                            type="text"
-                            value={settings?.home?.portfolioIntro?.eyebrow || ''}
-                            onChange={(e) => updateHomeNestedField('portfolioIntro', 'eyebrow', e.target.value)}
-                            placeholder="Recent projects"
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Main Title</label>
-                          <input
-                            type="text"
-                            value={settings?.home?.portfolioIntro?.headline || ''}
-                            onChange={(e) => updateHomeNestedField('portfolioIntro', 'headline', e.target.value)}
-                            placeholder="The finish is everything."
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 700 }}
-                          />
-                        </div>
-                      </div>
-
-                      <div>
-                        <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Lead Paragraph</label>
-                        <textarea
-                          rows={2}
-                          value={settings?.home?.portfolioIntro?.lead || ''}
-                          onChange={(e) => updateHomeNestedField('portfolioIntro', 'lead', e.target.value)}
-                          placeholder="A curated look at completed projects..."
-                          style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                        />
-                      </div>
-
-                      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>CTA Button Text</label>
-                          <input
-                            type="text"
-                            value={settings?.home?.portfolioIntro?.ctaText || ''}
-                            onChange={(e) => updateHomeNestedField('portfolioIntro', 'ctaText', e.target.value)}
-                            placeholder="View the full portfolio"
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                        <div>
-                          <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>CTA Button Link</label>
-                          <input
-                            type="text"
-                            value={settings?.home?.portfolioIntro?.ctaLink || ''}
-                            onChange={(e) => updateHomeNestedField('portfolioIntro', 'ctaLink', e.target.value)}
-                            placeholder="/portfolio"
-                            style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
-                          />
-                        </div>
-                      </div>
+                    <div>
+                      <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#64748b' }}>Subtitle / Narrative Description</label>
+                      <textarea
+                        rows={2}
+                        value={settings?.home?.servicesIntro?.subtitle || ''}
+                        onChange={(e) => updateHomeNestedField('servicesIntro', 'subtitle', e.target.value)}
+                        placeholder="Every home has a story. Choose what you’d like to transform..."
+                        style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.84rem' }}
+                      />
                     </div>
-                  </>
+                  </div>
                 )}
 
                 {/* 4. LIMEWASH SPOTLIGHT */}
@@ -1818,7 +1654,7 @@ export default function AdminDashboard() {
                   <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
                       <span style={{ fontSize: '1.1rem' }}>🏛️</span>
-                      <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>5. LIMEWASH SPOTLIGHT FEATURE</h4>
+                      <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>4. LIMEWASH SPOTLIGHT FEATURE</h4>
                     </div>
 
                     <ImageUploadField
@@ -1981,7 +1817,7 @@ export default function AdminDashboard() {
                     <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
                         <span style={{ fontSize: '1.1rem' }}>🏆</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>6. WHY AR MATT &amp; GLOSS (STANDARDS &amp; METRICS)</h4>
+                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>5. WHY AR MATT &amp; GLOSS (STANDARDS &amp; METRICS)</h4>
                       </div>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
@@ -2102,7 +1938,7 @@ export default function AdminDashboard() {
                     <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
                         <span style={{ fontSize: '1.1rem' }}>🔄</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>7. HOW WE WORK (4-STEP PROCESS)</h4>
+                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>6. HOW WE WORK (4-STEP PROCESS)</h4>
                       </div>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
@@ -2188,7 +2024,7 @@ export default function AdminDashboard() {
                     <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
                         <span style={{ fontSize: '1.1rem' }}>⭐</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>8. TESTIMONIALS SECTION INTRO</h4>
+                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>7. TESTIMONIALS SECTION INTRO</h4>
                       </div>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
@@ -2229,7 +2065,7 @@ export default function AdminDashboard() {
                     <div style={{ background: '#ffffff', padding: '22px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', borderBottom: '1px solid #f1f5f9', paddingBottom: '10px' }}>
                         <span style={{ fontSize: '1.1rem' }}>📬</span>
-                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>9. QUICK QUOTE &amp; CONTACT DETAILS</h4>
+                        <h4 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>8. QUICK QUOTE &amp; CONTACT DETAILS</h4>
                       </div>
 
                       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
