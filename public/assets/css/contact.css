@@ -447,7 +447,7 @@ nav>a.on:after {
     transition: transform .3s, box-shadow .3s
 }
 
-a.cd:hover {
+.cd:hover {
     transform: translate(-4px, -4px);
     box-shadow: 8px 8px 0 var(--acc)
 }

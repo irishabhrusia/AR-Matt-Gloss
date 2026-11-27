@@ -647,6 +647,15 @@ header:not(.admin-topbar) {
 /* ==========================================================================
    Dedicated Contact Page (/contact) Form Card - Clean Luxury Styling
    ========================================================================== */
+/* Contact Page - All 4 Info Cards Hover */
+.info .cd {
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+}
+.info .cd:hover {
+  transform: translate(-4px, -4px) !important;
+  box-shadow: 8px 8px 0 var(--acc, #FFC83B) !important;
+}
+
 .fm {
   background: #FFFFFF !important;
   border: 2.5px solid #12251F !important;
