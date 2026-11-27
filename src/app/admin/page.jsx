@@ -729,6 +729,25 @@ export default function AdminDashboard() {
 
   return (
     <div style={{ display: 'flex', height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#f8fafc', color: '#1e293b', fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}>
+      {/* Admin Isolation Styles - Defends against any rogue stylesheet */}
+      <style>{`
+        .admin-topbar {
+          position: sticky !important;
+          top: 0 !important;
+          left: auto !important;
+          right: auto !important;
+          width: 100% !important;
+          z-index: 40 !important;
+          box-sizing: border-box !important;
+          flex-shrink: 0 !important;
+        }
+        .admin-sidebar-nav {
+          display: flex !important;
+          flex-direction: column !important;
+          gap: 6px !important;
+          align-items: stretch !important;
+        }
+      `}</style>
 
       {/* 1. Left Sidebar Navigation (Matching Reference Video Style - Fixed & Pinned) */}
       <aside style={{ width: '280px', minWidth: '280px', maxWidth: '280px', height: '100vh', maxHeight: '100vh', position: 'sticky', top: 0, left: 0, flexShrink: 0, background: '#ffffff', borderRight: '1px solid #eef2f6', display: 'flex', flexDirection: 'column', boxShadow: '2px 0 14px rgba(0,0,0,0.03)', zIndex: 10 }}>
@@ -746,7 +765,7 @@ export default function AdminDashboard() {
         </div>
 
         {/* Sidebar Menu Items - Clean Text-Only 1-Line Vertical Alignment */}
-        <nav style={{ padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, overflowY: 'auto', width: '100%', boxSizing: 'border-box' }}>
+        <div role="navigation" className="admin-sidebar-nav" style={{ padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, overflowY: 'auto', width: '100%', boxSizing: 'border-box' }}>
 
           {primaryNavItems.map((item) => {
             const isActive = activeTab === item.id;
@@ -839,7 +858,7 @@ export default function AdminDashboard() {
             );
           })}
 
-        </nav>
+        </div>
 
         {/* Sidebar Footer */}
         <div style={{ padding: '16px 14px', borderTop: '1px solid #f1f5f9', display: 'flex', flexDirection: 'column', gap: '12px', flexShrink: 0 }}>
@@ -899,7 +918,23 @@ export default function AdminDashboard() {
       <main style={{ flex: 1, height: '100vh', maxHeight: '100vh', display: 'flex', flexDirection: 'column', minWidth: 0, overflowY: 'auto' }}>
 
         {/* Top Header Bar */}
-        <header style={{ background: '#ffffff', borderBottom: '1px solid #e2e8f0', padding: '16px 36px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 9 }}>
+        <div
+          className="admin-topbar"
+          style={{
+            background: '#ffffff',
+            borderBottom: '1px solid #e2e8f0',
+            padding: '16px 36px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            position: 'sticky',
+            top: 0,
+            zIndex: 40,
+            flexShrink: 0,
+            width: '100%',
+            boxSizing: 'border-box',
+          }}
+        >
           <div>
             <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               AR MATT &amp; GLOSS DECORATORS
@@ -959,7 +994,7 @@ export default function AdminDashboard() {
               <span>↪</span>
             </button>
           </div>
-        </header>
+        </div>
 
         {/* ========================================================= */}
         {/* TAB 1: DASHBOARD OVERVIEW                                 */}
@@ -2656,7 +2691,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* RIGHT SIDE: 1:1 Real Website Live Preview Mockup Frame */}
-              <div style={{ position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 }}>
+              <div style={{ position: 'sticky', top: '84px', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 }}>
 
                 {/* Mockup Toolbar Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
@@ -3013,7 +3048,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Right Side: Dark Luxury Live Preview */}
-              <div style={{ position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ position: 'sticky', top: '84px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ background: '#12251F', borderRadius: '16px', padding: '26px 22px', color: '#ffffff', boxShadow: '0 12px 36px rgba(0,0,0,0.2)' }}>
                   <img
                     src={settings?.footer?.logoUrl || 'https://horizons-cdn.hostinger.com/f595585e-4a4f-4dfc-a114-05631f9697b2/1275896739a421cf642ea5e88346c08b.png'}
@@ -3259,7 +3294,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Right Side: Settings Preview Frame */}
-              <div style={{ position: 'sticky', top: '24px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ position: 'sticky', top: '84px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', padding: '24px', boxShadow: '0 4px 14px rgba(0,0,0,0.03)' }}>
                   <h4 style={{ margin: '0 0 12px', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
                     🔍 Live Configuration Summary

@@ -18,7 +18,12 @@ export default function ClientLayoutWrapper({ children }) {
   const isAdmin = pathname?.startsWith('/admin');
 
   if (isAdmin) {
-    return <div style={{ height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#f8fafc' }}>{children}</div>;
+    return (
+      <>
+        <PageStyleManager />
+        <div style={{ height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#f8fafc' }}>{children}</div>
+      </>
+    );
   }
 
   return (

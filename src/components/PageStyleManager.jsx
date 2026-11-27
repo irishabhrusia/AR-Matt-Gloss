@@ -45,6 +45,7 @@ export function PageStyleManager() {
 
     if (!targetCss) {
       // On admin or non-styled routes, remove all public page stylesheets
+      document.getElementById('active-page-style')?.remove();
       const allPageLinks = document.head.querySelectorAll('link[rel="stylesheet"], link[data-precedence]');
       allPageLinks.forEach((link) => {
         const href = link.getAttribute('href') || '';
