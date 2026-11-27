@@ -110,16 +110,21 @@ export function LimewashSpecialist() {
     function blob(x, y) {
       const toneRGB = hexToRgb(TONES[activeToneIdxRef.current][0]);
       const n = 5;
-      const R = W < 700 ? 55 : 75;
+      const R = W < 700 ? 95 : 135;
       for (let i = 0; i < n; i++) {
-        const r = R * (0.65 + Math.random() * 0.3);
-        const ox = (Math.random() - 0.5) * 12;
-        const oy = (Math.random() - 0.5) * 12;
-        const v = (Math.random() - 0.5) * 26;
+        const r = R * (0.65 + Math.random() * 0.35);
+        // Multi-directional bristle spread mimicking a wide block brush
+        const ang = Math.random() * Math.PI * 2;
+        const dist = Math.random() * (R * 0.52);
+        const ox = Math.cos(ang) * dist;
+        const oy = Math.sin(ang) * dist;
+        const v = (Math.random() - 0.5) * 20;
         const g = cx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
-        const c = `rgba(${clampByte(toneRGB[0] + v)},${clampByte(toneRGB[1] + v * 0.9)},${clampByte(toneRGB[2] + v * 0.8)},`;
-        g.addColorStop(0, c + (0.18 + Math.random() * 0.18) + ')');
-        g.addColorStop(0.55, c + (0.10 + Math.random() * 0.08) + ')');
+        const c = `rgba(${clampByte(toneRGB[0] + v)},${clampByte(toneRGB[1] + v * 0.95)},${clampByte(toneRGB[2] + v * 0.9)},`;
+        // Soft mineral translucent layering without harsh center lines
+        g.addColorStop(0, c + (0.075 + Math.random() * 0.045) + ')');
+        g.addColorStop(0.38, c + (0.045 + Math.random() * 0.025) + ')');
+        g.addColorStop(0.72, c + (0.016 + Math.random() * 0.01) + ')');
         g.addColorStop(1, c + '0)');
         cx.fillStyle = g;
         cx.fillRect(x + ox - r, y + oy - r, r * 2, r * 2);
@@ -132,9 +137,10 @@ export function LimewashSpecialist() {
         ly = y;
       }
       const d = Math.hypot(x - lx, y - ly);
-      const n = Math.max(1, Math.ceil(d / 16));
+      const step = W < 700 ? 16 : 20;
+      const n = Math.max(1, Math.ceil(d / step));
       for (let i = 1; i <= n; i++) {
-        blob(lx + (x - lx) * i / n, ly + (y - ly) * i / n);
+        blob(lx + (x - lx) * (i / n), ly + (y - ly) * (i / n));
       }
       lx = x;
       ly = y;
@@ -143,9 +149,13 @@ export function LimewashSpecialist() {
     function sweep() {
       cancelAnimationFrame(animRef.current);
       if (RM) {
-        for (let yy = 0; yy < H + 60; yy += 50) {
-          for (let xx = 0; xx < W + 60; xx += 60) {
-            blob(xx, yy);
+        const stepY = W < 700 ? 48 : 60;
+        const stepX = W < 700 ? 55 : 68;
+        for (let yy = -20; yy < H + 80; yy += stepY) {
+          for (let xx = -20; xx < W + 80; xx += stepX) {
+            const ox = (Math.random() - 0.5) * 36;
+            const oy = (Math.random() - 0.5) * 36;
+            blob(xx + ox, yy + oy);
           }
         }
         return;
@@ -153,20 +163,34 @@ export function LimewashSpecialist() {
       auto = true;
       lx = null;
       pts = [];
-      const rows = Math.ceil(H / (W < 700 ? 75 : 95)) + 1;
-      let d = 1;
+
+      // Denser rows that overlap significantly (>65% overlap) to eliminate horizontal lines
+      const rowStep = W < 700 ? 52 : 68;
+      const rows = Math.ceil((H + 80) / rowStep) + 1;
+      const colStep = W < 700 ? 75 : 95;
+      const cols = Math.ceil((W + 160) / colStep) + 1;
+
+      let d = true;
       for (let r = 0; r < rows; r++) {
-        const y = -20 + r * (H + 40) / (rows - 1);
-        pts.push([d ? -60 : W + 60, y], [d ? W + 60 : -60, y + ((r % 2) ? 18 : -18)]);
+        const baseY = -30 + r * rowStep;
+        for (let c = 0; c < cols; c++) {
+          const x = d ? (-80 + c * colStep) : (W + 80 - c * colStep);
+          // Natural sweeping curved brush arcs (wave) across the wall
+          const normX = x / (W || 1000);
+          const wave = Math.sin(normX * Math.PI * 3 + r * 1.5) * 26 + Math.cos(normX * Math.PI * 5 + r * 0.8) * 14;
+          const y = baseY + wave;
+          pts.push([Math.round(x), Math.round(y)]);
+        }
         d = !d;
       }
+
       pi = 0;
       px = pts[0][0];
       py = pts[0][1];
 
       function f() {
         if (!auto) return;
-        const sp = Math.max(18, Math.min(28, W / 50));
+        const sp = Math.max(24, Math.min(38, (W || 1000) / 35));
         const t = pts[pi];
         const dx = t[0] - px;
         const dy = t[1] - py;
@@ -234,7 +258,8 @@ export function LimewashSpecialist() {
     activeToneIdxRef.current = idx;
     setActiveToneIdx(idx);
     document.documentElement.style.setProperty('--wash', TONES[idx][0]);
-    if (heroRef.current && heroRef.current._sweep) {
+    if (heroRef.current && heroRef.current._clear && heroRef.current._sweep) {
+      heroRef.current._clear();
       heroRef.current._sweep();
     }
   };
