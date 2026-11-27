@@ -1668,7 +1668,7 @@ footer a:hover {
 
 .tsec {
     background: #FDFCF8;
-    padding: 76px 0 65px;
+    padding: 60px 0 52px;
 }
 
 .th2 {
@@ -1676,7 +1676,7 @@ footer a:hover {
     justify-content: space-between;
     align-items: flex-end;
     gap: 40px;
-    margin-bottom: 34px;
+    margin-bottom: 24px;
 }
 
 .th2 > div {
@@ -4407,7 +4407,7 @@ footer :focus-visible,
     width: 100%;
     overflow: hidden;
     position: relative;
-    padding: 16px 0 28px;
+    padding: 10px 0 20px;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -4423,7 +4423,7 @@ footer :focus-visible,
 .testimonials-marquee-track {
     display: flex !important;
     width: max-content !important;
-    gap: 24px !important;
+    gap: 18px !important;
     align-items: stretch !important;
     will-change: transform;
     transform: translateZ(0);
@@ -4436,11 +4436,11 @@ footer :focus-visible,
     min-width: 340px !important;
     max-width: 340px !important;
     flex: 0 0 340px !important;
-    min-height: 330px !important;
-    height: 340px !important;
-    padding: 28px 26px 24px !important;
-    border-radius: 22px !important;
-    gap: 16px !important;
+    min-height: 310px !important;
+    height: 325px !important;
+    padding: 24px 22px 20px !important;
+    border-radius: 20px !important;
+    gap: 14px !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;

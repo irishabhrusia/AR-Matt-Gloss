@@ -1084,7 +1084,7 @@ export function Home() {
 
           {/* Continuous Auto-Scrolling Testimonials Marquee with Pause-on-Hover */}
           <TestimonialsMarquee ref={testimonialsMarqueeRef} reviews={displayReviews} />
-          <div style={{ textAlign: 'center', marginTop: '30px' }}>
+          <div style={{ textAlign: 'center', marginTop: '22px' }}>
             <Link className="btn p" href="/testimonials">
               Read all testimonials{' '}
               <svg className="i">

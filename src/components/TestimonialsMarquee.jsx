@@ -56,7 +56,9 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
     // Fallback: accounting for gap (scrollWidth has 3 sets and 3N-1 gaps)
     if (!setWidth || setWidth <= 0) {
-      setWidth = (trackRef.current.scrollWidth + 24) / 3;
+      const trackEl = trackRef.current;
+      const gap = trackEl ? parseFloat(getComputedStyle(trackEl).gap) || 18 : 18;
+      setWidth = (trackRef.current.scrollWidth + gap) / 3;
     }
 
     if (setWidth > 0) {
@@ -73,8 +75,11 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
   // Expose smooth glide step function for external Arrow buttons
   useImperativeHandle(ref, () => ({
     step: (dir) => {
-      const cardEl = trackRef.current?.querySelector('.testimonials-marquee-card');
-      const stepDist = cardEl ? (cardEl.offsetWidth + 24) : 364;
+      const cardEls = trackRef.current?.querySelectorAll('.testimonials-marquee-card');
+      let stepDist = 358;
+      if (cardEls && cardEls.length >= 2) {
+        stepDist = cardEls[1].offsetLeft - cardEls[0].offsetLeft;
+      }
       const delta = (dir === 'left' ? stepDist : -stepDist);
 
       const currentPos = xRef.current;
