@@ -3,6 +3,10 @@
 import React, { useRef, useState, useEffect, useCallback, useImperativeHandle, forwardRef, useMemo } from 'react';
 
 const SPEED_PX_PER_SEC = 55; // Silky smooth reading speed
+const STEP_DURATION = 420; // 420ms luxury smooth glide for arrow buttons
+
+// High-end luxury ease-out cubic for butter-smooth carousel glide
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
 const CARD_PALETTE = ['var(--butter)', 'var(--mist)', 'var(--peach)'];
 
@@ -20,6 +24,12 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
   const dragStartOffsetRef = useRef(0);
   const pointerIdRef = useRef(null);
   const reducedMotionRef = useRef(false);
+
+  // Smooth glide refs for Arrow button navigation (0 jerk, 100% smooth animation)
+  const isSteppingRef = useRef(false);
+  const stepStartXRef = useRef(0);
+  const targetXRef = useRef(0);
+  const stepStartTimeRef = useRef(0);
 
   const [isGrabbing, setIsGrabbing] = useState(false);
 
@@ -60,24 +70,20 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
     }
   }, [cards.length]);
 
-  // Expose step function for external Arrow buttons
+  // Expose smooth glide step function for external Arrow buttons
   useImperativeHandle(ref, () => ({
     step: (dir) => {
-      const setWidth = singleSetWidthRef.current;
       const cardEl = trackRef.current?.querySelector('.testimonials-marquee-card');
       const stepDist = cardEl ? (cardEl.offsetWidth + 24) : 364;
+      const delta = (dir === 'left' ? stepDist : -stepDist);
 
-      let nextX = xRef.current + (dir === 'left' ? stepDist : -stepDist);
+      const currentPos = xRef.current;
+      const newTarget = (isSteppingRef.current ? targetXRef.current : currentPos) + delta;
 
-      if (setWidth > 0) {
-        while (nextX <= -2 * setWidth) nextX += setWidth;
-        while (nextX >= 0) nextX -= setWidth;
-      }
-
-      xRef.current = nextX;
-      if (trackRef.current) {
-        trackRef.current.style.transform = `translate3d(${nextX}px, 0, 0)`;
-      }
+      stepStartXRef.current = currentPos;
+      targetXRef.current = newTarget;
+      stepStartTimeRef.current = performance.now();
+      isSteppingRef.current = true;
     },
   }));
 
@@ -107,13 +113,46 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
       const animate = (now) => {
         const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
+        const setWidth = singleSetWidthRef.current;
 
-        if (!isDraggingRef.current && !isHoveredRef.current && !reducedMotionRef.current) {
+        if (isDraggingRef.current) {
+          // While dragging, direct pointer coordinates drive position
+        } else if (isSteppingRef.current) {
+          // Smooth glide transition when arrow buttons are clicked
+          const elapsed = now - stepStartTimeRef.current;
+          const progress = Math.min(elapsed / STEP_DURATION, 1);
+          const eased = easeOutCubic(progress);
+
+          let currentX = stepStartXRef.current + (targetXRef.current - stepStartXRef.current) * eased;
+
+          if (progress >= 1) {
+            isSteppingRef.current = false;
+            currentX = targetXRef.current;
+          }
+
+          // Seamless infinite wrap during smooth glide
+          if (setWidth > 0) {
+            while (currentX <= -2 * setWidth) {
+              currentX += setWidth;
+              stepStartXRef.current += setWidth;
+              targetXRef.current += setWidth;
+            }
+            while (currentX >= 0) {
+              currentX -= setWidth;
+              stepStartXRef.current -= setWidth;
+              targetXRef.current -= setWidth;
+            }
+          }
+
+          xRef.current = currentX;
+          if (trackRef.current) {
+            trackRef.current.style.transform = `translate3d(${currentX}px, 0, 0)`;
+          }
+        } else if (!isHoveredRef.current && !reducedMotionRef.current) {
+          // Continuous seamless right-to-left scrolling
           xRef.current -= SPEED_PX_PER_SEC * dt;
 
-          const setWidth = singleSetWidthRef.current;
           if (setWidth > 0) {
-            // Seamless infinite wrap: twin cards are identical to 0.000px
             while (xRef.current <= -2 * setWidth) {
               xRef.current += setWidth;
             }
@@ -163,6 +202,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
         isDraggingRef.current = true;
         hasDraggedRef.current = true;
         setIsGrabbing(true);
+        isSteppingRef.current = false; // Cancel any active arrow step glide
         if (e.currentTarget && e.currentTarget.setPointerCapture && pointerIdRef.current !== null) {
           try {
             e.currentTarget.setPointerCapture(pointerIdRef.current);
