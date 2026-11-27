@@ -312,26 +312,26 @@ export function Portfolio() {
       </div>
 
       {/* Quote section */}
-      <section className="dk" id="quote">
+      <section className="dk service-quote-grey" id="quote" style={{ background: '#B0BBC0', color: '#111111' }}>
         <div className="w">
           <div className="qt">
             <div className="rvl in">
-              <div className="eb">Free quote</div>
-              <h2>
-                Ready for your own <em>transformation?</em>
+              <div className="eb" style={{ color: '#8F6A00' }}>Free quote</div>
+              <h2 style={{ color: '#111111' }}>
+                Ready for your own <em style={{ color: '#8F6A00', fontStyle: 'normal' }}>transformation?</em>
               </h2>
-              <p className="lead">
+              <p className="lead" style={{ color: '#334155' }}>
                 Let us bring your vision to life with the same quality and attention to detail you see in our portfolio. Contact us today for a free consultation.
               </p>
-              <div className="ct">
+              <div className="ct" style={{ color: '#111111' }}>
                 <div>
-                  <svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652
+                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ph" /></svg>07309 092376 / 02034 880652
                 </div>
                 <div>
-                  <svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
+                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
                 </div>
                 <div>
-                  <svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
+                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
                 </div>
               </div>
             </div>

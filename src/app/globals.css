@@ -816,26 +816,30 @@ header:not(.admin-topbar) {
    ========================================================================== */
 .service-process-grey,
 .service-quote-grey,
-#contact.dk {
+#contact.dk,
+#quote.dk {
   background: #B0BBC0 !important;
   color: #111111 !important;
 }
 
 .service-process-grey h2,
 .service-quote-grey h2,
-#contact.dk h2 {
+#contact.dk h2,
+#quote.dk h2 {
   color: #111111 !important;
 }
 
 .service-process-grey .lead,
 .service-quote-grey .lead,
-#contact.dk .lead {
+#contact.dk .lead,
+#quote.dk .lead {
   color: #222222 !important;
 }
 
 .service-process-grey .eb,
 .service-quote-grey .eb,
-#contact.dk .eb {
+#contact.dk .eb,
+#quote.dk .eb {
   color: #8F6A00 !important;
 }
 
@@ -852,17 +856,20 @@ header:not(.admin-topbar) {
 }
 
 #contact.dk .ct,
-.service-quote-grey .ct {
+.service-quote-grey .ct,
+#quote.dk .ct {
   color: #111111 !important;
 }
 
 #contact.dk .ct svg,
-.service-quote-grey .ct svg {
+.service-quote-grey .ct svg,
+#quote.dk .ct svg {
   color: #111111 !important;
 }
 
 #contact.dk h2 em,
-.service-quote-grey h2 em {
+.service-quote-grey h2 em,
+#quote.dk h2 em {
   color: #8F6A00 !important;
   font-style: normal !important;
 }
