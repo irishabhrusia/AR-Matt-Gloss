@@ -4426,6 +4426,7 @@ footer :focus-visible,
     gap: 24px !important;
     align-items: stretch !important;
     will-change: transform;
+    transition: none !important;
 }
 
 .testimonials-marquee-card {

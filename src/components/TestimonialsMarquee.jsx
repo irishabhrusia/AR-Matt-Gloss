@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, useCallback, useImperativeHandle, forwardRef, useMemo } from 'react';
 
-const SPEED_PX_PER_SEC = 50; // smooth luxury reading speed
+const SPEED_PX_PER_SEC = 58; // Identical luxury smooth reading speed matching ServicesMarquee
 
 const CARD_PALETTE = ['var(--butter)', 'var(--mist)', 'var(--peach)'];
 
@@ -23,46 +23,31 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
   const [isGrabbing, setIsGrabbing] = useState(false);
 
-  // Ensure each set has at least 8 cards so the buffer width exceeds wide screens (>2900px)
-  const baseList = useMemo(() => {
+  // If reviews array has fewer than 6 items, repeat to create a rich buffer set matching ServicesMarquee
+  const cards = useMemo(() => {
     if (!reviews || reviews.length === 0) return [];
     let list = [...reviews];
-    while (list.length < 8) {
+    while (list.length < 6) {
       list = list.concat(reviews);
     }
     return list;
   }, [reviews]);
 
-  // Measure exact DOM offset distance between Set 1 and Set 2
+  // Measure track and single-set width (exact same logic as ServicesMarquee)
   const updateMetrics = useCallback(() => {
-    if (!trackRef.current || baseList.length === 0) return;
-    const cards = trackRef.current.querySelectorAll('.testimonials-marquee-card');
-    const M = baseList.length;
+    if (!trackRef.current) return;
+    const totalWidth = trackRef.current.scrollWidth;
+    const setWidth = totalWidth / 3;
+    singleSetWidthRef.current = setWidth;
 
-    if (cards.length >= 2 * M) {
-      // Sub-pixel exact distance from Card 0 to Card M (accounting for card width + gap)
-      const exactSetWidth = cards[M].offsetLeft - cards[0].offsetLeft;
-      if (exactSetWidth > 0) {
-        singleSetWidthRef.current = exactSetWidth;
-
-        // Initialize to start of Set 2 (middle buffer) if uninitialized
-        if (xRef.current === 0) {
-          xRef.current = -exactSetWidth;
-        } else {
-          // Normalize position within [-2*exactSetWidth, -exactSetWidth] without jumping
-          while (xRef.current <= -2 * exactSetWidth) {
-            xRef.current += exactSetWidth;
-          }
-          while (xRef.current >= 0) {
-            xRef.current -= exactSetWidth;
-          }
-        }
-        trackRef.current.style.transform = `translate3d(${xRef.current}px, 0, 0)`;
-      }
+    // Initialize to start of Set 2 (middle buffer) if at 0
+    if (xRef.current === 0 && setWidth > 0) {
+      xRef.current = -setWidth;
+      trackRef.current.style.transform = `translate3d(${xRef.current}px, 0, 0)`;
     }
-  }, [baseList.length]);
+  }, []);
 
-  // Expose step function for external Arrow buttons
+  // Expose step function for external Arrow buttons (no CSS transition to prevent left-to-right rewinding)
   useImperativeHandle(ref, () => ({
     step: (dir) => {
       const setWidth = singleSetWidthRef.current;
@@ -78,13 +63,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
       xRef.current = nextX;
       if (trackRef.current) {
-        trackRef.current.style.transition = 'transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)';
         trackRef.current.style.transform = `translate3d(${nextX}px, 0, 0)`;
-        setTimeout(() => {
-          if (trackRef.current) {
-            trackRef.current.style.transition = '';
-          }
-        }, 400);
       }
     },
   }));
@@ -99,7 +78,6 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
       media.addEventListener('change', handleMediaChange);
 
       updateMetrics();
-      const frameId = requestAnimationFrame(updateMetrics);
       window.addEventListener('resize', updateMetrics);
 
       let rafId;
@@ -109,13 +87,13 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
 
-        // Auto-scroll runs when NOT dragging, NOT hovered, and reduced motion is off
+        // Auto-scroll runs strictly right-to-left when NOT dragging, NOT hovered, and reduced motion is off
         if (!isDraggingRef.current && !isHoveredRef.current && !reducedMotionRef.current) {
           xRef.current -= SPEED_PX_PER_SEC * dt;
 
           const setWidth = singleSetWidthRef.current;
           if (setWidth > 0) {
-            // Mathematically seamless wrap (twin cards are identical pixel-for-pixel)
+            // Seamless infinite wrap: when passing Set 2, seamlessly wrap to Set 1 without ever scrolling backwards
             while (xRef.current <= -2 * setWidth) {
               xRef.current += setWidth;
             }
@@ -125,6 +103,8 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
           }
 
           if (trackRef.current) {
+            // Guarantee no CSS transition can ever animate this backwards
+            trackRef.current.style.transition = 'none';
             trackRef.current.style.transform = `translate3d(${xRef.current}px, 0, 0)`;
           }
         }
@@ -136,14 +116,13 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
       return () => {
         cancelAnimationFrame(rafId);
-        cancelAnimationFrame(frameId);
         window.removeEventListener('resize', updateMetrics);
         media.removeEventListener('change', handleMediaChange);
       };
     }
-  }, [baseList, updateMetrics]);
+  }, [cards, updateMetrics]);
 
-  // Pointer Drag Handlers
+  // Pointer Drag Handlers (identical to ServicesMarquee)
   const handlePointerDown = (e) => {
     if (e.button !== undefined && e.button !== 0) return;
 
@@ -191,6 +170,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
     xRef.current = nextX;
     if (trackRef.current) {
+      trackRef.current.style.transition = 'none';
       trackRef.current.style.transform = `translate3d(${nextX}px, 0, 0)`;
     }
   };
@@ -240,7 +220,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
     }
   };
 
-  if (!reviews || reviews.length === 0) return null;
+  if (!cards || cards.length === 0) return null;
 
   const renderCard = (rev, idx, prefix, isDuplicate) => {
     const bg = (rev.c && rev.c !== '#E4EDCF' && rev.c !== '#FFFFFF')
@@ -279,13 +259,13 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
     >
       <div ref={trackRef} className="testimonials-marquee-track">
         {/* Set 1: Pre-buffer for dragging backwards */}
-        {baseList.map((rev, i) => renderCard(rev, i, 'pre', true))}
+        {cards.map((rev, i) => renderCard(rev, i, 'pre', true))}
 
         {/* Set 2: Primary active cards */}
-        {baseList.map((rev, i) => renderCard(rev, i, 'main', false))}
+        {cards.map((rev, i) => renderCard(rev, i, 'main', false))}
 
         {/* Set 3: Post-buffer for continuous forward scrolling */}
-        {baseList.map((rev, i) => renderCard(rev, i, 'post', true))}
+        {cards.map((rev, i) => renderCard(rev, i, 'post', true))}
       </div>
     </div>
   );
