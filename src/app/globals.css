@@ -656,6 +656,36 @@ header:not(.admin-topbar) {
   box-shadow: 8px 8px 0 var(--acc, #FFC83B) !important;
 }
 
+/* Contact Page - Areas We Cover Grey Theme (#B0BBC0) */
+.contact-band-grey,
+.band:has(.ar) {
+  background: #B0BBC0 !important;
+  color: #111111 !important;
+}
+.contact-band-grey h2,
+.band:has(.ar) h2 {
+  color: #111111 !important;
+}
+.contact-band-grey .eb,
+.band:has(.ar) .eb {
+  color: #8F6A00 !important;
+}
+.contact-band-grey .lead,
+.band:has(.ar) .lead {
+  color: #222222 !important;
+}
+.contact-band-grey .ar span,
+.band:has(.ar) .ar span {
+  border-color: #111111 !important;
+  color: #111111 !important;
+}
+.contact-band-grey .ar span:nth-child(2),
+.band:has(.ar) .ar span:nth-child(2) {
+  background: var(--acc, #FFC83B) !important;
+  color: #1A1411 !important;
+  border-color: #111111 !important;
+}
+
 .fm {
   background: #FFFFFF !important;
   border: 2.5px solid #12251F !important;

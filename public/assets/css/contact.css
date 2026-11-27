@@ -653,17 +653,17 @@ textarea:focus {
 
 /* areas */
 .band {
-    background: var(--ink) var(--nzd);
-    color: #fff;
+    background: #B0BBC0;
+    color: #111111;
     padding: 90px 0
 }
 
 .band .eb {
-    color: var(--acc)
+    color: #8F6A00
 }
 
 .band .lead {
-    color: #BCCAC2
+    color: #222222
 }
 
 .ar {
@@ -677,7 +677,8 @@ textarea:focus {
     font-size: clamp(1.6rem, 4vw, 3rem);
     font-weight: 700;
     letter-spacing: -.03em;
-    border: 2px solid #fff;
+    border: 2px solid #111111;
+    color: #111111;
     border-radius: 99px;
     padding: 8px 34px;
     transition: .25s
@@ -686,11 +687,13 @@ textarea:focus {
 .ar span:nth-child(2) {
     background: var(--acc);
     color: var(--on);
-    border-color: var(--acc)
+    border-color: #111111
 }
 
 .ar span:hover {
-    transform: rotate(-2deg) scale(1.05)
+    transform: rotate(-2deg) scale(1.05);
+    background: #fff;
+    color: #111111;
 }
 
 .faq {

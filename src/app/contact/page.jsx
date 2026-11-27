@@ -367,13 +367,13 @@ export function Contact() {
       </div>
 
       {/* Areas */}
-      <section className="band">
+      <section className="band contact-band-grey" style={{ background: '#B0BBC0', color: '#111111' }}>
         <div className="w">
-          <div className="eb">Areas we cover</div>
-          <h2 style={{ fontSize: 'clamp(2.2rem, 5vw, 4.2rem)' }}>
+          <div className="eb" style={{ color: '#8F6A00' }}>Areas we cover</div>
+          <h2 style={{ fontSize: 'clamp(2.2rem, 5vw, 4.2rem)', color: '#111111' }}>
             Wherever you are, we’ll come to you.
           </h2>
-          <p className="lead">
+          <p className="lead" style={{ color: '#222222' }}>
             We undertake jobs within Greater London areas and up to 30 miles outside the M25.
           </p>
           <div className="ar">
