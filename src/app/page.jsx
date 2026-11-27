@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
 import { useReveal } from '@/hooks/useReveal';
@@ -300,19 +300,21 @@ export function Home() {
   const [aboutData, setAboutData] = useState(null);
   const [servicesList, setServicesList] = useState(SERVICES);
   const [portfolioList, setPortfolioList] = useState(PORTFOLIO_PROJECTS);
-  const [reviewsList, setReviewsList] = useState([]);
+  const [reviewsList, setReviewsList] = useState(DEFAULT_HOME_REVIEWS);
 
   // Testimonials Marquee State & Ref
   const testimonialsMarqueeRef = useRef(null);
 
-  const displayReviews = (reviewsList && reviewsList.length >= 4)
-    ? reviewsList
-    : [
-        ...(reviewsList || []),
-        ...DEFAULT_HOME_REVIEWS.filter(
-          (def) => !(reviewsList || []).some((r) => r.n?.toLowerCase() === def.n.toLowerCase())
-        ),
-      ];
+  const displayReviews = useMemo(() => {
+    if (!reviewsList || reviewsList.length === 0) return DEFAULT_HOME_REVIEWS;
+    const merged = [...reviewsList];
+    DEFAULT_HOME_REVIEWS.forEach((def) => {
+      if (!merged.some((r) => r.n?.toLowerCase() === def.n?.toLowerCase())) {
+        merged.push(def);
+      }
+    });
+    return merged;
+  }, [reviewsList]);
 
   // Fetch dynamic content from APIs
   useEffect(() => {

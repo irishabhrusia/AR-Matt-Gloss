@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, useCallback, useImperativeHandle, forwardRef, useMemo } from 'react';
 
-const SPEED_PX_PER_SEC = 58; // Identical luxury smooth reading speed matching ServicesMarquee
+const SPEED_PX_PER_SEC = 58; // Luxury smooth reading speed matching ServicesMarquee
 
 const CARD_PALETTE = ['var(--butter)', 'var(--mist)', 'var(--peach)'];
 
@@ -23,7 +23,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
   const [isGrabbing, setIsGrabbing] = useState(false);
 
-  // If reviews array has fewer than 6 items, repeat to create a rich buffer set matching ServicesMarquee
+  // Ensure buffer set has at least 6 cards for wide screen coverage
   const cards = useMemo(() => {
     if (!reviews || reviews.length === 0) return [];
     let list = [...reviews];
@@ -47,7 +47,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
     }
   }, []);
 
-  // Expose step function for external Arrow buttons (no CSS transition to prevent left-to-right rewinding)
+  // Expose step function for external Arrow buttons (pure instant step, zero transition conflict)
   useImperativeHandle(ref, () => ({
     step: (dir) => {
       const setWidth = singleSetWidthRef.current;
@@ -87,13 +87,12 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
 
-        // Auto-scroll runs strictly right-to-left when NOT dragging, NOT hovered, and reduced motion is off
         if (!isDraggingRef.current && !isHoveredRef.current && !reducedMotionRef.current) {
           xRef.current -= SPEED_PX_PER_SEC * dt;
 
           const setWidth = singleSetWidthRef.current;
           if (setWidth > 0) {
-            // Seamless infinite wrap: when passing Set 2, seamlessly wrap to Set 1 without ever scrolling backwards
+            // Seamless infinite wrap in both directions
             while (xRef.current <= -2 * setWidth) {
               xRef.current += setWidth;
             }
@@ -103,8 +102,6 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
           }
 
           if (trackRef.current) {
-            // Guarantee no CSS transition can ever animate this backwards
-            trackRef.current.style.transition = 'none';
             trackRef.current.style.transform = `translate3d(${xRef.current}px, 0, 0)`;
           }
         }
@@ -170,7 +167,6 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
     xRef.current = nextX;
     if (trackRef.current) {
-      trackRef.current.style.transition = 'none';
       trackRef.current.style.transform = `translate3d(${nextX}px, 0, 0)`;
     }
   };
