@@ -1668,7 +1668,7 @@ footer a:hover {
 
 .tsec {
     background: #FDFCF8;
-    padding: 100px 0 80px
+    padding: 76px 0 65px;
 }
 
 .th2 {
@@ -1676,7 +1676,7 @@ footer a:hover {
     justify-content: space-between;
     align-items: flex-end;
     gap: 40px;
-    margin-bottom: 56px;
+    margin-bottom: 34px;
 }
 
 .th2 > div {
@@ -4407,7 +4407,7 @@ footer :focus-visible,
     width: 100%;
     overflow: hidden;
     position: relative;
-    padding: 24px 0 36px;
+    padding: 16px 0 28px;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -4423,33 +4423,106 @@ footer :focus-visible,
 .testimonials-marquee-track {
     display: flex !important;
     width: max-content !important;
-    gap: 28px !important;
+    gap: 24px !important;
     align-items: stretch !important;
     will-change: transform;
 }
 
 .testimonials-marquee-card {
-    width: 380px !important;
-    min-width: 380px !important;
-    max-width: 380px !important;
-    flex: 0 0 380px !important;
+    width: 340px !important;
+    min-width: 340px !important;
+    max-width: 340px !important;
+    flex: 0 0 340px !important;
+    min-height: 330px !important;
+    height: 340px !important;
+    padding: 28px 26px 24px !important;
+    border-radius: 22px !important;
+    gap: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
     box-sizing: border-box !important;
     user-select: none !important;
     -webkit-user-select: none !important;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.testimonials-marquee-card:hover {
+    transform: translateY(-5px) !important;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12) !important;
+}
+
+.testimonials-marquee-card .ts {
+    font-size: 1.25rem !important;
+    letter-spacing: 4px !important;
+    margin-bottom: 10px !important;
+    line-height: 1 !important;
+}
+
+.testimonials-marquee-card blockquote {
+    margin: 0 !important;
+    font-size: 0.98rem !important;
+    line-height: 1.55 !important;
+    letter-spacing: -0.01em !important;
+    color: #111111 !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 4 !important;
+    line-clamp: 4 !important;
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    flex: 1 !important;
+}
+
+.testimonials-marquee-card figcaption {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-top: auto !important;
+}
+
+.testimonials-marquee-card .av {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 0.86rem !important;
+    border-radius: 50% !important;
+    background: #111111 !important;
+    color: #ffffff !important;
+    display: grid !important;
+    place-items: center !important;
+    font-weight: 600 !important;
+    flex: none !important;
+}
+
+.testimonials-marquee-card figcaption b {
+    display: block !important;
+    font-weight: 700 !important;
+    font-size: 0.92rem !important;
+    color: #111111 !important;
+    line-height: 1.25 !important;
+}
+
+.testimonials-marquee-card figcaption small {
+    color: #333333 !important;
+    font-size: 0.8rem !important;
+    display: block !important;
+    margin-top: 2px !important;
 }
 
 @media (max-width: 640px) {
     .testimonials-marquee-wrap {
-        padding: 16px 0 28px;
+        padding: 12px 0 20px;
         mask-image: linear-gradient(90deg, transparent 0%, #000000 2%, #000000 98%, transparent 100%);
         -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 2%, #000000 98%, transparent 100%);
     }
 
     .testimonials-marquee-card {
-        width: 310px !important;
-        min-width: 310px !important;
-        max-width: 310px !important;
-        flex: 0 0 310px !important;
-        padding: 34px 28px !important;
+        width: 285px !important;
+        min-width: 285px !important;
+        max-width: 285px !important;
+        flex: 0 0 285px !important;
+        min-height: 310px !important;
+        height: 320px !important;
+        padding: 24px 20px 20px !important;
+        border-radius: 18px !important;
     }
 }

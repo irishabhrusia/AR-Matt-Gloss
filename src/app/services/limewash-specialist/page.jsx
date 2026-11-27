@@ -109,8 +109,8 @@ export function LimewashSpecialist() {
 
     function blob(x, y) {
       const toneRGB = hexToRgb(TONES[activeToneIdxRef.current][0]);
-      const n = 5;
-      const R = W < 700 ? 95 : 135;
+      const n = 6;
+      const R = W < 700 ? 120 : 160;
       for (let i = 0; i < n; i++) {
         const r = R * (0.65 + Math.random() * 0.35);
         // Multi-directional bristle spread mimicking a wide block brush
@@ -118,13 +118,13 @@ export function LimewashSpecialist() {
         const dist = Math.random() * (R * 0.52);
         const ox = Math.cos(ang) * dist;
         const oy = Math.sin(ang) * dist;
-        const v = (Math.random() - 0.5) * 20;
+        const v = (Math.random() - 0.5) * 16;
         const g = cx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
         const c = `rgba(${clampByte(toneRGB[0] + v)},${clampByte(toneRGB[1] + v * 0.95)},${clampByte(toneRGB[2] + v * 0.9)},`;
-        // Soft mineral translucent layering without harsh center lines
-        g.addColorStop(0, c + (0.075 + Math.random() * 0.045) + ')');
-        g.addColorStop(0.38, c + (0.045 + Math.random() * 0.025) + ')');
-        g.addColorStop(0.72, c + (0.016 + Math.random() * 0.01) + ')');
+        // Soft mineral translucent layering with rich velvet coverage without harsh lines or gaps
+        g.addColorStop(0, c + (0.16 + Math.random() * 0.05) + ')');
+        g.addColorStop(0.42, c + (0.09 + Math.random() * 0.03) + ')');
+        g.addColorStop(0.78, c + (0.025 + Math.random() * 0.015) + ')');
         g.addColorStop(1, c + '0)');
         cx.fillStyle = g;
         cx.fillRect(x + ox - r, y + oy - r, r * 2, r * 2);
@@ -137,7 +137,7 @@ export function LimewashSpecialist() {
         ly = y;
       }
       const d = Math.hypot(x - lx, y - ly);
-      const step = W < 700 ? 16 : 20;
+      const step = W < 700 ? 14 : 18;
       const n = Math.max(1, Math.ceil(d / step));
       for (let i = 1; i <= n; i++) {
         blob(lx + (x - lx) * (i / n), ly + (y - ly) * (i / n));
@@ -149,12 +149,12 @@ export function LimewashSpecialist() {
     function sweep() {
       cancelAnimationFrame(animRef.current);
       if (RM) {
-        const stepY = W < 700 ? 48 : 60;
-        const stepX = W < 700 ? 55 : 68;
-        for (let yy = -20; yy < H + 80; yy += stepY) {
-          for (let xx = -20; xx < W + 80; xx += stepX) {
-            const ox = (Math.random() - 0.5) * 36;
-            const oy = (Math.random() - 0.5) * 36;
+        const stepY = W < 700 ? 32 : 40;
+        const stepX = W < 700 ? 45 : 55;
+        for (let yy = -40; yy < H + 80; yy += stepY) {
+          for (let xx = -40; xx < W + 80; xx += stepX) {
+            const ox = (Math.random() - 0.5) * 24;
+            const oy = (Math.random() - 0.5) * 24;
             blob(xx + ox, yy + oy);
           }
         }
@@ -164,21 +164,22 @@ export function LimewashSpecialist() {
       lx = null;
       pts = [];
 
-      // Denser rows that overlap significantly (>65% overlap) to eliminate horizontal lines
-      const rowStep = W < 700 ? 52 : 68;
-      const rows = Math.ceil((H + 80) / rowStep) + 1;
-      const colStep = W < 700 ? 75 : 95;
-      const cols = Math.ceil((W + 160) / colStep) + 1;
+      // Denser rows that overlap by >70% with unified harmonic curvature to eliminate all horizontal banding
+      const rowStep = W < 700 ? 36 : 44;
+      const rows = Math.ceil((H + 120) / rowStep) + 1;
+      const colStep = W < 700 ? 70 : 90;
+      const cols = Math.ceil((W + 180) / colStep) + 1;
 
       let d = true;
       for (let r = 0; r < rows; r++) {
-        const baseY = -30 + r * rowStep;
+        const baseY = -50 + r * rowStep;
         for (let c = 0; c < cols; c++) {
           const x = d ? (-80 + c * colStep) : (W + 80 - c * colStep);
-          // Natural sweeping curved brush arcs (wave) across the wall
-          const normX = x / (W || 1000);
-          const wave = Math.sin(normX * Math.PI * 3 + r * 1.5) * 26 + Math.cos(normX * Math.PI * 5 + r * 0.8) * 14;
-          const y = baseY + wave;
+          const normX = (x + 80) / ((W || 1000) + 160);
+          // Natural sweeping curved brush arcs in unison across all rows to prevent row divergence
+          const wave = Math.sin(normX * Math.PI * 2) * 14;
+          const jitterY = (Math.random() - 0.5) * 6;
+          const y = baseY + wave + jitterY;
           pts.push([Math.round(x), Math.round(y)]);
         }
         d = !d;
@@ -190,7 +191,7 @@ export function LimewashSpecialist() {
 
       function f() {
         if (!auto) return;
-        const sp = Math.max(24, Math.min(38, (W || 1000) / 35));
+        const sp = Math.max(50, Math.min(80, (W || 1000) / 16));
         const t = pts[pi];
         const dx = t[0] - px;
         const dy = t[1] - py;
