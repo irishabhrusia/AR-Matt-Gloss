@@ -117,6 +117,57 @@ const HOME_SERVICE_CARDS = [
   },
 ];
 
+const DEFAULT_HOME_REVIEWS = [
+  {
+    q: 'Outstanding work from start to finish. The team was professional, punctual, and the quality of their painting exceeded my expectations.',
+    n: 'Marcus Thompson',
+    l: 'Kensington, London',
+    c: '#F6CA4B',
+  },
+  {
+    q: 'I hired Jimmy and the team from AR Matt & Gloss for my entire home exterior. They were meticulous with preparation and the finish is flawless.',
+    n: 'Priya Sharma',
+    l: 'Fulham, London',
+    c: '#94C8E8',
+  },
+  {
+    q: 'The attention to detail was impressive. They took the time to protect all my furniture and cleaned up thoroughly each day.',
+    n: 'Elena Rodriguez',
+    l: 'Paddington, London',
+    c: '#F2AE97',
+  },
+  {
+    q: 'Professional team that delivered exactly what they promised. The cabinet refinishing transformed my kitchen completely. Great value for the quality of work.',
+    n: 'James Chen',
+    l: 'Putney, London',
+    c: '#F6CA4B',
+  },
+  {
+    q: 'From the initial quote to the final walkthrough, everything was handled professionally. The painters were courteous and the results speak for themselves.',
+    n: 'Sarah Mitchell',
+    l: 'Chelsea, London',
+    c: '#94C8E8',
+  },
+  {
+    q: 'I have used Jimmy and the team from AR Matt & Gloss for multiple projects now. Their consistency in quality and reliability is why I keep coming back.',
+    n: 'David Okonkwo',
+    l: 'Camden Town, London',
+    c: '#F2AE97',
+  },
+  {
+    q: 'I can’t thank enough Jimmy and the team who was able to paint exterior of our house and repair my roof soffits without £4k scaffolding. Highly recommend!',
+    n: 'Lisa Anderson',
+    l: 'Hampstead, London',
+    c: '#F6CA4B',
+  },
+  {
+    q: 'Quick, efficient, and high quality. They completed my office painting over the weekend with minimal disruption to our business. Very impressed.',
+    n: 'Raj Patel',
+    l: 'Richmond, Surrey',
+    c: '#94C8E8',
+  },
+];
+
 export function Home() {
   usePageStyle('/assets/css/home.css?v=2');
   useReveal();
@@ -249,6 +300,91 @@ export function Home() {
   const [servicesList, setServicesList] = useState(SERVICES);
   const [portfolioList, setPortfolioList] = useState(PORTFOLIO_PROJECTS);
   const [reviewsList, setReviewsList] = useState([]);
+
+  // Testimonials Carousel State & Controls
+  const reviewsTrackRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+  const [activeDot, setActiveDot] = useState(0);
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const scrollLeftRef = useRef(0);
+
+  const displayReviews = (reviewsList && reviewsList.length >= 4)
+    ? reviewsList
+    : [
+        ...(reviewsList || []),
+        ...DEFAULT_HOME_REVIEWS.filter(
+          (def) => !(reviewsList || []).some((r) => r.n?.toLowerCase() === def.n.toLowerCase())
+        ),
+      ];
+
+  const checkReviewsScroll = () => {
+    const el = reviewsTrackRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 15);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 15);
+    const cardEl = el.querySelector('.tc');
+    const step = cardEl ? (cardEl.offsetWidth + 28) : 408;
+    const curIdx = Math.round(el.scrollLeft / step);
+    setActiveDot(Math.max(0, Math.min(displayReviews.length - 1, curIdx)));
+  };
+
+  useEffect(() => {
+    const el = reviewsTrackRef.current;
+    if (!el) return;
+    checkReviewsScroll();
+    el.addEventListener('scroll', checkReviewsScroll, { passive: true });
+    window.addEventListener('resize', checkReviewsScroll);
+    return () => {
+      el.removeEventListener('scroll', checkReviewsScroll);
+      window.removeEventListener('resize', checkReviewsScroll);
+    };
+  }, [displayReviews.length]);
+
+  const scrollReviews = (dir) => {
+    const el = reviewsTrackRef.current;
+    if (!el) return;
+    const cardEl = el.querySelector('.tc');
+    const scrollAmount = cardEl ? (cardEl.offsetWidth + 28) : 408;
+    el.scrollBy({
+      left: dir === 'left' ? -scrollAmount : scrollAmount,
+      behavior: 'smooth',
+    });
+  };
+
+  const scrollToReview = (idx) => {
+    const el = reviewsTrackRef.current;
+    if (!el) return;
+    const cardEl = el.querySelector('.tc');
+    const step = cardEl ? (cardEl.offsetWidth + 28) : 408;
+    el.scrollTo({
+      left: idx * step,
+      behavior: 'smooth',
+    });
+  };
+
+  const handleMouseDown = (e) => {
+    const el = reviewsTrackRef.current;
+    if (!el) return;
+    isDraggingRef.current = true;
+    startXRef.current = e.pageX - el.offsetLeft;
+    scrollLeftRef.current = el.scrollLeft;
+  };
+
+  const handleMouseMove = (e) => {
+    if (!isDraggingRef.current) return;
+    e.preventDefault();
+    const el = reviewsTrackRef.current;
+    if (!el) return;
+    const x = e.pageX - el.offsetLeft;
+    const walk = (x - startXRef.current) * 1.3;
+    el.scrollLeft = scrollLeftRef.current - walk;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    isDraggingRef.current = false;
+  };
 
   // Fetch dynamic content from APIs
   useEffect(() => {
@@ -987,32 +1123,50 @@ export function Home() {
               <div className="ey2"><i></i>{homeData.testimonialsIntro?.eyebrow || 'Kind words, real people'}</div>
               <h2>{homeData.testimonialsIntro?.headline || 'Loved by the people we work with.'}</h2>
             </div>
-            <p>{homeData.testimonialsIntro?.lead || 'Feedback published on AR Matt & Gloss Decorators’ existing Testimonials page.'}</p>
+            <div className="th2-actions">
+              <p>{homeData.testimonialsIntro?.lead || 'Feedback published on AR Matt & Gloss Decorators’ existing Testimonials page.'}</p>
+              <div className="t-nav-btns">
+                <button
+                  type="button"
+                  onClick={() => scrollReviews('left')}
+                  disabled={!canScrollLeft}
+                  className="t-nav-btn"
+                  aria-label="Previous testimonials"
+                  title="Previous"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollReviews('right')}
+                  disabled={!canScrollRight}
+                  className="t-nav-btn"
+                  aria-label="Next testimonials"
+                  title="Next"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="tg3">
-            {(reviewsList.length ? reviewsList.slice(0, 3) : [
-              {
-                q: 'Outstanding work from start to finish. The team was professional, punctual, and the quality of their painting exceeded my expectations.',
-                n: 'Marcus Thompson',
-                l: 'Kensington, London',
-                c: '#F6CA4B',
-              },
-              {
-                q: 'I hired Jimmy and the team from AR Matt & Gloss for my entire home exterior. They were meticulous with preparation and the finish is flawless.',
-                n: 'Priya Sharma',
-                l: 'Fulham, London',
-                c: '#94C8E8',
-              },
-              {
-                q: 'The attention to detail was impressive. They took the time to protect all my furniture and cleaned up thoroughly each day.',
-                n: 'Elena Rodriguez',
-                l: 'Paddington, London',
-                c: '#F2AE97',
-              },
-            ]).map((rev, i) => {
-              const bg = (rev.c && rev.c !== '#E4EDCF') ? rev.c : (i % 3 === 0 ? 'var(--butter)' : i % 3 === 1 ? 'var(--mist)' : 'var(--peach)');
+          <div
+            className="tg3"
+            ref={reviewsTrackRef}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUpOrLeave}
+            onMouseLeave={handleMouseUpOrLeave}
+          >
+            {displayReviews.map((rev, i) => {
+              const bg = (rev.c && rev.c !== '#E4EDCF' && rev.c !== '#FFFFFF')
+                ? rev.c
+                : (i % 3 === 0 ? 'var(--butter)' : i % 3 === 1 ? 'var(--mist)' : 'var(--peach)');
               return (
-                <figure key={i} className="tc rvl" style={{ background: bg }}>
+                <figure key={rev.id || i} className="tc rvl" style={{ background: bg }}>
                   <div className="ts">★★★★★</div>
                   <blockquote>“{rev.q}”</blockquote>
                   <figcaption>
@@ -1023,7 +1177,18 @@ export function Home() {
               );
             })}
           </div>
-          <div style={{ textAlign: 'center', marginTop: '34px' }}>
+          <div className="t-dots">
+            {displayReviews.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={`t-dot ${activeDot === i ? 'on' : ''}`}
+                onClick={() => scrollToReview(i)}
+                aria-label={`Go to testimonial ${i + 1}`}
+              />
+            ))}
+          </div>
+          <div style={{ textAlign: 'center', marginTop: '30px' }}>
             <Link className="btn p" href="/testimonials">
               Read all testimonials{' '}
               <svg className="i">
