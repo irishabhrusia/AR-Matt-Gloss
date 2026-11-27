@@ -4399,3 +4399,57 @@ footer :focus-visible,
         flex: 0 0 300px !important;
     }
 }
+
+/* ==========================================================================
+   Homepage Testimonials Auto-Scroll Marquee (Pause on Hover)
+   ========================================================================== */
+.testimonials-marquee-wrap {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 24px 0 36px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+    mask-image: linear-gradient(90deg, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 4%, #000000 96%, transparent 100%);
+}
+
+.testimonials-marquee-wrap.is-dragging {
+    cursor: grabbing !important;
+}
+
+.testimonials-marquee-track {
+    display: flex !important;
+    width: max-content !important;
+    gap: 28px !important;
+    align-items: stretch !important;
+    will-change: transform;
+}
+
+.testimonials-marquee-card {
+    width: 380px !important;
+    min-width: 380px !important;
+    max-width: 380px !important;
+    flex: 0 0 380px !important;
+    box-sizing: border-box !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+@media (max-width: 640px) {
+    .testimonials-marquee-wrap {
+        padding: 16px 0 28px;
+        mask-image: linear-gradient(90deg, transparent 0%, #000000 2%, #000000 98%, transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 2%, #000000 98%, transparent 100%);
+    }
+
+    .testimonials-marquee-card {
+        width: 310px !important;
+        min-width: 310px !important;
+        max-width: 310px !important;
+        flex: 0 0 310px !important;
+        padding: 34px 28px !important;
+    }
+}

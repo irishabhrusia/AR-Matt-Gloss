@@ -6,6 +6,7 @@ import { useReveal } from '@/hooks/useReveal';
 import { SERVICES } from '@/data/servicesData';
 import { PORTFOLIO_PROJECTS, getImageUrl } from '@/data/portfolioData';
 import ServicesMarquee from '@/components/ServicesMarquee';
+import TestimonialsMarquee from '@/components/TestimonialsMarquee';
 
 const COLORS = [
   ['#FFC62E', 'Sunshine'],
@@ -301,14 +302,8 @@ export function Home() {
   const [portfolioList, setPortfolioList] = useState(PORTFOLIO_PROJECTS);
   const [reviewsList, setReviewsList] = useState([]);
 
-  // Testimonials Carousel State & Controls
-  const reviewsTrackRef = useRef(null);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(true);
-  const [activeDot, setActiveDot] = useState(0);
-  const isDraggingRef = useRef(false);
-  const startXRef = useRef(0);
-  const scrollLeftRef = useRef(0);
+  // Testimonials Marquee State & Ref
+  const testimonialsMarqueeRef = useRef(null);
 
   const displayReviews = (reviewsList && reviewsList.length >= 4)
     ? reviewsList
@@ -318,73 +313,6 @@ export function Home() {
           (def) => !(reviewsList || []).some((r) => r.n?.toLowerCase() === def.n.toLowerCase())
         ),
       ];
-
-  const checkReviewsScroll = () => {
-    const el = reviewsTrackRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 15);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 15);
-    const cardEl = el.querySelector('.tc');
-    const step = cardEl ? (cardEl.offsetWidth + 28) : 408;
-    const curIdx = Math.round(el.scrollLeft / step);
-    setActiveDot(Math.max(0, Math.min(displayReviews.length - 1, curIdx)));
-  };
-
-  useEffect(() => {
-    const el = reviewsTrackRef.current;
-    if (!el) return;
-    checkReviewsScroll();
-    el.addEventListener('scroll', checkReviewsScroll, { passive: true });
-    window.addEventListener('resize', checkReviewsScroll);
-    return () => {
-      el.removeEventListener('scroll', checkReviewsScroll);
-      window.removeEventListener('resize', checkReviewsScroll);
-    };
-  }, [displayReviews.length]);
-
-  const scrollReviews = (dir) => {
-    const el = reviewsTrackRef.current;
-    if (!el) return;
-    const cardEl = el.querySelector('.tc');
-    const scrollAmount = cardEl ? (cardEl.offsetWidth + 28) : 408;
-    el.scrollBy({
-      left: dir === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth',
-    });
-  };
-
-  const scrollToReview = (idx) => {
-    const el = reviewsTrackRef.current;
-    if (!el) return;
-    const cardEl = el.querySelector('.tc');
-    const step = cardEl ? (cardEl.offsetWidth + 28) : 408;
-    el.scrollTo({
-      left: idx * step,
-      behavior: 'smooth',
-    });
-  };
-
-  const handleMouseDown = (e) => {
-    const el = reviewsTrackRef.current;
-    if (!el) return;
-    isDraggingRef.current = true;
-    startXRef.current = e.pageX - el.offsetLeft;
-    scrollLeftRef.current = el.scrollLeft;
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isDraggingRef.current) return;
-    e.preventDefault();
-    const el = reviewsTrackRef.current;
-    if (!el) return;
-    const x = e.pageX - el.offsetLeft;
-    const walk = (x - startXRef.current) * 1.3;
-    el.scrollLeft = scrollLeftRef.current - walk;
-  };
-
-  const handleMouseUpOrLeave = () => {
-    isDraggingRef.current = false;
-  };
 
   // Fetch dynamic content from APIs
   useEffect(() => {
@@ -1128,10 +1056,9 @@ export function Home() {
               <div className="t-nav-btns">
                 <button
                   type="button"
-                  onClick={() => scrollReviews('left')}
-                  disabled={!canScrollLeft}
+                  onClick={() => testimonialsMarqueeRef.current?.step('left')}
                   className="t-nav-btn"
-                  aria-label="Previous testimonials"
+                  aria-label="Previous testimonial"
                   title="Previous"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1140,10 +1067,9 @@ export function Home() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => scrollReviews('right')}
-                  disabled={!canScrollRight}
+                  onClick={() => testimonialsMarqueeRef.current?.step('right')}
                   className="t-nav-btn"
-                  aria-label="Next testimonials"
+                  aria-label="Next testimonial"
                   title="Next"
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1153,41 +1079,9 @@ export function Home() {
               </div>
             </div>
           </div>
-          <div
-            className="tg3"
-            ref={reviewsTrackRef}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUpOrLeave}
-            onMouseLeave={handleMouseUpOrLeave}
-          >
-            {displayReviews.map((rev, i) => {
-              const bg = (rev.c && rev.c !== '#E4EDCF' && rev.c !== '#FFFFFF')
-                ? rev.c
-                : (i % 3 === 0 ? 'var(--butter)' : i % 3 === 1 ? 'var(--mist)' : 'var(--peach)');
-              return (
-                <figure key={rev.id || i} className="tc rvl" style={{ background: bg }}>
-                  <div className="ts">★★★★★</div>
-                  <blockquote>“{rev.q}”</blockquote>
-                  <figcaption>
-                    <span className="av">{(rev.n || 'C').split(' ').map((x) => x[0]).join('')}</span>
-                    <span><b>{rev.n}</b><small>{rev.l}</small></span>
-                  </figcaption>
-                </figure>
-              );
-            })}
-          </div>
-          <div className="t-dots">
-            {displayReviews.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                className={`t-dot ${activeDot === i ? 'on' : ''}`}
-                onClick={() => scrollToReview(i)}
-                aria-label={`Go to testimonial ${i + 1}`}
-              />
-            ))}
-          </div>
+
+          {/* Continuous Auto-Scrolling Testimonials Marquee with Pause-on-Hover */}
+          <TestimonialsMarquee ref={testimonialsMarqueeRef} reviews={displayReviews} />
           <div style={{ textAlign: 'center', marginTop: '30px' }}>
             <Link className="btn p" href="/testimonials">
               Read all testimonials{' '}
