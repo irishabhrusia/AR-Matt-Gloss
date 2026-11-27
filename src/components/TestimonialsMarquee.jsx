@@ -2,7 +2,7 @@
 
 import React, { useRef, useState, useEffect, useCallback, useImperativeHandle, forwardRef, useMemo } from 'react';
 
-const SPEED_PX_PER_SEC = 58; // Luxury smooth reading speed matching ServicesMarquee
+const SPEED_PX_PER_SEC = 55; // Silky smooth reading speed
 
 const CARD_PALETTE = ['var(--butter)', 'var(--mist)', 'var(--peach)'];
 
@@ -33,21 +33,34 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
     return list;
   }, [reviews]);
 
-  // Measure track and single-set width (exact same logic as ServicesMarquee)
+  // Measure exact sub-pixel set distance (Card 0 to Card N)
   const updateMetrics = useCallback(() => {
     if (!trackRef.current) return;
-    const totalWidth = trackRef.current.scrollWidth;
-    const setWidth = totalWidth / 3;
-    singleSetWidthRef.current = setWidth;
+    const cardEls = trackRef.current.querySelectorAll('.testimonials-marquee-card');
+    const N = cards.length;
+    let setWidth = 0;
 
-    // Initialize to start of Set 2 (middle buffer) if at 0
-    if (xRef.current === 0 && setWidth > 0) {
-      xRef.current = -setWidth;
-      trackRef.current.style.transform = `translate3d(${xRef.current}px, 0, 0)`;
+    if (cardEls.length >= 2 * N && cardEls[N] && cardEls[0]) {
+      setWidth = cardEls[N].offsetLeft - cardEls[0].offsetLeft;
     }
-  }, []);
 
-  // Expose step function for external Arrow buttons (pure instant step, zero transition conflict)
+    // Fallback: accounting for gap (scrollWidth has 3 sets and 3N-1 gaps)
+    if (!setWidth || setWidth <= 0) {
+      setWidth = (trackRef.current.scrollWidth + 24) / 3;
+    }
+
+    if (setWidth > 0) {
+      singleSetWidthRef.current = setWidth;
+
+      // Initialize to start of Set 2 (middle buffer) if uninitialized
+      if (xRef.current === 0) {
+        xRef.current = -setWidth;
+        trackRef.current.style.transform = `translate3d(${xRef.current}px, 0, 0)`;
+      }
+    }
+  }, [cards.length]);
+
+  // Expose step function for external Arrow buttons
   useImperativeHandle(ref, () => ({
     step: (dir) => {
       const setWidth = singleSetWidthRef.current;
@@ -80,11 +93,19 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
       updateMetrics();
       window.addEventListener('resize', updateMetrics);
 
+      let ro;
+      if (typeof ResizeObserver !== 'undefined' && trackRef.current) {
+        ro = new ResizeObserver(() => {
+          updateMetrics();
+        });
+        ro.observe(trackRef.current);
+      }
+
       let rafId;
       let lastTime = performance.now();
 
       const animate = (now) => {
-        const dt = Math.min((now - lastTime) / 1000, 0.1);
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
 
         if (!isDraggingRef.current && !isHoveredRef.current && !reducedMotionRef.current) {
@@ -92,7 +113,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
 
           const setWidth = singleSetWidthRef.current;
           if (setWidth > 0) {
-            // Seamless infinite wrap in both directions
+            // Seamless infinite wrap: twin cards are identical to 0.000px
             while (xRef.current <= -2 * setWidth) {
               xRef.current += setWidth;
             }
@@ -115,11 +136,12 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
         cancelAnimationFrame(rafId);
         window.removeEventListener('resize', updateMetrics);
         media.removeEventListener('change', handleMediaChange);
+        if (ro) ro.disconnect();
       };
     }
   }, [cards, updateMetrics]);
 
-  // Pointer Drag Handlers (identical to ServicesMarquee)
+  // Pointer Drag Handlers
   const handlePointerDown = (e) => {
     if (e.button !== undefined && e.button !== 0) return;
 
@@ -226,7 +248,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
     return (
       <figure
         key={`${prefix}-${rev.id || rev.n || idx}-${idx}`}
-        className="tc testimonials-marquee-card"
+        className="testimonials-marquee-card"
         style={{ background: bg }}
         aria-hidden={isDuplicate ? 'true' : undefined}
       >

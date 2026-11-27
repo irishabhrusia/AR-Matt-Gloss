@@ -4426,7 +4426,9 @@ footer :focus-visible,
     gap: 24px !important;
     align-items: stretch !important;
     will-change: transform;
-    transition: none !important;
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .testimonials-marquee-card {
@@ -4445,11 +4447,13 @@ footer :focus-visible,
     box-sizing: border-box !important;
     user-select: none !important;
     -webkit-user-select: none !important;
+    transform: translateZ(0);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .05), 0 8px 18px -12px rgba(0, 0, 0, .18) !important;
     transition: transform 0.25s ease, box-shadow 0.25s ease !important;
 }
 
 .testimonials-marquee-card:hover {
-    transform: translateY(-5px) !important;
+    transform: translateY(-5px) translateZ(0) !important;
     box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12) !important;
 }
 
