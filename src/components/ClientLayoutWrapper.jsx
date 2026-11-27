@@ -10,6 +10,7 @@ import { MobileMenu } from './MobileMenu';
 import { MobileBottomBar } from './MobileBottomBar';
 import { Footer } from './Footer';
 import { WhatsAppButton } from './WhatsAppButton';
+import { PageStyleManager } from './PageStyleManager';
 
 export default function ClientLayoutWrapper({ children }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -21,19 +22,22 @@ export default function ClientLayoutWrapper({ children }) {
   }
 
   return (
-    <PaintTransition>
-      <ScrollToTopAndHash />
-      <SvgDefs />
-      <ScrollProgress />
+    <>
+      <PageStyleManager />
+      <PaintTransition>
+        <ScrollToTopAndHash />
+        <SvgDefs />
+        <ScrollProgress />
 
-      <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
-      <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
+        <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+        <MobileMenu isOpen={menuOpen} onClose={() => setMenuOpen(false)} />
 
-      {children}
+        {children}
 
-      <WhatsAppButton />
-      <Footer />
-      <MobileBottomBar />
-    </PaintTransition>
+        <WhatsAppButton />
+        <Footer />
+        <MobileBottomBar />
+      </PaintTransition>
+    </>
   );
 }
