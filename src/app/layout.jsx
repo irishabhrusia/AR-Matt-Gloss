@@ -17,10 +17,11 @@ export default function RootLayout({ children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
         <link rel="icon" type="image/svg+xml" href="/assets/graphics/favicon.svg" />
 
         {/* Preload stylesheets for instantaneous navigation */}
+        <link rel="preload" href="/assets/css/admin.css" as="style" />
         <link rel="preload" href="/assets/css/home.css" as="style" />
         <link rel="preload" href="/assets/css/services.css" as="style" />
         <link rel="preload" href="/assets/css/portfolio.css" as="style" />

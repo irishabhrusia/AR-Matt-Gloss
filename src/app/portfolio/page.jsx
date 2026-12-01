@@ -12,7 +12,6 @@ export function Portfolio() {
 
   const [projectsList, setProjectsList] = useState(PORTFOLIO_PROJECTS);
   const [curCategory, setCurCategory] = useState('All');
-  const [activeCaseIdx, setActiveCaseIdx] = useState(0);
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [phoneVal, setPhoneVal] = useState('');
@@ -68,91 +67,10 @@ export function Portfolio() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [lightboxIdx, allPhotos.length]);
 
-  // Scroll par active case track karna (floating index ke liye)
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idx = +entry.target.dataset.i;
-            setActiveCaseIdx(idx);
-          }
-        });
-      },
-      { rootMargin: '-45% 0px -45% 0px' }
-    );
-
-    const caseElements = document.querySelectorAll('.case');
-    caseElements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, [curCategory]);
-
   const activeProjectsCount = getFilteredCount(curCategory);
 
-  // Seamless marquee array builder: generates 2 identical halves with at least 18 items per half
-  const createSeamlessList = (items, minHalfCount = 18) => {
-    if (!items || items.length === 0) return [];
-    let singleHalf = [];
-    while (singleHalf.length < minHalfCount) {
-      singleHalf = singleHalf.concat(items);
-    }
-    return [...singleHalf, ...singleHalf];
-  };
-
-  const row1List = createSeamlessList(projectsList.map((p) => ({
-    url: getImageUrl(p.imgAfter),
-    title: p.title || 'Completed Finish'
-  })));
-
-  const row2List = createSeamlessList([...projectsList].reverse().map((p) => ({
-    url: getImageUrl(p.imgBefore),
-    title: p.title || 'In-Progress Project'
-  })));
-
   return (
-    <main>
-      <style dangerouslySetInnerHTML={{ __html: `
-        @keyframes marqueeScrollLeft {
-          0% { transform: translate3d(0, 0, 0); }
-          100% { transform: translate3d(-50%, 0, 0); }
-        }
-        @keyframes marqueeScrollRight {
-          0% { transform: translate3d(-50%, 0, 0); }
-          100% { transform: translate3d(0, 0, 0); }
-        }
-        .rw-scroll-left {
-          display: flex !important;
-          gap: 14px !important;
-          width: max-content !important;
-          will-change: transform !important;
-          animation: marqueeScrollLeft 48s linear infinite !important;
-        }
-        .rw-scroll-right {
-          display: flex !important;
-          gap: 14px !important;
-          width: max-content !important;
-          will-change: transform !important;
-          animation: marqueeScrollRight 52s linear infinite !important;
-        }
-        .rows .rw img {
-          flex-shrink: 0 !important;
-          user-select: none !important;
-          width: 210px !important;
-          height: 250px !important;
-          object-fit: cover !important;
-          border-radius: 22px !important;
-          border: 2px solid var(--ink) !important;
-          background: var(--paper2) !important;
-        }
-        @media (max-width: 980px) {
-          .rows .rw img {
-            width: 150px !important;
-            height: 190px !important;
-          }
-        }
-      `}} />
-
+    <main className="portfolio-page">
       {/* Hero */}
       <div className="hero">
         <div className="w">
@@ -172,38 +90,6 @@ export function Portfolio() {
               <div><b data-n="24">0</b><span>Real photos</span></div>
               <div><b data-n="28">0</b><span>Years of experience</span></div>
             </div>
-          </div>
-        </div>
-
-        {/* Tilted marquee rows (Dual infinite continuous runners) */}
-        <div className="rows" aria-hidden="true" style={{ overflow: 'hidden' }}>
-          <div className="rw rw-scroll-left" id="r1">
-            {row1List.map((item, i) => (
-              <img
-                key={`r1-${i}`}
-                src={item.url}
-                alt={item.title}
-                loading="eager"
-                decoding="async"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            ))}
-          </div>
-          <div className="rw rv rw-scroll-right" id="r2">
-            {row2List.map((item, i) => (
-              <img
-                key={`r2-${i}`}
-                src={item.url}
-                alt={item.title}
-                loading="eager"
-                decoding="async"
-                onError={(e) => {
-                  e.currentTarget.style.display = 'none';
-                }}
-              />
-            ))}
           </div>
         </div>
       </div>
@@ -228,41 +114,19 @@ export function Portfolio() {
         </div>
       </div>
 
-      {/* Floating side index (desktop) */}
-      <aside className="ix" id="ix" aria-label="Projects">
-        {projectsList.map((p, i) => {
-          const isGone = !(curCategory === 'All' || p.category === curCategory);
-          return (
-            <a
-              key={i}
-              href={`#c${i}`}
-              className={`${i === activeCaseIdx ? 'on' : ''} ${isGone ? 'gone' : ''}`}
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById(`c${i}`)?.scrollIntoView({ behavior: 'smooth' });
-              }}
-            >
-              <span className="ix-tip">{p.title}</span>
-              <span className="ix-num">{i + 1}</span>
-            </a>
-          );
-        })}
-      </aside>
-
       {/* Project cases */}
       <div className="w">
         <section className="cases" id="cases" aria-label="Project case studies">
-          {projectsList.map((p, i) => {
-            const isHidden = !(curCategory === 'All' || p.category === curCategory);
-            if (isHidden) return null;
-
-            return (
+          {projectsList
+            .map((p, origIdx) => ({ p, origIdx }))
+            .filter(({ p }) => curCategory === 'All' || p.category === curCategory)
+            .map(({ p, origIdx }, visIdx) => (
               <article
-                key={i}
-                className={`case rvl in ${i % 2 ? 'rev' : ''}`}
-                id={`c${i}`}
+                key={p._id || p.id || origIdx}
+                className={`case rvl in ${visIdx % 2 ? 'rev' : ''}`}
+                id={`c${origIdx}`}
                 data-g={p.category}
-                data-i={i}
+                data-i={origIdx}
               >
                 <div className="row">
                   <div className="info">
@@ -285,8 +149,8 @@ export function Portfolio() {
                     role="button"
                     aria-label={`Enlarge ${p.title} photo 1`}
                     style={{ '--u': `url('${getImageUrl(p.imgBefore)}')`, cursor: 'pointer' }}
-                    onClick={() => setLightboxIdx(i * 2)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(i * 2); }}
+                    onClick={() => setLightboxIdx(origIdx * 2)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(origIdx * 2); }}
                   >
                     <img src={getImageUrl(p.imgBefore)} alt={`${p.title} photo 1`} loading="lazy" />
                     <span className="en">⤢ Enlarge</span>
@@ -298,40 +162,39 @@ export function Portfolio() {
                     role="button"
                     aria-label={`Enlarge ${p.title} photo 2`}
                     style={{ '--u': `url('${getImageUrl(p.imgAfter)}')`, cursor: 'pointer' }}
-                    onClick={() => setLightboxIdx(i * 2 + 1)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(i * 2 + 1); }}
+                    onClick={() => setLightboxIdx(origIdx * 2 + 1)}
+                    onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(origIdx * 2 + 1); }}
                   >
                     <img src={getImageUrl(p.imgAfter)} alt={`${p.title} photo 2`} loading="lazy" />
                     <span className="en">⤢ Enlarge</span>
                   </figure>
                 </div>
               </article>
-            );
-          })}
+            ))}
         </section>
       </div>
 
       {/* Quote section */}
-      <section className="dk service-quote-grey" id="quote" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="portfolio-quote" id="quote">
         <div className="w">
           <div className="qt">
             <div className="rvl in">
-              <div className="eb" style={{ color: '#8F6A00' }}>Free quote</div>
-              <h2 style={{ color: '#111111' }}>
-                Ready for your own <em style={{ color: '#8F6A00', fontStyle: 'normal' }}>transformation?</em>
+              <div className="eb">Free quote</div>
+              <h2>
+                Ready for your own <em>transformation?</em>
               </h2>
-              <p className="lead" style={{ color: '#334155' }}>
+              <p className="lead">
                 Let us bring your vision to life with the same quality and attention to detail you see in our portfolio. Contact us today for a free consultation.
               </p>
-              <div className="ct" style={{ color: '#111111' }}>
+              <div className="ct">
                 <div>
-                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ph" /></svg>07309 092376 / 02034 880652
+                  <svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652
                 </div>
                 <div>
-                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
+                  <svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
                 </div>
                 <div>
-                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
+                  <svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
                 </div>
               </div>
             </div>

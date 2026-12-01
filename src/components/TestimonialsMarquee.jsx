@@ -8,8 +8,6 @@ const STEP_DURATION = 420; // 420ms luxury smooth glide for arrow buttons
 // High-end luxury ease-out cubic for butter-smooth carousel glide
 const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
-const CARD_PALETTE = ['var(--butter)', 'var(--mist)', 'var(--peach)'];
-
 const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = [] }, ref) {
   const wrapRef = useRef(null);
   const trackRef = useRef(null);
@@ -286,9 +284,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
   if (!cards || cards.length === 0) return null;
 
   const renderCard = (rev, idx, prefix, isDuplicate) => {
-    const bg = (rev.c && rev.c !== '#E4EDCF' && rev.c !== '#FFFFFF')
-      ? rev.c
-      : CARD_PALETTE[idx % CARD_PALETTE.length];
+    const bg = '#FFFFFF';
 
     return (
       <figure

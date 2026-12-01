@@ -2,13 +2,13 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import BrandLogo from './BrandLogo';
 
 export function Header({ menuOpen, setMenuOpen }) {
   const pathname = usePathname() || '/';
   const path = pathname;
 
   const [phone, setPhone] = useState('07309 092376');
-  const [logo, setLogo] = useState('https://horizons-cdn.hostinger.com/f595585e-4a4f-4dfc-a114-05631f9697b2/1275896739a421cf642ea5e88346c08b.png');
 
   useEffect(() => {
     fetch('/api/settings')
@@ -16,7 +16,6 @@ export function Header({ menuOpen, setMenuOpen }) {
       .then((json) => {
         if (json.success && json.settings) {
           if (json.settings.company?.phone1) setPhone(json.settings.company.phone1);
-          if (json.settings.footer?.logoUrl) setLogo(json.settings.footer.logoUrl);
         }
       })
       .catch((err) => console.error('Error loading header settings:', err));
@@ -54,13 +53,15 @@ export function Header({ menuOpen, setMenuOpen }) {
       <div className="w">
         <Link className="logo" href="/" onClick={handleHomeClick}>
           <img
-            src={logo}
+            src="/assets/images/header-logo.jpg"
             alt="AR Matt & Gloss Decorators"
+            style={{ mixBlendMode: 'multiply' }}
             onError={(e) => {
               e.target.onerror = null;
               e.target.src = '/assets/graphics/brand-fallback.svg';
             }}
           />
+          <BrandLogo />
         </Link>
         <nav>
           <Link className={isHome ? 'on' : ''} href="/" onClick={handleHomeClick}>Home</Link>

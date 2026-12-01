@@ -7,7 +7,7 @@ export default function ServiceCard({ svc, isDuplicate = false }) {
     <Link
       href={svc.slug === 'limewash-specialist' ? '/services/limewash-specialist' : `/services/${svc.slug}`}
       className={`home-service-card services-marquee-card ${svc.popular ? 'is-popular' : ''}`}
-      style={{ background: svc.bg, cursor: 'pointer' }}
+      style={{ background: svc.bg || '#FFFFFF', cursor: 'pointer' }}
       aria-hidden={isDuplicate ? 'true' : undefined}
       tabIndex={isDuplicate ? -1 : undefined}
       draggable={false}
@@ -67,7 +67,7 @@ export default function ServiceCard({ svc, isDuplicate = false }) {
       <ul className="service-card-bullets">
         {svc.bullets.map((bullet, bi) => (
           <li key={bi}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111111" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="bullet-check">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="bullet-check">
               <polyline points="20 6 9 17 4 12" />
             </svg>
             <span>{bullet}</span>

@@ -157,7 +157,7 @@ export function Contact() {
   };
 
   return (
-    <main>
+    <main className="contact-page">
       {/* Hero */}
       <div className="hero">
         <div className="bg" aria-hidden="true">Hi</div>
@@ -204,7 +204,7 @@ export function Contact() {
               <div>
                 <small>Email</small>
                 <h3>Write to us</h3>
-                <p style={{ wordBreak: 'break-word', fontWeight: 600, color: 'var(--ink)', fontSize: '.98rem' }}>
+                <p className="cd-val" style={{ wordBreak: 'break-word' }}>
                   {companyInfo.email}
                 </p>
               </div>
@@ -222,7 +222,7 @@ export function Contact() {
               <div>
                 <small>Address</small>
                 <h3>Visit us</h3>
-                <p style={{ fontWeight: 600, color: 'var(--ink)', fontSize: '.98rem' }}>
+                <p className="cd-val">
                   {companyInfo.address}
                 </p>
                 <p>Open in Google Maps ↗</p>
@@ -367,13 +367,11 @@ export function Contact() {
       </div>
 
       {/* Areas */}
-      <section className="band contact-band-grey" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="contact-areas">
         <div className="w">
-          <div className="eb" style={{ color: '#8F6A00' }}>Areas we cover</div>
-          <h2 style={{ fontSize: 'clamp(2.2rem, 5vw, 4.2rem)', color: '#111111' }}>
-            Wherever you are, we’ll come to you.
-          </h2>
-          <p className="lead" style={{ color: '#222222' }}>
+          <div className="eb">Areas we cover</div>
+          <h2>Wherever you are, we’ll come to you.</h2>
+          <p className="lead">
             We undertake jobs within Greater London areas and up to 30 miles outside the M25.
           </p>
           <div className="ar">

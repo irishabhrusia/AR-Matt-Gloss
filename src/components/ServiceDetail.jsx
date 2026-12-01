@@ -16,11 +16,6 @@ export function ServiceDetail({ slug: propSlug }) {
   usePageStyle(`/assets/css/${svc.slug}.css`);
   useReveal([svc.slug]);
 
-  // Set CSS tint on root
-  useEffect(() => {
-    document.documentElement.style.setProperty('--tint', svc.tint);
-  }, [svc.tint]);
-
   // Hero carousel state
   const [heroIdx, setHeroIdx] = useState(0);
   const [userStopped, setUserStopped] = useState(false);
@@ -84,76 +79,101 @@ export function ServiceDetail({ slug: propSlug }) {
 
   // Related other services
   const otherServices = SERVICES.filter((s) => s.slug !== svc.slug).slice(0, 3);
+  const isCenteredHero = svc.slug === 'interior-painting';
 
   return (
-    <main>
-      <div className="hero">
-        <div className="w">
-          <div>
-            <div className="crumb">
-              <Link href="/">Home</Link>/<Link href="/services">Services</Link>/<b>{svc.title}</b>
-            </div>
-            <div className="eb">Specialist {svc.title.toLowerCase()}</div>
-            <h1>Rooms that feel <em>brand new.</em></h1>
-            <p className="lead">{svc.desc}</p>
-            <div className="cta">
-              <a className="btn p" href="#contact">
-                Get a free quote{' '}
-                <svg className="i">
-                  <use href="#ar" />
-                </svg>
-              </a>
-              <a className="btn o" href="tel:07309092376">Call 07309 092376</a>
-            </div>
-            <div className="pills">
-              <span>
-                <svg className="i"><use href="#ck" /></svg>
-                Fully insured
-              </span>
-              <span>
-                <svg className="i"><use href="#ck" /></svg>
-                Free colour advice
-              </span>
-              <span>
-                <svg className="i"><use href="#ck" /></svg>
-                Clean &amp; tidy
-              </span>
-            </div>
-          </div>
-
-          <div className="vw">
-            <div
-              className="vst"
-              id="vst"
-              tabIndex={0}
-              role="button"
-              aria-label="Open photo full size"
-              style={{ '--u': `url('${curHeroPhoto[0]}')`, cursor: 'pointer' }}
-              onClick={() => setLightboxIdx(heroIdx)}
-            >
-              <span className="vcap" id="vcap">{curHeroPhoto[1]}</span>
-              <img id="vimg" src={curHeroPhoto[0]} alt={`${curHeroPhoto[1]} project photo`} />
-              <span className="vzm">⤢ Full size</span>
-            </div>
-            <div className="vcl">
-              <button id="vp" aria-label="Previous photo" onClick={() => stepHero(-1)}>←</button>
-              <div className="vd" id="vd">
-                {svc.photos.map((_, k) => (
-                  <i
-                    key={k}
-                    className={k === heroIdx ? 'on' : ''}
-                    onClick={() => {
-                      setUserStopped(true);
-                      setHeroIdx(k);
-                    }}
-                  ></i>
-                ))}
+    <main className="service-detail-page">
+      {isCenteredHero ? (
+        <div className="hero hero-editorial">
+          <div className="w">
+            <div className="hero-editorial-inner">
+              <h1>
+                Rooms that feel
+                <br />
+                <em>brand new.</em>
+              </h1>
+              <p className="lead">{svc.desc}</p>
+              <div className="cta">
+                <a className="btn p" href="#contact">
+                  Get a free quote{' '}
+                  <svg className="i">
+                    <use href="#ar" />
+                  </svg>
+                </a>
+                <a className="btn o" href="tel:07309092376">Call 07309 092376</a>
               </div>
-              <button id="vn" aria-label="Next photo" onClick={() => stepHero(1)}>→</button>
             </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="hero">
+          <div className="w">
+            <div>
+              <div className="crumb">
+                <Link href="/">Home</Link>/<Link href="/services">Services</Link>/<b>{svc.title}</b>
+              </div>
+              <div className="eb">Specialist {svc.title.toLowerCase()}</div>
+              <h1>Rooms that feel <em>brand new.</em></h1>
+              <p className="lead">{svc.desc}</p>
+              <div className="cta">
+                <a className="btn p" href="#contact">
+                  Get a free quote{' '}
+                  <svg className="i">
+                    <use href="#ar" />
+                  </svg>
+                </a>
+                <a className="btn o" href="tel:07309092376">Call 07309 092376</a>
+              </div>
+              <div className="pills">
+                <span>
+                  <svg className="i"><use href="#ck" /></svg>
+                  Fully insured
+                </span>
+                <span>
+                  <svg className="i"><use href="#ck" /></svg>
+                  Free colour advice
+                </span>
+                <span>
+                  <svg className="i"><use href="#ck" /></svg>
+                  Clean &amp; tidy
+                </span>
+              </div>
+            </div>
+
+            <div className="vw">
+              <div
+                className="vst"
+                id="vst"
+                tabIndex={0}
+                role="button"
+                aria-label="Open photo full size"
+                style={{ '--u': `url('${curHeroPhoto[0]}')`, cursor: 'pointer' }}
+                onClick={() => setLightboxIdx(heroIdx)}
+              >
+                <span className="vcap" id="vcap">{curHeroPhoto[1]}</span>
+                <img id="vimg" src={curHeroPhoto[0]} alt={`${curHeroPhoto[1]} project photo`} />
+                <span className="vzm">⤢ Full size</span>
+              </div>
+              <div className="vcl">
+                <button id="vp" aria-label="Previous photo" onClick={() => stepHero(-1)}>←</button>
+                <div className="vd" id="vd">
+                  {svc.photos.map((_, k) => (
+                    <i
+                      key={k}
+                      className={k === heroIdx ? 'on' : ''}
+                      onClick={() => {
+                        setUserStopped(true);
+                        setHeroIdx(k);
+                      }}
+                    ></i>
+                  ))}
+                </div>
+                <button id="vn" aria-label="Next photo" onClick={() => stepHero(1)}>→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div className="mq">
         <div className="tr" id="tr">
@@ -244,31 +264,31 @@ export function ServiceDetail({ slug: propSlug }) {
       </section>
 
       {/* Proven process */}
-      <section className="dk service-process-grey" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="service-process">
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb" style={{ color: '#8F6A00' }}>How it works</div>
-              <h2 style={{ color: '#111111' }}>Our proven process.</h2>
+              <div className="eb">How it works</div>
+              <h2>Our proven process.</h2>
             </div>
-            <p className="lead" style={{ color: '#222222' }}>A systematic approach that ensures quality results on every project.</p>
+            <p className="lead">A systematic approach that ensures quality results on every project.</p>
           </div>
           <div className="steps rvl">
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Consultation</h3>
-              <p style={{ color: '#333333' }}>Free on-site assessment and detailed quote.</p>
+              <h3>Consultation</h3>
+              <p>Free on-site assessment and detailed quote.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Preparation</h3>
-              <p style={{ color: '#333333' }}>Surface prep, protection, and material selection.</p>
+              <h3>Preparation</h3>
+              <p>Surface prep, protection, and material selection.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Execution</h3>
-              <p style={{ color: '#333333' }}>Professional painting with attention to detail.</p>
+              <h3>Execution</h3>
+              <p>Professional painting with attention to detail.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Inspection</h3>
-              <p style={{ color: '#333333' }}>Final walkthrough and quality assurance.</p>
+              <h3>Inspection</h3>
+              <p>Final walkthrough and quality assurance.</p>
             </div>
           </div>
         </div>
@@ -329,7 +349,7 @@ export function ServiceDetail({ slug: propSlug }) {
             {otherServices.map((os) => {
               const linkUrl = os.slug === 'limewash-specialist' ? '/services/limewash-specialist' : `/services/${os.slug}`;
               return (
-                <Link key={os.slug} className="rc" href={linkUrl} style={{ '--tt': os.tint }}>
+                <Link key={os.slug} className="rc" href={linkUrl}>
                   <h3>{os.title}</h3>
                   <span>
                     Explore{' '}
@@ -345,19 +365,19 @@ export function ServiceDetail({ slug: propSlug }) {
       </section>
 
       {/* Free quote form */}
-      <section className="dk service-quote-grey" id="contact" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="service-quote" id="contact">
         <div className="w">
           <div className="qt">
             <div className="rvl">
-              <div className="eb" style={{ color: '#8F6A00' }}>Free quote</div>
-              <h2 style={{ color: '#111111' }}>Let’s talk <em style={{ color: '#8F6A00', fontStyle: 'normal' }}>{cleanSlug.split('-')[0]}.</em></h2>
-              <p className="lead" style={{ color: '#222222' }}>
+              <div className="eb">Free quote</div>
+              <h2>Let’s talk <em>{cleanSlug.split('-')[0]}.</em></h2>
+              <p className="lead">
                 No job is too small or too big. Tell us your idea and we’ll reply with expert advice and a fair quote within 24 hours.
               </p>
-              <div className="ct" style={{ color: '#111111' }}>
-                <div><svg className="i" style={{ color: '#111111' }}><use href="#ph" /></svg>07309 092376 / 02034 880652</div>
-                <div><svg className="i" style={{ color: '#111111' }}><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com</div>
-                <div><svg className="i" style={{ color: '#111111' }}><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA</div>
+              <div className="ct">
+                <div><svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652</div>
+                <div><svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com</div>
+                <div><svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA</div>
               </div>
             </div>
 

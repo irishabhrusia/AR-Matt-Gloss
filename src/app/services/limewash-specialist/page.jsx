@@ -1,9 +1,12 @@
 'use client';
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
 import { useReveal } from '@/hooks/useReveal';
 import { HOSTINGER_CDN } from '@/data/servicesData';
+
+const SWAP_DURATION_MS = 230;
+const DRAG_THRESHOLD_PX = 64;
 
 const TONES = [
   ['#EDE6D8', 'Chalk'],
@@ -62,9 +65,13 @@ export function LimewashSpecialist() {
   const ringRef = useRef(null);
   const animRef = useRef(null);
 
-  // Gallery viewer state
+  // Gallery card-swap deck state
   const [curGalleryCat, setCurGalleryCat] = useState('All');
-  const [viewerIdx, setViewerIdx] = useState(0);
+  const [deckIdx, setDeckIdx] = useState(0);
+  const [swapState, setSwapState] = useState(null); // { outIdx, dir: 'next' | 'prev' }
+  const [dragState, setDragState] = useState({ active: false, dx: 0, dy: 0 });
+  const swapTimerRef = useRef(null);
+  const dragStartRef = useRef({ x: 0, y: 0, moved: false, pointerId: null });
   const [lightboxIdx, setLightboxIdx] = useState(null);
 
   // Room focus state
@@ -222,7 +229,7 @@ export function LimewashSpecialist() {
     hero._clear = () => cx.clearRect(0, 0, W, H);
 
     function onPointerMove(e) {
-      if (e.target.closest('.hbar, .rs')) return;
+      if (e.target.closest('.hbar')) return;
       if (e.pointerType === 'touch' || e.pointerType === 'pen') return;
       auto = false;
       cancelAnimationFrame(animRef.current);
@@ -265,26 +272,105 @@ export function LimewashSpecialist() {
     }
   };
 
-  const handleRepaint = () => {
-    if (heroRef.current && heroRef.current._clear && heroRef.current._sweep) {
-      heroRef.current._clear();
-      heroRef.current._sweep();
+  // 2. Filtered items & card-swap deck handlers
+  const filteredItems = LIMEWASH_PROJECTS
+    .map((p, origIdx) => ({ ...p, origIdx }))
+    .filter((item) => curGalleryCat === 'All' || item.cat === curGalleryCat);
+
+  const deckCount = filteredItems.length;
+  const safeDeckIdx = deckCount ? deckIdx % deckCount : 0;
+  const curProject = filteredItems[safeDeckIdx] || filteredItems[0] || LIMEWASH_PROJECTS[0];
+
+  useEffect(() => {
+    clearTimeout(swapTimerRef.current);
+    setSwapState(null);
+    setDragState({ active: false, dx: 0, dy: 0 });
+    setDeckIdx(0);
+  }, [curGalleryCat]);
+
+  useEffect(() => {
+    return () => clearTimeout(swapTimerRef.current);
+  }, []);
+
+  const triggerSwap = useCallback((dir = 'next', specificIdx = null) => {
+    if (deckCount <= 1 || swapState) return;
+    const nextIdx =
+      specificIdx !== null
+        ? ((specificIdx % deckCount) + deckCount) % deckCount
+        : dir === 'next'
+          ? (safeDeckIdx + 1) % deckCount
+          : (safeDeckIdx - 1 + deckCount) % deckCount;
+
+    if (nextIdx === safeDeckIdx) return;
+
+    setDragState({ active: false, dx: 0, dy: 0 });
+    setSwapState({ outIdx: safeDeckIdx, dir });
+
+    clearTimeout(swapTimerRef.current);
+    swapTimerRef.current = setTimeout(() => {
+      setDeckIdx(nextIdx);
+      setSwapState(null);
+    }, SWAP_DURATION_MS);
+  }, [deckCount, swapState, safeDeckIdx]);
+
+  const handleCardPointerDown = (e) => {
+    if (deckCount <= 1 || swapState) return;
+    if (e.button !== undefined && e.button !== 0) return;
+    if (e.target.closest('button')) return;
+
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      moved: false,
+      pointerId: e.pointerId
+    };
+    setDragState({ active: true, dx: 0, dy: 0 });
+
+    if (e.currentTarget.setPointerCapture) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {}
     }
   };
 
-  // 2. Filtered list for gallery
-  const filteredIndices = LIMEWASH_PROJECTS
-    .map((p, i) => i)
-    .filter((i) => curGalleryCat === 'All' || LIMEWASH_PROJECTS[i].cat === curGalleryCat);
+  const handleCardPointerMove = (e) => {
+    if (!dragState.active) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+      dragStartRef.current.moved = true;
+    }
+    setDragState({ active: true, dx, dy });
+  };
 
-  const curProject = LIMEWASH_PROJECTS[viewerIdx] || LIMEWASH_PROJECTS[0];
-  const curProjectImg = `${HOSTINGER_CDN}${curProject.id}.jpg`;
+  const finishCardDrag = (e) => {
+    if (!dragState.active) return;
+    const dx = dragState.dx;
+    const wasMoved = dragStartRef.current.moved;
 
-  const stepViewer = (delta) => {
-    const list = filteredIndices;
-    const curPos = list.indexOf(viewerIdx);
-    const nextPos = (curPos + delta + list.length) % list.length;
-    setViewerIdx(list[nextPos]);
+    if (e.currentTarget.releasePointerCapture && dragStartRef.current.pointerId !== null) {
+      try {
+        e.currentTarget.releasePointerCapture(dragStartRef.current.pointerId);
+      } catch {}
+    }
+
+    setDragState({ active: false, dx: 0, dy: 0 });
+
+    if (Math.abs(dx) >= DRAG_THRESHOLD_PX) {
+      triggerSwap(dx < 0 ? 'next' : 'prev');
+    } else if (!wasMoved) {
+      triggerSwap('next');
+    }
+  };
+
+  const cancelCardDrag = (e) => {
+    if (!dragState.active) return;
+    if (e.currentTarget.releasePointerCapture && dragStartRef.current.pointerId !== null) {
+      try {
+        e.currentTarget.releasePointerCapture(dragStartRef.current.pointerId);
+      } catch {}
+    }
+    setDragState({ active: false, dx: 0, dy: 0 });
   };
 
   // Keyboard navigation for viewer & lightbox
@@ -310,13 +396,11 @@ export function LimewashSpecialist() {
   };
 
   return (
-    <main>
+    <main className="lw-page">
       {/* Hero */}
       <div className="hero" id="hero" ref={heroRef}>
         <canvas id="wall" ref={canvasRef}></canvas>
         <h1>Limewash Specialist</h1>
-        <div className="hint">Grab the brush. Limewash this wall.</div>
-        <button className="rs" id="rs" onClick={handleRepaint}>↻ Bare wall</button>
         <div id="ring" ref={ringRef}></div>
         <div className="hbar" style={{ zIndex: 10, visibility: 'visible' }}>
           <div>
@@ -437,7 +521,7 @@ export function LimewashSpecialist() {
               <h2>See the difference a natural finish can make.</h2>
             </div>
             <p className="lead">
-              Original before and after photos from our limewash projects, shown large. Use the arrows or thumbnails, or click the photo for full size.
+              Original before and after photos from our limewash projects. Drag a card sideways, click a stacked card behind, or open full size.
             </p>
           </div>
 
@@ -448,11 +532,7 @@ export function LimewashSpecialist() {
                 <button
                   key={cat}
                   className={cat === curGalleryCat ? 'on' : ''}
-                  onClick={() => {
-                    setCurGalleryCat(cat);
-                    const firstMatch = LIMEWASH_PROJECTS.findIndex((p) => cat === 'All' || p.cat === cat);
-                    if (firstMatch !== -1) setViewerIdx(firstMatch);
-                  }}
+                  onClick={() => setCurGalleryCat(cat)}
                 >
                   {cat}
                   <small>{count}</small>
@@ -461,59 +541,172 @@ export function LimewashSpecialist() {
             })}
           </div>
 
-          <div
-            className="vst rvl"
-            id="vst"
-            tabIndex={0}
-            role="button"
-            aria-label="Open photo full size"
-            style={{ '--u': `url('${curProjectImg}')`, cursor: 'pointer' }}
-            onClick={() => setLightboxIdx(viewerIdx)}
-          >
-            <span className="vcap" id="vcap">{curProject.title}</span>
-            <button
-              className="vnav l"
-              id="pv"
-              aria-label="Previous"
-              onClick={(e) => {
-                e.stopPropagation();
-                stepViewer(-1);
-              }}
-            >←</button>
-            <img id="vimg" src={curProjectImg} alt={`${curProject.title} before and after limewash painting`} />
-            <button
-              className="vnav r"
-              id="nx"
-              aria-label="Next"
-              onClick={(e) => {
-                e.stopPropagation();
-                stepViewer(1);
-              }}
-            >→</button>
-            <span className="vzm">⤢ Full size</span>
-          </div>
+          <div className="lw-swap-stage">
+            <div className="lw-swap-panel">
+              <div className="lw-swap-meta">
+                <span className="lw-swap-count">
+                  {String(safeDeckIdx + 1).padStart(2, '0')} / {String(deckCount).padStart(2, '0')}
+                </span>
+                <span className="lw-swap-cat">{curProject.cat}</span>
+              </div>
+              <h3 className="lw-swap-title" id="vt">{curProject.title}</h3>
+              <p className="lw-swap-hint" id="vs">
+                Drag the photo card sideways, click a card behind, or press Swap to view before and after transformations.
+              </p>
 
-          <div className="thumbs" id="thumbs">
-            {filteredIndices.map((idx) => {
-              const p = LIMEWASH_PROJECTS[idx];
-              const u = `${HOSTINGER_CDN}${p.id}.jpg`;
-              return (
+              <div className="lw-swap-controls">
                 <button
-                  key={idx}
-                  className={`thb ${idx === viewerIdx ? 'on' : ''}`}
-                  aria-label={p.title}
-                  onClick={() => setViewerIdx(idx)}
+                  type="button"
+                  className="lw-swap-btn"
+                  id="pv"
+                  aria-label="Previous"
+                  disabled={deckCount <= 1}
+                  onClick={() => triggerSwap('prev')}
                 >
-                  <img src={u} alt="" loading="lazy" />
+                  ←
                 </button>
-              );
-            })}
-          </div>
+                <button
+                  type="button"
+                  className="btn p lw-swap-next"
+                  id="nx"
+                  disabled={deckCount <= 1}
+                  onClick={() => triggerSwap('next')}
+                >
+                  Swap photo →
+                </button>
+                <button
+                  type="button"
+                  className="btn o lw-swap-zoom"
+                  onClick={() => setLightboxIdx(curProject.origIdx)}
+                >
+                  ⤢ Full size
+                </button>
+              </div>
 
-          <div className="vmeta">
-            <div>
-              <h3 id="vt">{curProject.title}</h3>
-              <small id="vs">Before and after limewash</small>
+              {deckCount > 1 && (
+                <div className="lw-swap-dots" aria-label="Choose transformation photo">
+                  {filteredItems.map((proj, i) => (
+                    <button
+                      key={`dot-${proj.id}-${i}`}
+                      type="button"
+                      className={i === safeDeckIdx ? 'on' : ''}
+                      aria-label={`View ${proj.title} photo ${i + 1}`}
+                      onClick={() => triggerSwap(i > safeDeckIdx ? 'next' : 'prev', i)}
+                    />
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div
+              className="lw-deck"
+              id="vst"
+              role="region"
+              aria-roledescription="carousel"
+              aria-label="Limewash before and after card stack"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') triggerSwap('next');
+                if (e.key === 'ArrowLeft') triggerSwap('prev');
+              }}
+            >
+              {filteredItems.map((proj, i) => {
+                const slot = (i - safeDeckIdx + deckCount) % deckCount;
+                const isFront = slot === 0;
+                const isExiting = swapState && swapState.outIdx === i;
+                const slotClass =
+                  slot === 0
+                    ? 'is-slot-0'
+                    : slot === 1
+                      ? 'is-slot-1'
+                      : slot === 2
+                        ? 'is-slot-2'
+                        : slot === 3
+                          ? 'is-slot-3'
+                          : 'is-slot-back';
+                const exitClass = isExiting
+                  ? swapState.dir === 'prev'
+                    ? 'is-exiting-prev'
+                    : 'is-exiting-next'
+                  : '';
+
+                const dragStyle =
+                  isFront && dragState.active
+                    ? {
+                        transform: `translate3d(${dragState.dx}px, ${Math.min(Math.max(dragState.dy * 0.25, -36), 36)}px, 0) rotate(${dragState.dx * 0.04}deg)`,
+                        transition: 'none',
+                        cursor: 'grabbing'
+                      }
+                    : undefined;
+
+                const imgUrl = `${HOSTINGER_CDN}${proj.id}.jpg`;
+
+                return (
+                  <figure
+                    key={`${proj.id}-${i}`}
+                    className={`lw-card ${slotClass} ${exitClass}`}
+                    style={dragStyle}
+                    aria-hidden={!isFront}
+                    onPointerDown={isFront ? handleCardPointerDown : undefined}
+                    onPointerMove={isFront ? handleCardPointerMove : undefined}
+                    onPointerUp={isFront ? finishCardDrag : undefined}
+                    onPointerCancel={isFront ? cancelCardDrag : undefined}
+                    onClick={!isFront ? () => triggerSwap('next', i) : undefined}
+                  >
+                    <div className="lw-card-frame">
+                      <span className="vcap">{proj.cat}</span>
+                      <img
+                        src={imgUrl}
+                        alt={`${proj.title} before and after limewash painting`}
+                        loading={slot <= 2 ? 'eager' : 'lazy'}
+                        draggable={false}
+                      />
+                      {isFront && (
+                        <div
+                          className="lw-frame-actions"
+                          onPointerDown={(e) => e.stopPropagation()}
+                        >
+                          {deckCount > 1 && (
+                            <button
+                              type="button"
+                              className="vzm vzm-swap"
+                              aria-label="Swap to next limewash photo"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                triggerSwap('next');
+                              }}
+                            >
+                              ⇄ Swap photo
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            className="vzm"
+                            aria-label={`Open ${proj.title} photo full size`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setLightboxIdx(proj.origIdx);
+                            }}
+                          >
+                            ⤢ Full size
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                    <div className="lw-card-foot">
+                      <div>
+                        <b>{proj.title}</b>
+                        <small>Before and after limewash</small>
+                      </div>
+                      {isFront && deckCount > 1 && (
+                        <span className="lw-drag-cue" aria-hidden="true">
+                          Swap ⇄
+                        </span>
+                      )}
+                    </div>
+                  </figure>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -613,31 +806,31 @@ export function LimewashSpecialist() {
       </section>
 
       {/* Our process */}
-      <section className="dk service-process-grey" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="lw-process">
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb" style={{ color: '#8F6A00' }}>How it works</div>
-              <h2 style={{ color: '#111111' }}>Our proven process.</h2>
+              <div className="eb">How it works</div>
+              <h2>Our proven process.</h2>
             </div>
-            <p className="lead" style={{ color: '#222222' }}>A systematic approach that ensures quality results on every project.</p>
+            <p className="lead">A systematic approach that ensures quality results on every project.</p>
           </div>
           <div className="steps rvl">
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Consultation</h3>
-              <p style={{ color: '#333333' }}>Free on-site assessment and detailed quote.</p>
+              <h3>Consultation</h3>
+              <p>Free on-site assessment and detailed quote.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Preparation</h3>
-              <p style={{ color: '#333333' }}>Surface prep, protection, and material selection.</p>
+              <h3>Preparation</h3>
+              <p>Surface prep, protection, and material selection.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Execution</h3>
-              <p style={{ color: '#333333' }}>Professional painting with attention to detail.</p>
+              <h3>Execution</h3>
+              <p>Professional painting with attention to detail.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Inspection</h3>
-              <p style={{ color: '#333333' }}>Final walkthrough and quality assurance.</p>
+              <h3>Inspection</h3>
+              <p>Final walkthrough and quality assurance.</p>
             </div>
           </div>
         </div>
@@ -649,8 +842,8 @@ export function LimewashSpecialist() {
           <div className="qt">
             <div className="rvl">
               <div className="eb">Free, no-obligation quotation</div>
-              <h2>Ready to bring <span style={{ color: 'transparent', WebkitTextStroke: '2px var(--ink)' }}>limewash</span> to your space?</h2>
-              <p className="lead" style={{ color: '#3E4C45' }}>
+              <h2>Ready to bring <span style={{ color: '#8F9C95' }}>limewash</span> to your space?</h2>
+              <p className="lead">
                 Contact us today to discuss your limewash painting project and arrange your free, no-obligation quotation.
               </p>
               <div className="ct">

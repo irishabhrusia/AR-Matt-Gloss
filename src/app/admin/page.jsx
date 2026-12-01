@@ -3,12 +3,45 @@ import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import ImageUploadField from '@/components/ImageUploadField';
 import AdminLogin from '@/components/AdminLogin';
+import {
+  LayoutDashboard,
+  Inbox,
+  Paintbrush,
+  Image as ImageIcon,
+  Star,
+  Home as HomeIcon,
+  PanelBottom,
+  Settings,
+  LogOut,
+  ExternalLink,
+  Plus,
+  Search,
+  Menu,
+  X,
+  ArrowUpRight,
+  Calendar,
+  CheckCircle2,
+  Clock,
+  Download,
+  Eye,
+  Trash2,
+  Phone,
+  Mail,
+  MapPin,
+  RefreshCw,
+  Bell,
+  Sparkles,
+  ChevronRight,
+  TrendingUp,
+  FileText
+} from 'lucide-react';
 
 export default function AdminDashboard() {
   // Authentication states
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [authChecking, setAuthChecking] = useState(true);
   const [adminUser, setAdminUser] = useState('admin');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const [activeTab, setActiveTab] = useState('dashboard');
   const [homeSubTab, setHomeSubTab] = useState('all');
@@ -287,10 +320,10 @@ export default function AdminDashboard() {
       const curFaqs = Array.isArray(prev?.home?.faqs)
         ? [...prev.home.faqs]
         : [
-            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
-            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
-            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
-          ];
+          { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+          { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+          { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+        ];
       curFaqs[index] = { ...curFaqs[index], [field]: value };
       return {
         ...prev,
@@ -307,10 +340,10 @@ export default function AdminDashboard() {
       const curFaqs = Array.isArray(prev?.home?.faqs)
         ? [...prev.home.faqs]
         : [
-            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
-            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
-            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
-          ];
+          { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+          { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+          { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+        ];
       return {
         ...prev,
         home: {
@@ -326,10 +359,10 @@ export default function AdminDashboard() {
       const curFaqs = Array.isArray(prev?.home?.faqs)
         ? [...prev.home.faqs]
         : [
-            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
-            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
-            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
-          ];
+          { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+          { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+          { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+        ];
       curFaqs.splice(index, 1);
       return {
         ...prev,
@@ -346,10 +379,10 @@ export default function AdminDashboard() {
       const curFaqs = Array.isArray(prev?.home?.faqs)
         ? [...prev.home.faqs]
         : [
-            { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
-            { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
-            { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
-          ];
+          { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
+          { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
+          { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
+        ];
       const targetIndex = index + direction;
       if (targetIndex < 0 || targetIndex >= curFaqs.length) return prev;
       const temp = curFaqs[index];
@@ -633,19 +666,19 @@ export default function AdminDashboard() {
     document.body.removeChild(link);
   };
 
-  // Status Badge Colors
+  // Status Badge Colors (Design Token Specification)
   const getStatusBadge = (st) => {
     switch (st) {
       case 'New':
-        return { bg: '#fffbeb', text: '#b45309', border: '#fde68a', dot: '#f59e0b' };
+        return { bg: '#FBF1D6', text: '#8A5A00', border: 'transparent', dot: '#8A5A00' };
       case 'Contacted':
-        return { bg: '#eff6ff', text: '#1d4ed8', border: '#bfdbfe', dot: '#3b82f6' };
+        return { bg: '#DCE8FB', text: '#1D4FA8', border: 'transparent', dot: '#1D4FA8' };
       case 'Quote Sent':
-        return { bg: '#faf5ff', text: '#7e22ce', border: '#e9d5ff', dot: '#a855f7' };
+        return { bg: '#EBDDF8', text: '#59208A', border: 'transparent', dot: '#59208A' };
       case 'Booked':
-        return { bg: '#f0fdf4', text: '#15803d', border: '#bbf7d0', dot: '#22c55e' };
+        return { bg: '#D9F2DF', text: '#14612B', border: 'transparent', dot: '#14612B' };
       default:
-        return { bg: '#f8fafc', text: '#475569', border: '#e2e8f0', dot: '#94a3b8' };
+        return { bg: '#F6F3EE', text: '#6B665C', border: 'transparent', dot: '#6B665C' };
     }
   };
 
@@ -659,17 +692,17 @@ export default function AdminDashboard() {
   const totalReviewsCount = reviews.length;
 
   const primaryNavItems = [
-    { id: 'dashboard', label: 'Dashboard Overview' },
-    { id: 'inquiries', label: 'Inquiries & Leads', badge: newLeads },
-    { id: 'services', label: 'Services Catalog', count: services.length },
-    { id: 'portfolio', label: 'Portfolio Projects', count: portfolio.length },
-    { id: 'reviews', label: 'Customer Reviews', count: reviews.length },
+    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { id: 'inquiries', label: 'Inquiries & Leads', icon: Inbox, badge: newLeads },
+    { id: 'services', label: 'Services Catalog', icon: Paintbrush, count: services.length },
+    { id: 'portfolio', label: 'Portfolio Projects', icon: ImageIcon, count: portfolio.length },
+    { id: 'reviews', label: 'Customer Reviews', icon: Star, count: reviews.length },
   ];
 
   const pageNavItems = [
-    { id: 'home', label: 'Home Section', live: true },
-    { id: 'footer', label: 'Footer Manager' },
-    { id: 'settings', label: 'Site Settings & Media' },
+    { id: 'home', label: 'Home Section', icon: HomeIcon, live: true },
+    { id: 'footer', label: 'Footer Manager', icon: PanelBottom },
+    { id: 'settings', label: 'Site Settings & Media', icon: Settings },
   ];
 
   if (authChecking) {
@@ -728,562 +761,673 @@ export default function AdminDashboard() {
   }
 
   return (
-    <div style={{ display: 'flex', height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#f8fafc', color: '#1e293b', fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}>
-      {/* Admin Isolation Styles - Defends against any rogue stylesheet */}
-      <style>{`
-        .admin-topbar {
-          position: sticky !important;
-          top: 0 !important;
-          left: auto !important;
-          right: auto !important;
-          width: 100% !important;
-          z-index: 40 !important;
-          box-sizing: border-box !important;
-          flex-shrink: 0 !important;
-        }
-        .admin-sidebar-nav {
-          display: flex !important;
-          flex-direction: column !important;
-          gap: 6px !important;
-          align-items: stretch !important;
-        }
-      `}</style>
+    <div className="ar-admin-root">
+      {/* Mobile Drawer Backdrop */}
+      {mobileMenuOpen && (
+        <div
+          className="ar-sidebar-backdrop"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
-      {/* 1. Left Sidebar Navigation (Matching Reference Video Style - Fixed & Pinned) */}
-      <aside style={{ width: '280px', minWidth: '280px', maxWidth: '280px', height: '100vh', maxHeight: '100vh', position: 'sticky', top: 0, left: 0, flexShrink: 0, background: '#ffffff', borderRight: '1px solid #eef2f6', display: 'flex', flexDirection: 'column', boxShadow: '2px 0 14px rgba(0,0,0,0.03)', zIndex: 10 }}>
+      {/* 1. Left Sidebar Navigation (256px Fixed Charcoal) */}
+      <aside className={`ar-sidebar ${mobileMenuOpen ? 'open' : ''}`}>
         {/* Brand Header */}
-        <div style={{ padding: '24px 20px', borderBottom: '1px solid #f1f5f9', display: 'flex', alignItems: 'center', gap: '12px', flexShrink: 0 }}>
-          <div style={{ width: '42px', height: '42px', minWidth: '42px', borderRadius: '12px', background: 'linear-gradient(135deg, #d97706 0%, #f59e0b 50%, #c5a880 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', color: '#ffffff', fontSize: '1.15rem', boxShadow: '0 4px 14px rgba(217, 119, 6, 0.35)', flexShrink: 0 }}>
-            AR
+        <div className="ar-sidebar-brand">
+          <div className="ar-sidebar-logo">AR</div>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div className="ar-sidebar-title">AR Admin Hub</div>
+            <div className="ar-sidebar-subtitle">MATT &amp; GLOSS</div>
           </div>
-          <div style={{ minWidth: 0, textAlign: 'left' }}>
-            <div style={{ fontWeight: 800, fontSize: '1rem', letterSpacing: '-0.01em', color: '#0f172a', whiteSpace: 'nowrap' }}>AR Admin Hub</div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#d97706', textTransform: 'uppercase', letterSpacing: '0.06em', whiteSpace: 'nowrap' }}>
-              LUXURY DECORATORS
-            </div>
-          </div>
+          {mobileMenuOpen && (
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close navigation"
+              style={{
+                background: 'transparent',
+                border: 'none',
+                color: '#B9B3A6',
+                cursor: 'pointer',
+                padding: '4px',
+                display: 'flex',
+                alignItems: 'center',
+              }}
+            >
+              <X size={20} />
+            </button>
+          )}
         </div>
 
-        {/* Sidebar Menu Items - Clean Text-Only 1-Line Vertical Alignment */}
-        <div role="navigation" className="admin-sidebar-nav" style={{ padding: '16px 12px', display: 'flex', flexDirection: 'column', gap: '6px', flex: 1, overflowY: 'auto', width: '100%', boxSizing: 'border-box' }}>
-
+        {/* Sidebar Nav Items */}
+        <nav className="ar-nav-list" aria-label="Main Navigation">
           {primaryNavItems.map((item) => {
             const isActive = activeTab === item.id;
+            const Icon = item.icon;
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                style={{
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: '11px 16px',
-                  borderRadius: '10px',
-                  border: isActive ? '1px solid #fde68a' : '1px solid transparent',
-                  background: isActive ? 'linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%)' : 'transparent',
-                  color: isActive ? '#92400e' : '#475569',
-                  fontWeight: isActive ? 800 : 600,
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  transition: 'all 0.15s ease',
-                  boxShadow: isActive ? '0 2px 6px rgba(217, 119, 6, 0.08)' : 'none',
+                type="button"
+                className={`ar-nav-item ${isActive ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileMenuOpen(false);
                 }}
               >
-                {/* Left-Aligned Label Text */}
-                <span style={{ flex: 1, textAlign: 'left', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <Icon size={18} />
+                <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {item.label}
                 </span>
-
-                {/* Right-Aligned Badges */}
                 {item.badge > 0 && (
-                  <span style={{ marginLeft: 'auto', flexShrink: 0, background: '#ef4444', color: '#ffffff', fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: '12px' }}>
-                    {item.badge}
-                  </span>
+                  <span className="ar-nav-badge">{item.badge}</span>
                 )}
                 {item.count !== undefined && !item.badge && (
-                  <span style={{ marginLeft: 'auto', flexShrink: 0, background: isActive ? 'rgba(217, 119, 6, 0.15)' : '#f1f5f9', color: isActive ? '#b45309' : '#64748b', fontSize: '0.74rem', fontWeight: 800, padding: '2px 8px', borderRadius: '10px' }}>
-                    {item.count}
-                  </span>
+                  <span className="ar-nav-badge">{item.count}</span>
                 )}
               </button>
             );
           })}
 
-          {/* Section Divider & Left-Aligned Title */}
-          <div style={{ padding: '0 16px', marginTop: '14px', marginBottom: '4px', textAlign: 'left' }}>
-            <div style={{ height: '1px', background: '#f1f5f9', marginBottom: '10px' }}></div>
-            <span style={{ fontSize: '0.68rem', fontWeight: 800, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', textAlign: 'left' }}>
-              Live Page Managers
-            </span>
+          <div className="ar-nav-section-label">
+            <span>WEBSITE CONTENT</span>
           </div>
 
           {pageNavItems.map((item) => {
             const isActive = activeTab === item.id;
+            const Icon = item.icon;
             return (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
-                style={{
-                  width: '100%',
-                  boxSizing: 'border-box',
-                  display: 'flex',
-                  alignItems: 'center',
-                  padding: '11px 16px',
-                  borderRadius: '10px',
-                  border: isActive ? '1px solid #fde68a' : '1px solid transparent',
-                  background: isActive ? 'linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%)' : 'transparent',
-                  color: isActive ? '#92400e' : '#475569',
-                  fontWeight: isActive ? 800 : 600,
-                  fontSize: '0.88rem',
-                  cursor: 'pointer',
-                  textAlign: 'left',
-                  transition: 'all 0.15s ease',
-                  boxShadow: isActive ? '0 2px 6px rgba(217, 119, 6, 0.08)' : 'none',
+                type="button"
+                className={`ar-nav-item ${isActive ? 'active' : ''}`}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileMenuOpen(false);
                 }}
               >
-                {/* Left-Aligned Label Text */}
-                <span style={{ flex: 1, textAlign: 'left', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <Icon size={18} />
+                <span style={{ flex: 1, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {item.label}
                 </span>
-
-                {/* Right-Aligned Badges */}
                 {item.live && (
-                  <span style={{ marginLeft: 'auto', flexShrink: 0, background: '#dcfce7', color: '#15803d', fontSize: '0.7rem', fontWeight: 800, padding: '2px 8px', borderRadius: '12px' }}>
-                    ● Live
+                  <span className="ar-nav-badge-live">
+                    <span className="ar-live-dot" />
+                    Live
                   </span>
                 )}
               </button>
             );
           })}
+        </nav>
 
-        </div>
-
-        {/* Sidebar Footer */}
-        <div style={{ padding: '16px 14px', borderTop: '1px solid #f1f5f9', display: 'flex', flexDirection: 'column', gap: '12px', flexShrink: 0 }}>
-          <a
-            href="/"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 14px', borderRadius: '8px', background: '#f8fafc', color: '#0f172a', textDecoration: 'none', fontSize: '0.82rem', fontWeight: 700, border: '1px solid #e2e8f0' }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#10b981' }}></span>
-              <span>Public Website</span>
+        {/* Sidebar Footer: Profile & Sign Out */}
+        <div className="ar-sidebar-footer">
+          <div className="ar-admin-profile">
+            <div className="ar-admin-avatar">AR</div>
+            <div className="ar-admin-meta">
+              <div className="ar-admin-name">AR Super Admin</div>
+              <div className="ar-admin-role">Administrator</div>
             </div>
-            <span>↗</span>
-          </a>
-
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '4px' }}>
-            <div style={{ width: '34px', height: '34px', borderRadius: '50%', background: '#d97706', color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '0.85rem' }}>
-              A
-            </div>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>AR Super Admin</div>
-              <div style={{ fontSize: '0.72rem', color: '#64748b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>admin@ar-mattandgloss.com</div>
-            </div>
-            <span style={{ background: '#fef3c7', color: '#b45309', fontSize: '0.68rem', fontWeight: 800, padding: '2px 6px', borderRadius: '4px' }}>
-              ADMIN
-            </span>
           </div>
-
           <button
             type="button"
             onClick={handleLogout}
-            style={{
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '6px',
-              padding: '8px 12px',
-              borderRadius: '8px',
-              background: '#fef2f2',
-              border: '1px solid #fecaca',
-              color: '#b91c1c',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              cursor: 'pointer',
-              transition: 'all 0.15s ease',
-            }}
+            className="ar-btn-signout"
+            aria-label="Sign out"
           >
-            <span>Sign Out Admin</span>
-            <span>↪</span>
+            <LogOut size={14} />
+            <span>Sign Out</span>
           </button>
         </div>
       </aside>
 
       {/* 2. Main Workspace */}
-      <main style={{ flex: 1, height: '100vh', maxHeight: '100vh', display: 'flex', flexDirection: 'column', minWidth: 0, overflowY: 'auto' }}>
-
-        {/* Top Header Bar */}
-        <div
-          className="admin-topbar"
-          style={{
-            background: '#ffffff',
-            borderBottom: '1px solid #e2e8f0',
-            padding: '16px 36px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            position: 'sticky',
-            top: 0,
-            zIndex: 40,
-            flexShrink: 0,
-            width: '100%',
-            boxSizing: 'border-box',
-          }}
-        >
-          <div>
-            <div style={{ fontSize: '0.72rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-              AR MATT &amp; GLOSS DECORATORS
-            </div>
-            <h1 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: '#0f172a' }}>
-              {activeTab === 'dashboard' && 'Dashboard Overview'}
-              {activeTab === 'inquiries' && 'Inquiries & Customer Leads'}
-              {activeTab === 'services' && 'Services Catalog Manager'}
-              {activeTab === 'portfolio' && 'Portfolio & Projects Manager'}
-              {activeTab === 'reviews' && 'Customer Reviews & Testimonials'}
-              {(activeTab === 'home' || activeTab === 'hero') && 'Home Page Manager'}
-              {activeTab === 'footer' && 'Dynamic Footer Manager'}
-              {activeTab === 'settings' && 'Global Site Settings & Contact'}
-            </h1>
-          </div>
-
+      <main className="ar-main-area">
+        {/* Top Header Row */}
+        <header className="ar-top-header admin-topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
             <button
-              onClick={fetchAllData}
-              title="Refresh Data"
-              style={{ width: '38px', height: '38px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f8fafc', color: '#475569', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem' }}
-            >
-              🔄
-            </button>
-            <div style={{ width: '38px', height: '38px', borderRadius: '8px', border: '1px solid #e2e8f0', background: '#f8fafc', color: '#475569', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', position: 'relative' }}>
-              🔔
-              {newLeads > 0 && (
-                <span style={{ position: 'absolute', top: '-4px', right: '-4px', width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444', border: '2px solid #ffffff' }}></span>
-              )}
-            </div>
-            <Link
-              href="/"
-              style={{ padding: '8px 16px', borderRadius: '8px', background: '#0f172a', color: '#ffffff', textDecoration: 'none', fontSize: '0.84rem', fontWeight: 700 }}
-            >
-              View Live Site ↗
-            </Link>
-            <button
               type="button"
-              onClick={handleLogout}
-              title="Sign Out of Admin"
+              className="ar-mobile-menu-btn"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open mobile navigation menu"
               style={{
-                display: 'inline-flex',
+                display: 'none',
+                background: '#FFFFFF',
+                border: '1px solid #E7E1D6',
+                borderRadius: '10px',
+                width: '44px',
+                height: '44px',
                 alignItems: 'center',
-                gap: '6px',
-                padding: '8px 14px',
-                borderRadius: '8px',
-                border: '1px solid #fecaca',
-                background: '#fef2f2',
-                color: '#b91c1c',
-                fontSize: '0.8rem',
-                fontWeight: 700,
+                justifyContent: 'center',
                 cursor: 'pointer',
-                transition: 'all 0.15s ease',
+                color: '#1B1A17',
               }}
             >
-              <span>Logout</span>
-              <span>↪</span>
+              <Menu size={20} />
             </button>
+
+            <div className="ar-header-left">
+              <span className="ar-date-label">
+                {new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}
+              </span>
+              <h1 className="ar-h1">
+                {activeTab === 'dashboard' && 'Dashboard'}
+                {activeTab === 'inquiries' && 'Inquiries & Leads'}
+                {activeTab === 'services' && 'Services Catalog'}
+                {activeTab === 'portfolio' && 'Portfolio Projects'}
+                {activeTab === 'reviews' && 'Customer Reviews'}
+                {(activeTab === 'home' || activeTab === 'hero') && 'Home Page Manager'}
+                {activeTab === 'footer' && 'Footer Manager'}
+                {activeTab === 'settings' && 'Site Settings & Media'}
+              </h1>
+            </div>
           </div>
-        </div>
+
+          <div className="ar-header-right">
+            <div className="ar-search-wrapper">
+              <Search size={16} className="ar-search-icon" />
+              <input
+                type="text"
+                placeholder="Search leads, services..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="ar-search-input"
+                aria-label="Search"
+              />
+            </div>
+
+            <a
+              href="/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ar-btn ar-btn-secondary"
+            >
+              <ExternalLink size={15} />
+              <span>View Live Site</span>
+            </a>
+
+            {activeTab === 'dashboard' && (
+              <button
+                type="button"
+                onClick={handleExportCSV}
+                className="ar-btn ar-btn-primary"
+              >
+                <Download size={15} />
+                <span>Export CSV</span>
+              </button>
+            )}
+            {activeTab === 'inquiries' && (
+              <button
+                type="button"
+                onClick={handleExportCSV}
+                className="ar-btn ar-btn-primary"
+              >
+                <Download size={15} />
+                <span>Export Filtered CSV</span>
+              </button>
+            )}
+            {activeTab === 'services' && (
+              <button
+                type="button"
+                onClick={() => { setEditingService(null); setShowServiceModal(true); }}
+                className="ar-btn ar-btn-primary"
+              >
+                <Plus size={16} />
+                <span>Add Service</span>
+              </button>
+            )}
+            {activeTab === 'portfolio' && (
+              <button
+                type="button"
+                onClick={() => { setEditingPortfolio(null); setShowPortfolioModal(true); }}
+                className="ar-btn ar-btn-primary"
+              >
+                <Plus size={16} />
+                <span>Add Portfolio Project</span>
+              </button>
+            )}
+            {activeTab === 'reviews' && (
+              <button
+                type="button"
+                onClick={() => { setEditingReview(null); setShowReviewModal(true); }}
+                className="ar-btn ar-btn-primary"
+              >
+                <Plus size={16} />
+                <span>Add Review</span>
+              </button>
+            )}
+            {(activeTab === 'home' || activeTab === 'hero') && (
+              <button
+                type="button"
+                onClick={() => handleSaveSettings('Home Page')}
+                className="ar-btn ar-btn-primary"
+              >
+                <span>Save Home Section</span>
+              </button>
+            )}
+            {activeTab === 'footer' && (
+              <button
+                type="button"
+                onClick={() => handleSaveSettings('Footer')}
+                className="ar-btn ar-btn-primary"
+              >
+                <span>Save Footer Changes</span>
+              </button>
+            )}
+            {activeTab === 'settings' && (
+              <button
+                type="button"
+                onClick={() => handleSaveSettings('Site Settings')}
+                className="ar-btn ar-btn-primary"
+              >
+                <span>Save Site Settings</span>
+              </button>
+            )}
+          </div>
+        </header>
 
         {/* ========================================================= */}
         {/* TAB 1: DASHBOARD OVERVIEW                                 */}
         {/* ========================================================= */}
         {activeTab === 'dashboard' && (
-          <div style={{ padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: '26px' }}>
-
-            {/* 1. Executive Welcome Banner (Luxury Styling) */}
-            <div
-              style={{
-                background: 'linear-gradient(135deg, #1e293b 0%, #0f172a 100%)',
-                borderRadius: '16px',
-                padding: '24px 28px',
-                color: '#ffffff',
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '20px',
-                boxShadow: '0 4px 20px rgba(15, 23, 42, 0.12)',
-                border: '1px solid #334155',
-              }}
-            >
+          <div className="ar-page-content">
+            {/* Dark Hero Banner */}
+            <div className="ar-hero-banner">
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, background: 'rgba(245, 158, 11, 0.2)', color: '#fcd34d', padding: '3px 10px', borderRadius: '20px', border: '1px solid rgba(245, 158, 11, 0.4)' }}>
-                    ● AR LUXURY CMS
-                  </span>
-                  <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>Live Synchronized</span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
+                  <span className="ar-hero-badge">AR LUXURY CMS</span>
+                  <span style={{ fontSize: '0.78rem', color: '#B9B3A6' }}>Live Synchronized</span>
                 </div>
-                <h2 style={{ margin: '0 0 6px', fontSize: '1.45rem', fontWeight: 900, color: '#ffffff', letterSpacing: '-0.01em' }}>
+                <h2 style={{ margin: '0 0 6px', fontSize: '1.5rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '-0.02em' }}>
                   AR Matt &amp; Gloss Decorators
                 </h2>
-                <p style={{ margin: 0, fontSize: '0.86rem', color: '#cbd5e1', maxWidth: '580px', lineHeight: '1.5' }}>
+                <p style={{ margin: 0, fontSize: '0.88rem', color: '#B9B3A6', maxWidth: '620px', lineHeight: '1.5' }}>
                   Real-time business management hub. Monitor customer quote requests, update portfolio before/after galleries, and manage public website content seamlessly.
                 </p>
               </div>
 
-              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
                 <button
+                  type="button"
                   onClick={handleExportCSV}
-                  style={{ padding: '10px 18px', borderRadius: '8px', background: 'rgba(255,255,255,0.1)', color: '#ffffff', border: '1px solid rgba(255,255,255,0.2)', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', backdropFilter: 'blur(4px)' }}
+                  className="ar-btn ar-btn-outline-dark"
                 >
-                  📥 Export CSV
+                  <Download size={15} />
+                  <span>Export CSV</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => setActiveTab('inquiries')}
-                  style={{ padding: '10px 20px', borderRadius: '8px', background: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)', color: '#ffffff', border: 'none', fontSize: '0.84rem', fontWeight: 800, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 14px rgba(217, 119, 6, 0.4)' }}
+                  className="ar-btn ar-btn-primary"
                 >
-                  ✉️ View Leads ({totalLeads})
+                  <Inbox size={15} />
+                  <span>View Leads ({totalLeads})</span>
                 </button>
               </div>
             </div>
 
-            {/* 2. Quick Action Ribbon with Color Badges */}
-            <div style={{ background: '#ffffff', padding: '14px 20px', borderRadius: '12px', border: '1px solid #e2e8f0', display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', boxShadow: '0 1px 3px rgba(0,0,0,0.02)' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#d97706', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                + QUICK ACTIONS:
+            {/* Quick Actions Row */}
+            <div className="ar-quick-actions-bar">
+              <span style={{ fontSize: '0.75rem', fontWeight: 800, color: '#9A5A0B', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                Quick Actions:
               </span>
               <button
+                type="button"
                 onClick={() => { setEditingService(null); setShowServiceModal(true); }}
-                style={{ padding: '7px 14px', borderRadius: '8px', background: '#f5f3ff', color: '#6d28d9', border: '1px solid #ddd6fe', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                className="ar-quick-action-btn"
               >
-                🎨 + Add Service
+                <Paintbrush size={15} style={{ color: '#E3A21A' }} />
+                <span>Add Service</span>
               </button>
               <button
+                type="button"
                 onClick={() => { setEditingPortfolio(null); setShowPortfolioModal(true); }}
-                style={{ padding: '7px 14px', borderRadius: '8px', background: '#ecfdf5', color: '#047857', border: '1px solid #a7f3d0', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                className="ar-quick-action-btn"
               >
-                🖼️ + Add Portfolio Project
+                <ImageIcon size={15} style={{ color: '#10B981' }} />
+                <span>Add Portfolio Project</span>
               </button>
               <button
+                type="button"
                 onClick={() => { setEditingReview(null); setShowReviewModal(true); }}
-                style={{ padding: '7px 14px', borderRadius: '8px', background: '#fefce8', color: '#a16207', border: '1px solid #fef08a', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                className="ar-quick-action-btn"
               >
-                ⭐ + Add Review
+                <Star size={15} style={{ color: '#F59E0B' }} />
+                <span>Add Review</span>
               </button>
               <button
+                type="button"
                 onClick={() => setActiveTab('home')}
-                style={{ padding: '7px 14px', borderRadius: '8px', background: '#fff1f2', color: '#be123c', border: '1px solid #fecdd3', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                className="ar-quick-action-btn"
               >
-                🏠 Edit Home Section
+                <HomeIcon size={15} style={{ color: '#6366F1' }} />
+                <span>Edit Home Section</span>
               </button>
             </div>
 
-            {/* 3. Six Colorful Stat Cards */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '16px' }}>
-
+            {/* 6 KPI Cards in One Row */}
+            <div className="ar-kpi-grid">
               {/* Card 1: New Leads */}
-              <div style={{ background: 'linear-gradient(180deg, #fffbeb 0%, #ffffff 40%)', borderRadius: '14px', padding: '18px 20px', border: '1px solid #fde68a', borderTop: '3px solid #f59e0b', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#92400e', textTransform: 'uppercase' }}>NEW LEADS</span>
-                  <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fffbeb', color: '#d97706', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', border: '1px solid #fde68a' }}>✉️</span>
-                </div>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#92400e' }}>{newLeads}</div>
-                <div style={{ fontSize: '0.74rem', color: '#b45309', fontWeight: 700 }}>Awaiting response</div>
+              <div className="ar-kpi-card">
+                <span className="ar-label">New Leads</span>
+                <div className="ar-kpi-num">{newLeads}</div>
+                <div className="ar-kpi-sub">Awaiting response</div>
               </div>
 
               {/* Card 2: Total Leads */}
-              <div style={{ background: 'linear-gradient(180deg, #eff6ff 0%, #ffffff 40%)', borderRadius: '14px', padding: '18px 20px', border: '1px solid #bfdbfe', borderTop: '3px solid #3b82f6', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#1e40af', textTransform: 'uppercase' }}>TOTAL LEADS</span>
-                  <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#eff6ff', color: '#2563eb', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', border: '1px solid #bfdbfe' }}>📈</span>
-                </div>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#1e40af' }}>{totalLeads}</div>
-                <div style={{ fontSize: '0.74rem', color: '#2563eb', fontWeight: 700 }}>Total quote requests</div>
+              <div className="ar-kpi-card">
+                <span className="ar-label">Total Leads</span>
+                <div className="ar-kpi-num">{totalLeads}</div>
+                <div className="ar-kpi-sub">Total inquiries received</div>
               </div>
 
               {/* Card 3: Booked Jobs */}
-              <div style={{ background: 'linear-gradient(180deg, #f0fdf4 0%, #ffffff 40%)', borderRadius: '14px', padding: '18px 20px', border: '1px solid #bbf7d0', borderTop: '3px solid #10b981', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#065f46', textTransform: 'uppercase' }}>BOOKED JOBS</span>
-                  <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f0fdf4', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', border: '1px solid #bbf7d0' }}>✅</span>
-                </div>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#065f46' }}>{bookedLeads}</div>
-                <div style={{ fontSize: '0.74rem', color: '#16a34a', fontWeight: 700 }}>Confirmed decorating</div>
+              <div className="ar-kpi-card">
+                <span className="ar-label">Booked Jobs</span>
+                <div className="ar-kpi-num">{bookedLeads}</div>
+                <div className="ar-kpi-sub">Confirmed decorating</div>
               </div>
 
               {/* Card 4: Services */}
-              <div style={{ background: 'linear-gradient(180deg, #f5f3ff 0%, #ffffff 40%)', borderRadius: '14px', padding: '18px 20px', border: '1px solid #ddd6fe', borderTop: '3px solid #8b5cf6', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#5b21b6', textTransform: 'uppercase' }}>SERVICES</span>
-                  <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', border: '1px solid #ddd6fe' }}>🎨</span>
-                </div>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#5b21b6' }}>{activeServicesCount}</div>
-                <div style={{ fontSize: '0.74rem', color: '#7c3aed', fontWeight: 700 }}>Live on website</div>
+              <div className="ar-kpi-card">
+                <span className="ar-label">Services</span>
+                <div className="ar-kpi-num">{activeServicesCount}</div>
+                <div className="ar-kpi-sub">Live on website</div>
               </div>
 
               {/* Card 5: Portfolio */}
-              <div style={{ background: 'linear-gradient(180deg, #fff1f2 0%, #ffffff 40%)', borderRadius: '14px', padding: '18px 20px', border: '1px solid #fecdd3', borderTop: '3px solid #f43f5e', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#9f1239', textTransform: 'uppercase' }}>PORTFOLIO</span>
-                  <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fff1f2', color: '#e11d48', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', border: '1px solid #fecdd3' }}>🖼️</span>
-                </div>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#9f1239' }}>{activePortfolioCount}</div>
-                <div style={{ fontSize: '0.74rem', color: '#e11d48', fontWeight: 700 }}>Case studies live</div>
+              <div className="ar-kpi-card">
+                <span className="ar-label">Portfolio</span>
+                <div className="ar-kpi-num">{activePortfolioCount}</div>
+                <div className="ar-kpi-sub">Case studies live</div>
               </div>
 
               {/* Card 6: Rating */}
-              <div style={{ background: 'linear-gradient(180deg, #fefce8 0%, #ffffff 40%)', borderRadius: '14px', padding: '18px 20px', border: '1px solid #fef08a', borderTop: '3px solid #eab308', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                  <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#854d0e', textTransform: 'uppercase' }}>RATING</span>
-                  <span style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fefce8', color: '#ca8a04', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1rem', border: '1px solid #fef08a' }}>⭐</span>
-                </div>
-                <div style={{ fontSize: '2rem', fontWeight: 900, color: '#854d0e' }}>4.9/5</div>
-                <div style={{ fontSize: '0.74rem', color: '#a16207', fontWeight: 700 }}>{totalReviewsCount} Client reviews</div>
+              <div className="ar-kpi-card">
+                <span className="ar-label">Rating</span>
+                <div className="ar-kpi-num">4.9</div>
+                <div className="ar-kpi-sub">{totalReviewsCount} Client reviews</div>
               </div>
-
             </div>
 
-            {/* 7-Day Inquiries Activity Chart (Video Match) */}
-            <div style={{ background: '#ffffff', borderRadius: '14px', padding: '24px 28px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
+            {/* Two-Column Activity & Appointments Row */}
+            <div className="ar-activity-grid">
+              {/* Left Column: Inquiries this week bar chart */}
+              <div className="ar-card" style={{ padding: '24px 28px' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px', marginBottom: '20px' }}>
+                  <div>
+                    <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', fontWeight: 800, color: '#1B1A17' }}>
+                      Inquiries this week
+                    </h3>
+                    <p style={{ margin: 0, fontSize: '0.82rem', color: '#6B665C' }}>
+                      Daily volume of decorating inquiries received over the last 7 days
+                    </p>
+                  </div>
+                  <div style={{ display: 'flex', gap: '14px', fontSize: '0.75rem', fontWeight: 700 }}>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#6B665C' }}>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#E3A21A' }}></span>
+                      1-2 Low
+                    </span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#6B665C' }}>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3B82F6' }}></span>
+                      3-4 Moderate
+                    </span>
+                    <span style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#6B665C' }}>
+                      <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#1B1A17' }}></span>
+                      Peak Day
+                    </span>
+                  </div>
+                </div>
+
+                {/* 7-Day Rounded Bars */}
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '12px', textAlign: 'center' }}>
+                  {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => {
+                    const counts = [1, 2, 1, 3, 5, 2, 1];
+                    const maxCount = 5;
+                    const c = counts[idx];
+                    const heightPct = Math.round((c / maxCount) * 85) + 15;
+                    const isPeak = c === maxCount;
+                    const barClass = isPeak
+                      ? 'ar-chart-bar ar-chart-bar-peak'
+                      : c >= 3
+                        ? 'ar-chart-bar ar-chart-bar-mid'
+                        : 'ar-chart-bar ar-chart-bar-low';
+
+                    return (
+                      <div key={day} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+                        <div className="ar-chart-bar-container">
+                          <div
+                            className={barClass}
+                            style={{ height: `${heightPct}%` }}
+                          >
+                            {c}
+                          </div>
+                        </div>
+                        <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#6B665C' }}>
+                          {day}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Right Column: Upcoming Appointments */}
+              <div className="ar-card" style={{ padding: '24px 28px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
-                  <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
-                    📊 7-Day Inquiries Activity
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+                    <div>
+                      <h3 style={{ margin: '0 0 4px', fontSize: '1.05rem', fontWeight: 800, color: '#1B1A17' }}>
+                        Upcoming appointments
+                      </h3>
+                      <p style={{ margin: 0, fontSize: '0.82rem', color: '#6B665C' }}>
+                        Scheduled consultations &amp; site surveys
+                      </p>
+                    </div>
+                    <Calendar size={18} style={{ color: '#E3A21A' }} />
+                  </div>
+
+                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                    {queries
+                      .filter((q) => q.status === 'Booked' || q.status === 'Contacted')
+                      .slice(0, 3)
+                      .map((apt, aIdx) => {
+                        const aptDate = apt.createdAt ? new Date(apt.createdAt) : new Date();
+                        const month = aptDate.toLocaleDateString('en-GB', { month: 'short' });
+                        const day = aptDate.getDate();
+                        const badge = getStatusBadge(apt.status);
+
+                        return (
+                          <div key={apt.id || apt._id || aIdx} className="ar-apt-item">
+                            <div className="ar-date-badge">
+                              <span className="ar-date-badge-month">{month}</span>
+                              <span className="ar-date-badge-day">{day}</span>
+                            </div>
+                            <div style={{ flex: 1, minWidth: 0 }}>
+                              <div style={{ fontWeight: 800, color: '#1B1A17', fontSize: '0.88rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                {apt.name}
+                              </div>
+                              <div style={{ fontSize: '0.78rem', color: '#6B665C', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                {apt.service || 'Painting & Decorating'}
+                              </div>
+                            </div>
+                            <span
+                              className="ar-pill"
+                              style={{ background: badge.bg, color: badge.text }}
+                            >
+                              {apt.status}
+                            </span>
+                          </div>
+                        );
+                      })}
+
+                    {queries.filter((q) => q.status === 'Booked' || q.status === 'Contacted').length === 0 && (
+                      <div style={{ padding: '24px 0', textAlign: 'center', color: '#6B665C', fontSize: '0.86rem' }}>
+                        No upcoming site visits scheduled today.
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('inquiries')}
+                  className="ar-btn ar-btn-secondary"
+                  style={{ width: '100%', marginTop: '16px' }}
+                >
+                  <Clock size={15} />
+                  <span>Set available time slots</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Recent Inquiries Table */}
+            <div className="ar-card" style={{ overflow: 'hidden' }}>
+              <div style={{ padding: '20px 24px', borderBottom: '1px solid #E7E1D6', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+                <div>
+                  <h3 style={{ margin: '0 0 2px', fontSize: '1.05rem', fontWeight: 800, color: '#1B1A17' }}>
+                    Recent inquiries
                   </h3>
-                  <p style={{ margin: 0, fontSize: '0.82rem', color: '#64748b' }}>
-                    Daily volume of decorating and painting inquiries received over the past week
+                  <p style={{ margin: 0, fontSize: '0.8rem', color: '#6B665C' }}>
+                    Latest quote requests submitted by website visitors
                   </p>
                 </div>
-                <div style={{ display: 'flex', gap: '12px', fontSize: '0.75rem', fontWeight: 700 }}>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#64748b' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#fda4af' }}></span> 0 (No Inquiries)
-                  </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#d97706' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f59e0b' }}></span> 1-2 (Low)
-                  </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#2563eb' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3b82f6' }}></span> 3-4 (Moderate)
-                  </span>
-                  <span style={{ display: 'flex', alignItems: 'center', gap: '5px', color: '#16a34a' }}>
-                    <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#22c55e' }}></span> Peak / High
-                  </span>
-                </div>
-              </div>
-
-              {/* Day Bars */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '14px', textAlign: 'center' }}>
-                {['TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN', 'MON'].map((day, idx) => {
-                  const heights = [45, 60, 35, 75, 90, 40, 65];
-                  const counts = [1, 2, 1, 3, 4, 1, 2];
-                  const h = heights[idx];
-                  const c = counts[idx];
-                  return (
-                    <div key={day} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                      <div style={{ height: '110px', width: '100%', background: '#f8fafc', borderRadius: '10px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', padding: '6px' }}>
-                        <div
-                          style={{
-                            width: '80%',
-                            height: `${h}%`,
-                            background: c >= 4 ? 'linear-gradient(180deg, #22c55e 0%, #16a34a 100%)' : c >= 3 ? 'linear-gradient(180deg, #3b82f6 0%, #2563eb 100%)' : 'linear-gradient(180deg, #f59e0b 0%, #d97706 100%)',
-                            borderRadius: '6px',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            color: '#ffffff',
-                            fontSize: '0.75rem',
-                            fontWeight: 800,
-                            boxShadow: '0 2px 6px rgba(0,0,0,0.1)',
-                          }}
-                        >
-                          {c}
-                        </div>
-                      </div>
-                      <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569' }}>{day}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Recent Inquiries Table (Video Match) */}
-            <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-              <div style={{ padding: '20px 24px', borderBottom: '1px solid #f1f5f9', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <div>
-                  <h3 style={{ margin: '0 0 2px', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Recent Inquiries (Leads)</h3>
-                  <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748b' }}>Latest inquiries received directly from website forms</p>
-                </div>
                 <button
+                  type="button"
                   onClick={() => setActiveTab('inquiries')}
-                  style={{ background: 'none', border: 'none', color: '#d97706', fontWeight: 700, fontSize: '0.84rem', cursor: 'pointer' }}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: '#9A5A0B',
+                    fontWeight: 800,
+                    fontSize: '0.84rem',
+                    cursor: 'pointer',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                  }}
                 >
-                  View All Leads ↗
+                  <span>View All Inquiries</span>
+                  <ArrowUpRight size={15} />
                 </button>
               </div>
 
-              <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
+              <div className="ar-table-container">
+                <table className="ar-table">
                   <thead>
-                    <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase' }}>
-                      <th style={{ padding: '14px 20px' }}>Customer</th>
-                      <th style={{ padding: '14px 16px' }}>Contact</th>
-                      <th style={{ padding: '14px 16px' }}>Service / Location</th>
-                      <th style={{ padding: '14px 16px' }}>Source</th>
-                      <th style={{ padding: '14px 16px' }}>Status</th>
-                      <th style={{ padding: '14px 20px', textAlign: 'right' }}>Action</th>
+                    <tr>
+                      <th>Customer</th>
+                      <th>Contact</th>
+                      <th>Service / Budget</th>
+                      <th>Postcode</th>
+                      <th>Status</th>
+                      <th style={{ textAlign: 'right' }}>Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {queries.slice(0, 5).map((q) => {
                       const badge = getStatusBadge(q.status);
                       return (
-                        <tr key={q.id || q._id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                          <td style={{ padding: '16px 20px' }}>
+                        <tr key={q.id || q._id}>
+                          <td>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                              <div style={{ width: '32px', height: '32px', borderRadius: '50%', background: '#fef3c7', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 800, fontSize: '0.82rem' }}>
+                              <div
+                                style={{
+                                  width: '34px',
+                                  height: '34px',
+                                  borderRadius: '50%',
+                                  background: '#F6F3EE',
+                                  color: '#1B1A17',
+                                  border: '1px solid #E7E1D6',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  fontWeight: 800,
+                                  fontSize: '0.82rem',
+                                }}
+                              >
                                 {(q.name || 'C')[0]}
                               </div>
                               <div>
-                                <strong style={{ color: '#0f172a' }}>{q.name}</strong>
-                                <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                                  {q.createdAt ? new Date(q.createdAt).toLocaleDateString() : 'Recent'}
+                                <div style={{ fontWeight: 800, color: '#1B1A17' }}>{q.name}</div>
+                                <div style={{ fontSize: '0.75rem', color: '#6B665C' }}>
+                                  {q.createdAt ? new Date(q.createdAt).toLocaleDateString('en-GB') : 'Recent'}
                                 </div>
                               </div>
                             </div>
                           </td>
-                          <td style={{ padding: '16px 16px', color: '#475569', fontSize: '0.82rem' }}>
-                            <div>📞 {q.phone || '—'}</div>
-                            <div style={{ color: '#94a3b8' }}>✉️ {q.email || '—'}</div>
+                          <td style={{ color: '#1B1A17', fontSize: '0.82rem' }}>
+                            <div>{q.phone || '—'}</div>
+                            <div style={{ color: '#6B665C' }}>{q.email || '—'}</div>
                           </td>
-                          <td style={{ padding: '16px 16px' }}>
-                            <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.84rem' }}>{q.service || 'General Painting'}</div>
-                            <div style={{ fontSize: '0.75rem', color: '#64748b' }}>📍 {q.postcode || 'Surrey / London'}</div>
+                          <td>
+                            <div style={{ fontWeight: 700, color: '#1B1A17', fontSize: '0.84rem' }}>
+                              {q.service || 'General Painting'}
+                            </div>
+                            <div style={{ fontSize: '0.75rem', color: '#6B665C' }}>
+                              {q.budget || 'Custom estimate'}
+                            </div>
                           </td>
-                          <td style={{ padding: '16px 16px' }}>
-                            <span style={{ background: '#f1f5f9', color: '#475569', fontSize: '0.75rem', padding: '3px 8px', borderRadius: '6px', fontWeight: 600 }}>
-                              {q.source || 'Website'}
-                            </span>
+                          <td style={{ color: '#6B665C', fontSize: '0.84rem', fontWeight: 600 }}>
+                            {q.postcode || '—'}
                           </td>
-                          <td style={{ padding: '16px 16px' }}>
-                            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '20px', background: badge.bg, color: badge.text, border: `1px solid ${badge.border}`, fontSize: '0.78rem', fontWeight: 800 }}>
-                              <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: badge.dot }}></span>
+                          <td>
+                            <span
+                              className="ar-pill"
+                              style={{ background: badge.bg, color: badge.text }}
+                            >
                               {q.status || 'New'}
                             </span>
                           </td>
-                          <td style={{ padding: '16px 20px', textAlign: 'right' }}>
-                            <button
-                              onClick={() => setSelectedLead(q)}
-                              style={{ padding: '6px 14px', borderRadius: '6px', background: '#ffffff', border: '1px solid #cbd5e1', color: '#0f172a', fontWeight: 700, fontSize: '0.8rem', cursor: 'pointer' }}
-                            >
-                              👁️ View
-                            </button>
+                          <td style={{ textAlign: 'right' }}>
+                            <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedLead(q)}
+                                className="ar-btn ar-btn-secondary"
+                                style={{ minHeight: '34px', height: '34px', padding: '0 12px', fontSize: '0.78rem' }}
+                                aria-label={`View inquiry from ${q.name}`}
+                              >
+                                <Eye size={14} />
+                                <span>View</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteQuery(q.id || q._id)}
+                                className="ar-btn"
+                                style={{
+                                  minHeight: '34px',
+                                  height: '34px',
+                                  padding: '0 10px',
+                                  background: 'transparent',
+                                  border: '1px solid #E7E1D6',
+                                  color: '#EF4444',
+                                }}
+                                aria-label={`Delete inquiry from ${q.name}`}
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
                           </td>
                         </tr>
                       );
                     })}
                   </tbody>
                 </table>
+
+                {queries.length === 0 && (
+                  <div className="ar-empty-state">
+                    <div className="ar-empty-icon">
+                      <Inbox size={22} />
+                    </div>
+                    <div style={{ fontWeight: 800, color: '#1B1A17' }}>No inquiries yet</div>
+                    <div style={{ fontSize: '0.82rem', maxWidth: '320px' }}>
+                      Customer inquiries submitted through your website will appear here in real time.
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -2237,11 +2381,11 @@ export default function AdminDashboard() {
                               whyBox1Input !== null
                                 ? whyBox1Input
                                 : (settings?.home?.why?.box1Items || [
-                                    'Interior painting (walls, ceilings, woodwork)',
-                                    'Exterior painting (houses, sheds, fences, roof tiles)',
-                                    'Limewash, wallpaper, feature walls',
-                                    'Surface preparation & repair',
-                                  ]).join('\n')
+                                  'Interior painting (walls, ceilings, woodwork)',
+                                  'Exterior painting (houses, sheds, fences, roof tiles)',
+                                  'Limewash, wallpaper, feature walls',
+                                  'Surface preparation & repair',
+                                ]).join('\n')
                             }
                             onChange={(e) => {
                               const val = e.target.value;
@@ -2273,11 +2417,11 @@ export default function AdminDashboard() {
                               whyBox2Input !== null
                                 ? whyBox2Input
                                 : (settings?.home?.why?.box2Items || [
-                                    'Professional and certified painters',
-                                    'High-quality materials and finishes',
-                                    'Fully insured and licensed',
-                                    'Clean and tidy. Satisfaction guaranteed',
-                                  ]).join('\n')
+                                  'Professional and certified painters',
+                                  'High-quality materials and finishes',
+                                  'Fully insured and licensed',
+                                  'Clean and tidy. Satisfaction guaranteed',
+                                ]).join('\n')
                             }
                             onChange={(e) => {
                               const val = e.target.value;

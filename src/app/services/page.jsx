@@ -37,9 +37,10 @@ export function Services() {
   }, []);
 
   useEffect(() => {
+    const STEP = 16;
     function flow() {
       if (!stackRef.current) return;
-      const cards = stackRef.current.querySelectorAll('.sv');
+      const cards = Array.from(stackRef.current.querySelectorAll('.sv'));
       if (window.innerWidth < 981 || window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
         cards.forEach((c) => {
           c.style.transform = '';
@@ -47,17 +48,25 @@ export function Services() {
         });
         return;
       }
-      cards.forEach((c, i) => {
-        const n = cards[i + 1];
-        if (!n) return;
-        const top = c.getBoundingClientRect().top;
-        const nt = n.getBoundingClientRect().top;
-        const h = c.offsetHeight;
-        const d = nt - top;
-        const p = Math.max(0, Math.min(1, 1 - d / (h * 0.9)));
-        c.style.transform = `scale(${1 - 0.07 * p}) translateY(${p * -14}px)`;
-        c.style.filter = `brightness(${1 - 0.32 * p}) blur(${p * 2.4}px)`;
+
+      const progress = cards.map((c, i) => {
+        const next = cards[i + 1];
+        if (!next) return 0;
+        const h = c.offsetHeight || 500;
+        const d = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
+        return Math.max(0, Math.min(1, (h - d) / Math.max(1, h - STEP)));
       });
+
+      let depth = 0;
+      for (let i = cards.length - 1; i >= 0; i--) {
+        if (i < cards.length - 1) {
+          depth += progress[i];
+        }
+        const scale = Math.max(0.82, 1 - 0.035 * depth);
+        const brightness = Math.max(0.84, 1 - 0.03 * depth);
+        cards[i].style.transform = depth > 0 ? `scale(${scale})` : '';
+        cards[i].style.filter = depth > 0 ? `brightness(${brightness})` : '';
+      }
     }
 
     window.addEventListener('scroll', flow, { passive: true });
@@ -68,10 +77,10 @@ export function Services() {
       window.removeEventListener('scroll', flow);
       window.removeEventListener('resize', flow);
     };
-  }, []);
+  }, [servicesList.length]);
 
   return (
-    <main>
+    <main className="services-page">
       <div className="hero">
         <div className="w">
           <div className="crumb">
@@ -100,7 +109,7 @@ export function Services() {
               className="sv"
               id={`s${i}`}
               href={serviceUrl}
-              style={{ '--t': s.tint || '#FFF3CF', '--k': i }}
+              style={{ '--t': '#FFFFFF', '--k': i }}
             >
               <div className="tx">
                 <h2>{s.title}</h2>
@@ -154,31 +163,31 @@ export function Services() {
         </div>
       </section>
 
-      <section className="dk service-process-grey" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="services-process">
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb" style={{ color: '#8F6A00' }}>Our process</div>
-              <h2 style={{ color: '#111111' }}>Our proven process.</h2>
+              <div className="eb">Our process</div>
+              <h2>Our proven process.</h2>
             </div>
-            <p className="lead" style={{ color: '#222222' }}>A systematic approach that ensures quality results on every project.</p>
+            <p className="lead">A systematic approach that ensures quality results on every project.</p>
           </div>
           <div className="steps rvl">
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Consultation</h3>
-              <p style={{ color: '#333333' }}>Free on-site assessment and detailed quote.</p>
+              <h3>Consultation</h3>
+              <p>Free on-site assessment and detailed quote.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Preparation</h3>
-              <p style={{ color: '#333333' }}>Surface prep, protection, and material selection.</p>
+              <h3>Preparation</h3>
+              <p>Surface prep, protection, and material selection.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Execution</h3>
-              <p style={{ color: '#333333' }}>Professional painting with attention to detail.</p>
+              <h3>Execution</h3>
+              <p>Professional painting with attention to detail.</p>
             </div>
             <div className="st">
-              <h3 style={{ color: '#111111' }}>Inspection</h3>
-              <p style={{ color: '#333333' }}>Final walkthrough and quality assurance.</p>
+              <h3>Inspection</h3>
+              <p>Final walkthrough and quality assurance.</p>
             </div>
           </div>
         </div>
@@ -188,8 +197,8 @@ export function Services() {
         <div className="w rvl">
           <h2>Not sure which service you need?</h2>
           <p>Tell us about your project and we’ll recommend the right approach, with a free, no-obligation quote.</p>
-          <div className="acts">
-            <Link className="btn k" href="/contact">
+          <div className="acts" style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <Link className="btn p" href="/contact">
               Get a free quote{' '}
               <svg className="i">
                 <use href="#ar" />

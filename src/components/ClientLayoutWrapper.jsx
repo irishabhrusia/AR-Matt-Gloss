@@ -21,7 +21,7 @@ export default function ClientLayoutWrapper({ children }) {
     return (
       <>
         <PageStyleManager />
-        <div style={{ height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#f8fafc' }}>{children}</div>
+        <div style={{ height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#F6F3EE' }}>{children}</div>
       </>
     );
   }

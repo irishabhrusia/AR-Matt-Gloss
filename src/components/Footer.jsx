@@ -1,12 +1,12 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import BrandLogo from './BrandLogo';
 
 const DEFAULT_FOOTER = {
   aboutText:
     'Professional painters and decorators across Surrey, London and Greater London. We undertake jobs within Greater London areas and up to 30 miles outside M25.',
-  logoUrl:
-    'https://horizons-cdn.hostinger.com/f595585e-4a4f-4dfc-a114-05631f9697b2/1275896739a421cf642ea5e88346c08b.png',
+  logoUrl: '/assets/images/header-logo.jpg',
   servicesHeading: 'Services',
   servicesLinks: [
     { label: 'Interior Painting', href: '/services/interior-painting' },
@@ -30,6 +30,9 @@ const DEFAULT_FOOTER = {
 
 export function Footer() {
   const [data, setData] = useState(DEFAULT_FOOTER);
+  const [quickEmail, setQuickEmail] = useState('');
+  const [quickState, setQuickState] = useState('idle'); // 'idle' | 'submitting' | 'sent' | 'error'
+  const [quickMsg, setQuickMsg] = useState('');
 
   useEffect(() => {
     fetch('/api/settings')
@@ -45,50 +48,157 @@ export function Footer() {
       .catch((err) => console.error('Error loading dynamic footer:', err));
   }, []);
 
+  const handleQuickSubmit = async (e) => {
+    e.preventDefault();
+    const cleaned = quickEmail.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(cleaned)) {
+      setQuickState('error');
+      setQuickMsg('Please enter a valid email address.');
+      return;
+    }
+
+    setQuickState('submitting');
+    setQuickMsg('');
+
+    try {
+      const res = await fetch('/api/queries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleaned.split('@')[0] || 'Footer Request',
+          email: cleaned,
+          service: 'General Painting',
+          details: 'Requested a callback / quote from the website footer bar.',
+          source: 'Footer Quick Quote',
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setQuickState('sent');
+        setQuickEmail('');
+        setQuickMsg('Thank you — we will be in touch within 24 hours.');
+      } else {
+        setQuickState('error');
+        setQuickMsg(json.error || 'Could not send request. Please try again.');
+      }
+    } catch {
+      setQuickState('error');
+      setQuickMsg('Network error. Please call 07309 092376 or use our Contact page.');
+    }
+  };
+
   return (
-    <footer style={{ background: '#6c757d', color: '#F1F5F9' }}>
-      <div className="w">
-        {/* Column 1: Logo & About */}
-        <div>
-          <div className="logo" style={{ display: 'inline-block', marginBottom: '16px' }}>
-            <img
-              src={data.logoUrl || DEFAULT_FOOTER.logoUrl}
-              alt="AR Matt & Gloss Decorators"
-              onError={(e) => {
-                e.target.onerror = null;
-                e.target.src = '/assets/graphics/brand-fallback.svg';
-              }}
-            />
+    <footer className="site-footer">
+      <div className="site-footer-inner">
+        {/* Top Callout & Quick Quote Bar */}
+        <div className="site-footer-top">
+          <div className="site-footer-callout">
+            <span className="site-footer-kicker">Free consultation</span>
+            <h3 className="site-footer-headline">
+              Walls finished with <em>craftsmanship.</em>
+            </h3>
           </div>
-          <p>{data.aboutText}</p>
+
+          <div className="site-footer-subscribe">
+            <label className="site-footer-field-label" htmlFor="footer-email">
+              Your email for a quote
+            </label>
+            <form className="site-footer-form" onSubmit={handleQuickSubmit} noValidate>
+              <input
+                id="footer-email"
+                type="email"
+                placeholder="you@email.com"
+                autoComplete="email"
+                value={quickEmail}
+                onChange={(e) => {
+                  setQuickEmail(e.target.value);
+                  if (quickState === 'error') {
+                    setQuickState('idle');
+                    setQuickMsg('');
+                  }
+                }}
+              />
+              <button
+                type="submit"
+                className="site-footer-submit"
+                disabled={quickState === 'submitting'}
+              >
+                {quickState === 'submitting' ? 'Sending…' : 'Get quote ↗'}
+              </button>
+            </form>
+            {quickMsg && (
+              <p className={`site-footer-feedback ${quickState === 'error' ? 'is-error' : ''}`}>
+                {quickMsg}
+              </p>
+            )}
+          </div>
         </div>
 
-        {/* Column 2: Services Quick Links */}
-        <div>
-          <h4>{data.servicesHeading || 'Services'}</h4>
-          {(data.servicesLinks || DEFAULT_FOOTER.servicesLinks).map((link, idx) => (
-            <Link key={idx} href={link.href}>
-              {link.label}
+        {/* 4 Architectural Footer Columns */}
+        <div className="site-footer-cols">
+          <div>
+            <Link className="logo site-footer-logo" href="/">
+              <img
+                src="/assets/images/header-logo.jpg"
+                alt="AR Matt & Gloss Decorators"
+                style={{ mixBlendMode: 'multiply' }}
+                onError={(e) => {
+                  e.target.onerror = null;
+                  e.target.src = '/assets/graphics/brand-fallback.svg';
+                }}
+              />
+              <BrandLogo />
             </Link>
-          ))}
+            <p className="site-footer-about">{data.aboutText}</p>
+          </div>
+
+          <div>
+            <h4>{data.servicesHeading || 'Services'}</h4>
+            {(data.servicesLinks || DEFAULT_FOOTER.servicesLinks).map((link, idx) => (
+              <Link key={idx} href={link.href}>
+                {link.label}
+              </Link>
+            ))}
+          </div>
+
+          <div>
+            <h4>{data.contactHeading || 'Contact us'}</h4>
+            {data.phone1 && <a href={`tel:${data.phone1.replace(/\s+/g, '')}`}>{data.phone1}</a>}
+            {data.phone2 && <a href={`tel:${data.phone2.replace(/\s+/g, '')}`}>{data.phone2}</a>}
+            {data.email && (
+              <a href={`mailto:${data.email}`} style={{ wordBreak: 'break-word' }}>
+                {data.email}
+              </a>
+            )}
+            {data.address && (
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.address)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${data.address} (opens Google Maps)`}
+              >
+                {data.address}
+              </a>
+            )}
+          </div>
+
+          <div>
+            <h4>{data.hoursHeading || 'Business hours'}</h4>
+            {data.hoursWeekday && <p>{data.hoursWeekday}</p>}
+            {data.hoursSaturday && <p>{data.hoursSaturday}</p>}
+            {data.hoursSunday && <p>{data.hoursSunday}</p>}
+          </div>
         </div>
 
-        {/* Column 3: Contact details */}
-        <div>
-          <h4>{data.contactHeading || 'Contact us'}</h4>
-          {data.phone1 && <a href={`tel:${data.phone1.replace(/\s+/g, '')}`}>{data.phone1}</a>}
-          {data.phone2 && <a href={`tel:${data.phone2.replace(/\s+/g, '')}`}>{data.phone2}</a>}
-          {data.email && <a href={`mailto:${data.email}`}>{data.email}</a>}
-          {data.address && <p>{data.address}</p>}
+        {/* Full-Width Architectural Brand Watermark */}
+        <div className="site-footer-watermark" aria-hidden="true">
+          AR MATT &amp; GLOSS
         </div>
 
-        {/* Column 4: Business Hours & Copyright */}
-        <div>
-          <h4>{data.hoursHeading || 'Business hours'}</h4>
-          {data.hoursWeekday && <p>{data.hoursWeekday}</p>}
-          {data.hoursSaturday && <p>{data.hoursSaturday}</p>}
-          {data.hoursSunday && <p>{data.hoursSunday}</p>}
-          <p style={{ marginTop: '16px', fontSize: '.8rem' }}>{data.copyright}</p>
+        {/* Bottom Baseline Metadata */}
+        <div className="site-footer-bottom">
+          <p>{data.copyright}</p>
+          <span>SURREY · LONDON · GREATER LONDON</span>
         </div>
       </div>
     </footer>

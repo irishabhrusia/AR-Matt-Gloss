@@ -24,7 +24,7 @@ const HOME_SERVICE_CARDS = [
     slug: 'interior-painting',
     title: 'Interior Painting',
     popular: true,
-    bg: '#FFF3CF',
+    bg: '#FFFFFF',
     iconColor: '#B45309',
     desc: 'Transform your indoor spaces with our expert interior painting services. We handle everything from single rooms to entire homes with precision and care.',
     icon: 'home',
@@ -40,7 +40,7 @@ const HOME_SERVICE_CARDS = [
     slug: 'exterior-painting',
     title: 'Exterior Painting',
     popular: false,
-    bg: '#DCEAF2',
+    bg: '#FFFFFF',
     iconColor: '#0369A1',
     desc: 'Protect and beautify your property with professional exterior painting. Weather-resistant finishes that stand the test of time.',
     icon: 'roller',
@@ -56,7 +56,7 @@ const HOME_SERVICE_CARDS = [
     slug: 'limewash-specialist',
     title: 'Limewash Specialist',
     popular: false,
-    bg: '#E4EDCF',
+    bg: '#FFFFFF',
     iconColor: '#4D7C0F',
     desc: 'Give a unique natural decorative finish with soft textures, subtle colour variations, depth and timeless elegance.',
     icon: 'palette',
@@ -72,7 +72,7 @@ const HOME_SERVICE_CARDS = [
     slug: 'decorative-finishes',
     title: 'Decorative Finishes',
     popular: false,
-    bg: '#F7DEE6',
+    bg: '#FFFFFF',
     iconColor: '#BE185D',
     desc: 'Add character and style with specialty finishes including faux painting, textured walls, and custom decorative techniques.',
     icon: 'brush',
@@ -88,7 +88,7 @@ const HOME_SERVICE_CARDS = [
     slug: 'cabinet-refinishing',
     title: 'Cabinet Refinishing',
     popular: false,
-    bg: '#FBEEC2',
+    bg: '#FFFFFF',
     iconColor: '#C2410C',
     desc: 'Give your kitchen or bathroom a fresh new look with professional cabinet painting and refinishing services.',
     icon: 'sparkle',
@@ -104,7 +104,7 @@ const HOME_SERVICE_CARDS = [
     slug: 'commercial-painting',
     title: 'Commercial Painting',
     popular: false,
-    bg: '#E3EBE7',
+    bg: '#FFFFFF',
     iconColor: '#0F766E',
     desc: 'Professional painting services for offices, retail spaces, and commercial properties with minimal disruption to your business.',
     icon: 'shield',
@@ -123,49 +123,49 @@ const DEFAULT_HOME_REVIEWS = [
     q: 'Outstanding work from start to finish. The team was professional, punctual, and the quality of their painting exceeded my expectations.',
     n: 'Marcus Thompson',
     l: 'Kensington, London',
-    c: '#F6CA4B',
+    c: '#FFFFFF',
   },
   {
     q: 'I hired Jimmy and the team from AR Matt & Gloss for my entire home exterior. They were meticulous with preparation and the finish is flawless.',
     n: 'Priya Sharma',
     l: 'Fulham, London',
-    c: '#94C8E8',
+    c: '#FFFFFF',
   },
   {
     q: 'The attention to detail was impressive. They took the time to protect all my furniture and cleaned up thoroughly each day.',
     n: 'Elena Rodriguez',
     l: 'Paddington, London',
-    c: '#F2AE97',
+    c: '#FFFFFF',
   },
   {
     q: 'Professional team that delivered exactly what they promised. The cabinet refinishing transformed my kitchen completely. Great value for the quality of work.',
     n: 'James Chen',
     l: 'Putney, London',
-    c: '#F6CA4B',
+    c: '#FFFFFF',
   },
   {
     q: 'From the initial quote to the final walkthrough, everything was handled professionally. The painters were courteous and the results speak for themselves.',
     n: 'Sarah Mitchell',
     l: 'Chelsea, London',
-    c: '#94C8E8',
+    c: '#FFFFFF',
   },
   {
     q: 'I have used Jimmy and the team from AR Matt & Gloss for multiple projects now. Their consistency in quality and reliability is why I keep coming back.',
     n: 'David Okonkwo',
     l: 'Camden Town, London',
-    c: '#F2AE97',
+    c: '#FFFFFF',
   },
   {
     q: 'I can’t thank enough Jimmy and the team who was able to paint exterior of our house and repair my roof soffits without £4k scaffolding. Highly recommend!',
     n: 'Lisa Anderson',
     l: 'Hampstead, London',
-    c: '#F6CA4B',
+    c: '#FFFFFF',
   },
   {
     q: 'Quick, efficient, and high quality. They completed my office painting over the weekend with minimal disruption to our business. Very impressed.',
     n: 'Raj Patel',
     l: 'Richmond, Surrey',
-    c: '#94C8E8',
+    c: '#FFFFFF',
   },
 ];
 
@@ -176,11 +176,13 @@ export function Home() {
   // Color picker state & canvas
   const [activeColor, setActiveColor] = useState(COLORS[0][0]);
   const activeColorRef = useRef(COLORS[0][0]);
+  const currentColorIndexRef = useRef(0);
   const canvasRef = useRef(null);
   const heroRef = useRef(null);
   const rollerRef = useRef(null);
   const animRef = useRef(null);
   const initialTimerRef = useRef(null);
+  const autoTimerRef = useRef(null);
 
   // Recent projects showcase state
   const [recentIdx, setRecentIdx] = useState(0);
@@ -435,50 +437,22 @@ export function Home() {
     let W = 0, H = 0, RW = 110, CH = 34, CY = 17;
     let lx = null, ly = null;
     let auto = false;
-    let isInteracting = false;
     let path = [], pi = 0, px = 0, py = 0;
     let lastTime = null;
-    const RM = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
     function size() {
-      const r = hero.getBoundingClientRect();
-      const heroH = Math.round(Math.max(r.height, hero.offsetHeight || 0, hero.clientHeight || 0, 620));
-      const heroW = Math.round(Math.max(r.width, hero.offsetWidth || 0, hero.clientWidth || 0, 320));
+      const heroW = Math.round(Math.max(hero.offsetWidth || 0, hero.clientWidth || 0, window.innerWidth || 0, 320));
+      const heroH = Math.round(Math.max(hero.offsetHeight || 0, hero.clientHeight || 0, 620));
 
       if (heroW <= 0 || heroH <= 0) return;
 
-      if (cv.width > 0 && cv.height > 0 && (cv.width !== heroW || cv.height !== heroH)) {
-        const temp = document.createElement('canvas');
-        temp.width = cv.width;
-        temp.height = cv.height;
-        const tempCtx = temp.getContext('2d');
-        tempCtx.drawImage(cv, 0, 0);
-
-        W = cv.width = heroW;
-        H = cv.height = heroH;
-        cx.drawImage(temp, 0, 0, W, H);
-      } else if (cv.width === 0 || cv.height === 0) {
-        W = cv.width = heroW;
-        H = cv.height = heroH;
-      }
+      W = cv.width = heroW;
+      H = cv.height = heroH;
 
       RW = W < 700 ? 82 : 115;
       CH = RW * (34 / 110);
       CY = RW * (17 / 110);
       rl.style.width = RW + 'px';
-    }
-
-    function getCanvasCoords(e) {
-      const rect = cv.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return { x: 0, y: 0, cssX: 0, cssY: 0 };
-      const scaleX = cv.width / rect.width;
-      const scaleY = cv.height / rect.height;
-      return {
-        x: (e.clientX - rect.left) * scaleX,
-        y: (e.clientY - rect.top) * scaleY,
-        cssX: e.clientX - rect.left,
-        cssY: e.clientY - rect.top,
-      };
     }
 
     function stamp(x, y, color) {
@@ -515,19 +489,50 @@ export function Home() {
         clearTimeout(initialTimerRef.current);
         initialTimerRef.current = null;
       }
+      if (autoTimerRef.current) {
+        clearTimeout(autoTimerRef.current);
+        autoTimerRef.current = null;
+      }
     }
 
-    function sweep(color) {
-      cancelAutoSweep();
-      if (RM) {
-        cx.fillStyle = color;
-        cx.fillRect(0, 0, W, H);
-        return;
-      }
+    function scheduleNextSweep() {
+      if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = setTimeout(() => {
+        // If user changed tabs, wait till visible
+        if (typeof document !== 'undefined' && document.hidden) {
+          scheduleNextSweep();
+          return;
+        }
+        currentColorIndexRef.current = (currentColorIndexRef.current + 1) % COLORS.length;
+        const nextColor = COLORS[currentColorIndexRef.current][0];
+        activeColorRef.current = nextColor;
+        setActiveColor(nextColor);
+        document.documentElement.style.setProperty('--pc', nextColor);
+        sweep(nextColor, scheduleNextSweep);
+      }, 5000);
+    }
+
+    function sweep(color, onComplete) {
       auto = true;
+      cancelAnimationFrame(animRef.current);
+      if (initialTimerRef.current) {
+        clearTimeout(initialTimerRef.current);
+        initialTimerRef.current = null;
+      }
       lx = null;
       ly = null;
       lastTime = null;
+
+      // Always ensure valid dimensions before calculating sweep path
+      const heroW = Math.round(Math.max(hero.offsetWidth || 0, cv.width || 0, window.innerWidth || 0, 320));
+      const heroH = Math.round(Math.max(hero.offsetHeight || 0, cv.height || 0, 620));
+      W = cv.width = heroW;
+      H = cv.height = heroH;
+      RW = W < 700 ? 82 : 115;
+      CH = RW * (34 / 110);
+      CY = RW * (17 / 110);
+      rl.style.width = RW + 'px';
+
       path = [];
       let d = 1;
       const margin = CH + 40;
@@ -535,13 +540,16 @@ export function Home() {
         path.push([x, d ? -margin : H + margin], [x, d ? H + margin : -margin]);
         d = !d;
       }
-      if (path.length === 0) return;
+      if (path.length === 0) {
+        if (onComplete) onComplete();
+        return;
+      }
       pi = 0;
       px = path[0][0];
       py = path[0][1];
 
-      // Roller sweep speed in pixels/second (higher = faster)
-      const SPEED = Math.max(1600, Math.min(2200, H * 2.4));
+      // Roller sweep speed in pixels/second
+      const SPEED = Math.max(1800, Math.min(2600, H * 2.8));
 
       function f(now) {
         if (!auto) return;
@@ -572,6 +580,7 @@ export function Home() {
           lx = null;
           ly = null;
           rl.style.opacity = '0';
+          if (onComplete) onComplete();
           return;
         }
         animRef.current = requestAnimationFrame(f);
@@ -580,74 +589,12 @@ export function Home() {
     }
 
     hero._sweep = sweep;
+    hero._scheduleNext = scheduleNextSweep;
     hero._clear = () => {
       cx.clearRect(0, 0, W, H);
       lx = null;
       ly = null;
     };
-
-    function shouldIgnoreTarget(target) {
-      return !!(target && target.closest('.dock, button, a'));
-    }
-
-    function onPointerDown(e) {
-      if (shouldIgnoreTarget(e.target)) {
-        lx = null;
-        ly = null;
-        return;
-      }
-      // On mobile / touch devices, let touch gestures scroll the page naturally without painting
-      if (e.pointerType === 'touch' || e.pointerType === 'pen') {
-        return;
-      }
-      cancelAutoSweep();
-      isInteracting = true;
-      const coords = getCanvasCoords(e);
-      lx = coords.x;
-      ly = coords.y;
-      stamp(coords.x, coords.y, activeColorRef.current);
-      place(coords.cssX, coords.cssY);
-    }
-
-    function onPointerMove(e) {
-      if (shouldIgnoreTarget(e.target)) {
-        lx = null;
-        ly = null;
-        rl.style.opacity = '0';
-        return;
-      }
-      // On mobile / touch devices, do not hijack touch moves or scroll gestures
-      if (e.pointerType === 'touch' || e.pointerType === 'pen') {
-        return;
-      }
-      cancelAutoSweep();
-
-      const coords = getCanvasCoords(e);
-      stamp(coords.x, coords.y, activeColorRef.current);
-      place(coords.cssX, coords.cssY);
-    }
-
-    function onPointerUp() {
-      isInteracting = false;
-      lx = null;
-      ly = null;
-    }
-
-    function onPointerEnter(e) {
-      if (shouldIgnoreTarget(e.target)) return;
-      lx = null;
-      ly = null;
-      if (e.pointerType === 'mouse') {
-        rl.style.opacity = '1';
-      }
-    }
-
-    function onPointerLeave() {
-      isInteracting = false;
-      lx = null;
-      ly = null;
-      rl.style.opacity = '0';
-    }
 
     size();
     window.addEventListener('resize', size);
@@ -658,41 +605,50 @@ export function Home() {
       ro.observe(hero);
     }
 
-    hero.addEventListener('pointerdown', onPointerDown);
-    hero.addEventListener('pointerenter', onPointerEnter);
-    hero.addEventListener('pointermove', onPointerMove);
-    hero.addEventListener('pointerup', onPointerUp);
-    hero.addEventListener('pointercancel', onPointerLeave);
-    hero.addEventListener('pointerleave', onPointerLeave);
-
-    initialTimerRef.current = setTimeout(() => sweep(activeColorRef.current), 500);
+    initialTimerRef.current = setTimeout(() => {
+      sweep(activeColorRef.current, scheduleNextSweep);
+    }, 300);
 
     return () => {
       cancelAutoSweep();
       window.removeEventListener('resize', size);
       if (ro) ro.disconnect();
-      hero.removeEventListener('pointerdown', onPointerDown);
-      hero.removeEventListener('pointerenter', onPointerEnter);
-      hero.removeEventListener('pointermove', onPointerMove);
-      hero.removeEventListener('pointerup', onPointerUp);
-      hero.removeEventListener('pointercancel', onPointerLeave);
-      hero.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);
 
   const handleColorChange = (c) => {
+    if (autoTimerRef.current) {
+      clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
+    const idx = COLORS.findIndex(([hex]) => hex === c);
+    if (idx !== -1) {
+      currentColorIndexRef.current = idx;
+    }
     activeColorRef.current = c;
     setActiveColor(c);
     document.documentElement.style.setProperty('--pc', c);
     if (heroRef.current && heroRef.current._sweep) {
-      heroRef.current._sweep(c);
+      heroRef.current._sweep(c, () => {
+        if (heroRef.current && heroRef.current._scheduleNext) {
+          heroRef.current._scheduleNext();
+        }
+      });
     }
   };
 
   const handleRepaint = () => {
+    if (autoTimerRef.current) {
+      clearTimeout(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
     if (heroRef.current && heroRef.current._clear && heroRef.current._sweep) {
       heroRef.current._clear();
-      heroRef.current._sweep(activeColorRef.current);
+      heroRef.current._sweep(activeColorRef.current, () => {
+        if (heroRef.current && heroRef.current._scheduleNext) {
+          heroRef.current._scheduleNext();
+        }
+      });
     }
   };
 
@@ -895,10 +851,10 @@ export function Home() {
       </div>
 
       {/* Services Section - Clean Modern Service Cards News-Ticker Marquee */}
-      <section id="services" className="home-services-section">
+      <section id="services" className="home-services-section" style={{ backgroundColor: 'lab(98 0.02 0)' }}>
         <div className="w">
           <div className="home-services-header rvl">
-            <div className="eb" style={{ color: '#8F6A00', fontSize: '1.05rem', fontWeight: 700, letterSpacing: '0.12em' }}>
+            <div className="eb" style={{ color: '#222222', fontSize: '1.05rem', fontWeight: 700, letterSpacing: '0.12em' }}>
               {homeData.servicesIntro?.eyebrow || 'Services · What We Do Best'}
             </div>
             <h2>{homeData.servicesIntro?.headline || 'Decorating, done properly.'}</h2>
@@ -921,7 +877,7 @@ export function Home() {
       </section>
 
       {/* Limewash feature */}
-      <section className="dk lw lw-home-feature" id="limewash" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="dk lw lw-home-feature" id="limewash" style={{ background: 'lab(96.5 0.02 0 / 1)' }}>
         <div className="w lw-home-grid">
           <div className="lw-home-art rvl">
             <div className="lw-home-artframe" style={{ position: 'relative', zIndex: 1 }}>
@@ -970,7 +926,7 @@ export function Home() {
       </section>
 
       {/* Why AR Matt & Gloss */}
-      <section>
+      <section className="home-why-section" id="why-us" style={{ background: 'lab(98 0.02 0)' }}>
         <div className="w">
           <div className="hd rvl">
             <div>
@@ -1007,21 +963,21 @@ export function Home() {
             </div>
           </div>
           <div className="stats rvl">
-            <div style={{ background: '#D6AF85', color: '#111111' }}>
-              <b style={{ color: '#111111' }} data-n={homeData.why?.statsYears ? homeData.why.statsYears.replace(/\D/g, '') || '28' : '28'} data-s="+">{homeData.why?.statsYears || '28+'}</b>
-              <span style={{ color: '#111111', fontWeight: 600, opacity: 1 }}>Years of experience</span>
+            <div style={{ background: '#FFFFFF', color: '#505050' }}>
+              <b style={{ color: '#505050', fontWeight: 700 }} data-n={homeData.why?.statsYears ? homeData.why.statsYears.replace(/\D/g, '') || '28' : '28'} data-s="+">{homeData.why?.statsYears || '28+'}</b>
+              <span style={{ color: '#787878', fontWeight: 400, opacity: 1 }}>Years of experience</span>
             </div>
-            <div style={{ background: '#E58E70', color: '#111111' }}>
-              <b style={{ color: '#111111' }} data-n={homeData.why?.statsClients ? homeData.why.statsClients.replace(/\D/g, '') || '1247' : '1247'}>{homeData.why?.statsClients || '1,247'}</b>
-              <span style={{ color: '#111111', fontWeight: 600, opacity: 1 }}>Happy clients</span>
+            <div style={{ background: '#FFFFFF', color: '#505050' }}>
+              <b style={{ color: '#505050', fontWeight: 700 }} data-n={homeData.why?.statsClients ? homeData.why.statsClients.replace(/\D/g, '') || '1247' : '1247'}>{homeData.why?.statsClients || '1,247'}</b>
+              <span style={{ color: '#787878', fontWeight: 400, opacity: 1 }}>Happy clients</span>
             </div>
-            <div style={{ background: '#F0BA30', color: '#111111' }}>
-              <b style={{ color: '#111111' }} data-n={homeData.why?.statsProjects ? homeData.why.statsProjects.replace(/\D/g, '') || '1500' : '1500'} data-s="+">{homeData.why?.statsProjects || '1500+'}</b>
-              <span style={{ color: '#111111', fontWeight: 600, opacity: 1 }}>Projects completed</span>
+            <div style={{ background: '#FFFFFF', color: '#505050' }}>
+              <b style={{ color: '#505050', fontWeight: 700 }} data-n={homeData.why?.statsProjects ? homeData.why.statsProjects.replace(/\D/g, '') || '1500' : '1500'} data-s="+">{homeData.why?.statsProjects || '1500+'}</b>
+              <span style={{ color: '#787878', fontWeight: 400, opacity: 1 }}>Projects completed</span>
             </div>
-            <div style={{ background: '#6EAED6', color: '#111111' }}>
-              <b style={{ color: '#111111' }}>{homeData.why?.statsSupport || '24/7'}</b>
-              <span style={{ color: '#111111', fontWeight: 600, opacity: 1 }}>Support available</span>
+            <div style={{ background: '#FFFFFF', color: '#505050' }}>
+              <b style={{ color: '#505050', fontWeight: 700 }}>{homeData.why?.statsSupport || '24/7'}</b>
+              <span style={{ color: '#787878', fontWeight: 400, opacity: 1 }}>Support available</span>
             </div>
           </div>
           <div className="steps">
@@ -1046,7 +1002,7 @@ export function Home() {
       </section>
 
       {/* Testimonials */}
-      <section id="testimonials" className="tsec">
+      <section id="testimonials" className="tsec" style={{ background: 'lab(97 0.02 0)' }}>
         <div className="w">
           <div className="th2 rvl">
             <div>
@@ -1102,16 +1058,16 @@ export function Home() {
       </section>
 
       {/* Contact Section */}
-      <section className="dk" id="contact" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="dk" id="contact" style={{ background: '#f9f9f9', color: '#787878' }}>
         <div className="w">
           <div className="qt">
             <div className="rvl">
-              <div className="eb" style={{ color: '#8F6A00' }}>{homeData.contactIntro?.eyebrow || 'Contact'}</div>
-              <h2 style={{ color: '#111111' }}>{homeData.contactIntro?.headline || 'Let’s make it unforgettable.'}</h2>
-              <p className="lead" style={{ color: '#222222' }}>
+              <div className="eb" style={{ color: '#222222' }}>{homeData.contactIntro?.eyebrow || 'Contact'}</div>
+              <h2 style={{ color: '#505050' }}>{homeData.contactIntro?.headline || 'Let’s make it unforgettable.'}</h2>
+              <p className="lead" style={{ color: '#787878' }}>
                 {homeData.contactIntro?.lead || 'No job is too small or too big. Tell us your idea and we’ll reply with expert advice and a fair quote within 24 hours.'}
               </p>
-              <div className="ct" style={{ color: '#111111' }}>
+              <div className="ct" style={{ color: '#787878' }}>
                 <div>
                   <svg className="i"><use href="#ph" /></svg>{homeData.contactIntro?.phone || '07309 092376 / 02034 880652'}
                 </div>
@@ -1127,7 +1083,7 @@ export function Home() {
             <form
               id="f"
               className="rvl"
-              style={{ background: '#B0BBC0', color: '#111111', boxShadow: '0 16px 40px rgba(0, 0, 0, 0.08)' }}
+              style={{ background: '#f9f9f9', color: '#111111', boxShadow: '0 16px 40px rgba(0, 0, 0, 0.08)' }}
               suppressHydrationWarning
               onSubmit={(e) => {
                 e.preventDefault();
@@ -1226,16 +1182,16 @@ export function Home() {
             </form>
           </div>
 
-          <div id="faqs" style={{ maxWidth: '820px', marginTop: '80px', color: '#111111' }}>
-            <div className="eb" style={{ color: '#8F6A00' }}>{homeData.faqsTitle || 'FAQs'}</div>
+          <div id="faqs" style={{ maxWidth: '820px', marginTop: '80px', color: '#787878' }}>
+            <div className="eb" style={{ color: '#222222' }}>{homeData.faqsTitle || 'FAQs'}</div>
             {(homeData.faqs && homeData.faqs.length > 0 ? homeData.faqs : [
               { q: 'Which areas do you cover?', a: 'Greater London, West London and Surrey, plus up to 30 miles outside the M25.' },
               { q: 'Are you insured and licensed?', a: 'Yes, fully insured and licensed, with a satisfaction guarantee on every job.' },
               { q: 'Do you offer colour advice?', a: 'Yes. Free colour consultations come with every quote.' },
             ]).map((faq, fIdx) => (
               <details key={fIdx} style={{ borderBottomColor: 'rgba(0, 0, 0, 0.18)' }}>
-                <summary style={{ color: '#111111' }}>{faq.q}</summary>
-                <p style={{ color: '#222222' }}>{faq.a}</p>
+                <summary style={{ color: '#505050' }}>{faq.q}</summary>
+                <p style={{ color: '#787878' }}>{faq.a}</p>
               </details>
             ))}
           </div>

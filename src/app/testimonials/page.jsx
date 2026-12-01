@@ -1,5 +1,5 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
 import { useReveal } from '@/hooks/useReveal';
@@ -10,6 +10,8 @@ import {
 } from '@/data/testimonialsData';
 
 const REVIEW_CATEGORIES = ['All', 'Interior', 'Exterior', 'Cabinets', 'Commercial', 'Colour advice'];
+const SWAP_DURATION_MS = 230;
+const DRAG_THRESHOLD_PX = 64;
 
 export function Testimonials() {
   usePageStyle('/assets/css/testimonials.css');
@@ -19,6 +21,13 @@ export function Testimonials() {
   const [curCategory, setCurCategory] = useState('All');
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [phoneVal, setPhoneVal] = useState('');
+
+  // Interactive card-swap deck state
+  const [activeIdx, setActiveIdx] = useState(0);
+  const [swapState, setSwapState] = useState(null); // { outIdx, dir: 'next' | 'prev' }
+  const [dragState, setDragState] = useState({ active: false, dx: 0, dy: 0 });
+  const swapTimerRef = useRef(null);
+  const dragStartRef = useRef({ x: 0, y: 0, moved: false, pointerId: null });
 
   useEffect(() => {
     fetch('/api/reviews')
@@ -36,6 +45,103 @@ export function Testimonials() {
 
   const featured = reviewsList[0] || TESTIMONIALS[0];
   const wallReviews = reviewsList.slice(1);
+  const filteredReviews = wallReviews.filter(
+    (r) => curCategory === 'All' || (r.t && r.t.includes(curCategory))
+  );
+
+  // Reset deck index cleanly when category or loaded reviews change
+  useEffect(() => {
+    clearTimeout(swapTimerRef.current);
+    setSwapState(null);
+    setDragState({ active: false, dx: 0, dy: 0 });
+    setActiveIdx(0);
+  }, [curCategory, reviewsList.length]);
+
+  useEffect(() => {
+    return () => clearTimeout(swapTimerRef.current);
+  }, []);
+
+  const triggerSwap = useCallback((dir = 'next', specificIdx = null) => {
+    const count = filteredReviews.length;
+    if (count <= 1 || swapState) return;
+
+    const nextIdx =
+      specificIdx !== null
+        ? ((specificIdx % count) + count) % count
+        : dir === 'next'
+          ? (activeIdx + 1) % count
+          : (activeIdx - 1 + count) % count;
+
+    if (nextIdx === activeIdx) return;
+
+    setDragState({ active: false, dx: 0, dy: 0 });
+    setSwapState({ outIdx: activeIdx, dir });
+
+    clearTimeout(swapTimerRef.current);
+    swapTimerRef.current = setTimeout(() => {
+      setActiveIdx(nextIdx);
+      setSwapState(null);
+    }, SWAP_DURATION_MS);
+  }, [filteredReviews.length, swapState, activeIdx]);
+
+  const handlePointerDown = (e) => {
+    if (filteredReviews.length <= 1 || swapState) return;
+    if (e.button !== undefined && e.button !== 0) return;
+
+    dragStartRef.current = {
+      x: e.clientX,
+      y: e.clientY,
+      moved: false,
+      pointerId: e.pointerId
+    };
+    setDragState({ active: true, dx: 0, dy: 0 });
+
+    if (e.currentTarget.setPointerCapture) {
+      try {
+        e.currentTarget.setPointerCapture(e.pointerId);
+      } catch {}
+    }
+  };
+
+  const handlePointerMove = (e) => {
+    if (!dragState.active) return;
+    const dx = e.clientX - dragStartRef.current.x;
+    const dy = e.clientY - dragStartRef.current.y;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) {
+      dragStartRef.current.moved = true;
+    }
+    setDragState({ active: true, dx, dy });
+  };
+
+  const finishDrag = (e) => {
+    if (!dragState.active) return;
+    const dx = dragState.dx;
+    const wasMoved = dragStartRef.current.moved;
+
+    if (e.currentTarget.releasePointerCapture && dragStartRef.current.pointerId !== null) {
+      try {
+        e.currentTarget.releasePointerCapture(dragStartRef.current.pointerId);
+      } catch {}
+    }
+
+    setDragState({ active: false, dx: 0, dy: 0 });
+
+    if (Math.abs(dx) >= DRAG_THRESHOLD_PX) {
+      triggerSwap(dx < 0 ? 'next' : 'prev');
+    } else if (!wasMoved) {
+      triggerSwap('next');
+    }
+  };
+
+  const cancelDrag = (e) => {
+    if (!dragState.active) return;
+    if (e.currentTarget.releasePointerCapture && dragStartRef.current.pointerId !== null) {
+      try {
+        e.currentTarget.releasePointerCapture(dragStartRef.current.pointerId);
+      } catch {}
+    }
+    setDragState({ active: false, dx: 0, dy: 0 });
+  };
 
   const getCategoryCount = (t) => {
     if (t === 'All') return wallReviews.length;
@@ -44,8 +150,11 @@ export function Testimonials() {
 
   const getInitials = (name) => (name || 'C').split(' ').map((x) => x[0]).join('');
 
+  const safeActiveIdx = filteredReviews.length ? activeIdx % filteredReviews.length : 0;
+  const deckCount = filteredReviews.length;
+
   return (
-    <main>
+    <main className="testimonials-page">
       <div className="hero">
         <div className="bq" aria-hidden="true">“</div>
         <div className="w">
@@ -61,14 +170,14 @@ export function Testimonials() {
             <div className="sc">
               <div className="ring">
                 <svg viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="44" fill="none" stroke="#E1E7E3" strokeWidth="9" />
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#E5E7EB" strokeWidth="9" />
                   <circle
                     className="v"
                     cx="50"
                     cy="50"
                     r="44"
                     fill="none"
-                    stroke="#12251F"
+                    stroke="#8F9C95"
                     strokeWidth="9"
                     strokeLinecap="round"
                     strokeDasharray="276.5"
@@ -88,14 +197,14 @@ export function Testimonials() {
             <div className="sc">
               <div className="ring">
                 <svg viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="44" fill="none" stroke="#E1E7E3" strokeWidth="9" />
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#E5E7EB" strokeWidth="9" />
                   <circle
                     className="v"
                     cx="50"
                     cy="50"
                     r="44"
                     fill="none"
-                    stroke="#FFC62E"
+                    stroke="#8F9C95"
                     strokeWidth="9"
                     strokeLinecap="round"
                     strokeDasharray="276.5"
@@ -114,14 +223,14 @@ export function Testimonials() {
             <div className="sc">
               <div className="ring">
                 <svg viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="44" fill="none" stroke="#E1E7E3" strokeWidth="9" />
+                  <circle cx="50" cy="50" r="44" fill="none" stroke="#E5E7EB" strokeWidth="9" />
                   <circle
                     className="v"
                     cx="50"
                     cy="50"
                     r="44"
                     fill="none"
-                    stroke="#12251F"
+                    stroke="#8F9C95"
                     strokeWidth="9"
                     strokeLinecap="round"
                     strokeDasharray="276.5"
@@ -168,7 +277,7 @@ export function Testimonials() {
         </div>
       </section>
 
-      <section className="band" style={{ paddingTop: '90px' }}>
+      <section className="band">
         <div className="w">
           <div className="hd rvl">
             <div>
@@ -191,34 +300,167 @@ export function Testimonials() {
             ))}
           </div>
 
-          <div className="wall" id="wall">
-            {wallReviews.map((r, i) => {
-              const isHidden = !(curCategory === 'All' || r.t.includes(curCategory));
-              if (isHidden) return null;
-              return (
-                <figure
-                  key={i}
-                  className="tc rvl in"
-                  data-t={r.t.join('|')}
-                >
-                  <span className="qq">““</span>
-                  <div className="st">★★★★★</div>
-                  <blockquote>“{r.q}”</blockquote>
-                  <div className="who">
-                    <span className="av">{getInitials(r.n)}</span>
-                    <span>
-                      <b>{r.n}</b>
-                      <small>{r.l}</small>
-                    </span>
-                  </div>
-                </figure>
-              );
-            })}
-          </div>
+          {deckCount === 0 ? (
+            <div className="tc-empty">
+              <p>No client reviews match this category yet.</p>
+              <button type="button" className="btn p" onClick={() => setCurCategory('All')}>
+                Show all reviews
+              </button>
+            </div>
+          ) : (
+            <div className="review-swap-stage" id="wall">
+              <div className="review-swap-panel">
+                <div className="swap-meta">
+                  <span className="swap-count">
+                    {String(safeActiveIdx + 1).padStart(2, '0')} / {String(deckCount).padStart(2, '0')}
+                  </span>
+                  {filteredReviews[safeActiveIdx]?.t?.length > 0 && (
+                    <div className="swap-tags">
+                      {filteredReviews[safeActiveIdx].t.map((tag, ti) => (
+                        <span key={ti}>{tag}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <p className="swap-hint">
+                  Drag the card sideways, click a card behind, or press Swap to flip through reviews.
+                </p>
+
+                <div className="swap-controls">
+                  <button
+                    type="button"
+                    className="swap-btn"
+                    aria-label="Previous review"
+                    disabled={deckCount <= 1}
+                    onClick={() => triggerSwap('prev')}
+                  >
+                    ←
+                  </button>
+                  <button
+                    type="button"
+                    className="btn p swap-next"
+                    disabled={deckCount <= 1}
+                    onClick={() => triggerSwap('next')}
+                  >
+                    Swap review →
+                  </button>
+                </div>
+
+                {deckCount > 1 && (
+                  <>
+                    <div className="swap-dots" aria-label="Choose review">
+                      {filteredReviews.map((rev, idx) => (
+                        <button
+                          key={`dot-${rev.n}-${idx}`}
+                          type="button"
+                          className={idx === safeActiveIdx ? 'on' : ''}
+                          aria-label={`View review by ${rev.n}`}
+                          onClick={() => triggerSwap(idx > safeActiveIdx ? 'next' : 'prev', idx)}
+                        />
+                      ))}
+                    </div>
+
+                    <div className="swap-names">
+                      {filteredReviews.map((rev, idx) => (
+                        <button
+                          key={`pick-${rev.n}-${idx}`}
+                          type="button"
+                          className={idx === safeActiveIdx ? 'on' : ''}
+                          onClick={() => triggerSwap(idx > safeActiveIdx ? 'next' : 'prev', idx)}
+                        >
+                          {rev.n}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div
+                className="review-deck"
+                role="region"
+                aria-roledescription="carousel"
+                aria-label="Client reviews card deck"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'ArrowRight') triggerSwap('next');
+                  if (e.key === 'ArrowLeft') triggerSwap('prev');
+                }}
+              >
+                {filteredReviews.map((r, i) => {
+                  const slot = (i - safeActiveIdx + deckCount) % deckCount;
+                  const isFront = slot === 0;
+                  const isExiting = swapState && swapState.outIdx === i;
+                  const slotClass =
+                    slot === 0
+                      ? 'is-slot-0'
+                      : slot === 1
+                        ? 'is-slot-1'
+                        : slot === 2
+                          ? 'is-slot-2'
+                          : slot === 3
+                            ? 'is-slot-3'
+                            : 'is-slot-back';
+                  const exitClass = isExiting
+                    ? swapState.dir === 'prev'
+                      ? 'is-exiting-prev'
+                      : 'is-exiting-next'
+                    : '';
+
+                  const dragStyle =
+                    isFront && dragState.active
+                      ? {
+                          transform: `translate3d(${dragState.dx}px, ${Math.min(Math.max(dragState.dy * 0.25, -36), 36)}px, 0) rotate(${dragState.dx * 0.045}deg)`,
+                          transition: 'none',
+                          cursor: 'grabbing'
+                        }
+                      : undefined;
+
+                  return (
+                    <figure
+                      key={`${r.n}-${i}`}
+                      className={`tc-card ${slotClass} ${exitClass}`}
+                      style={dragStyle}
+                      data-t={(r.t || []).join('|')}
+                      aria-hidden={!isFront}
+                      onPointerDown={isFront ? handlePointerDown : undefined}
+                      onPointerMove={isFront ? handlePointerMove : undefined}
+                      onPointerUp={isFront ? finishDrag : undefined}
+                      onPointerCancel={isFront ? cancelDrag : undefined}
+                      onClick={!isFront ? () => triggerSwap('next', i) : undefined}
+                    >
+                      <div className="tc-top">
+                        <div className="st">★★★★★</div>
+                        <span className="qq" aria-hidden="true">““</span>
+                      </div>
+
+                      <blockquote>“{r.q}”</blockquote>
+
+                      <div className="tc-foot">
+                        <div className="who">
+                          <span className="av">{getInitials(r.n)}</span>
+                          <span>
+                            <b>{r.n}</b>
+                            <small>{r.l}</small>
+                          </span>
+                        </div>
+                        {isFront && deckCount > 1 && (
+                          <span className="tc-drag-cue" aria-hidden="true">
+                            Swap ⇄
+                          </span>
+                        )}
+                      </div>
+                    </figure>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      <section style={{ background: '#ffffff', padding: '90px 0 100px' }}>
+      <section className="testimonials-areas">
         <div className="w">
           <div className="hd rvl">
             <div>
@@ -237,24 +479,24 @@ export function Testimonials() {
         </div>
       </section>
 
-      <section className="dk" id="contact" style={{ background: '#B0BBC0', color: '#111111' }}>
+      <section className="testimonials-quote" id="contact">
         <div className="w">
           <div className="qt">
             <div className="rvl">
-              <div className="eb" style={{ color: '#8F6A00' }}>Free quote</div>
-              <h2 style={{ color: '#111111' }}>Join our <em style={{ color: '#8F6A00', fontStyle: 'normal' }}>happy clients.</em></h2>
-              <p className="lead" style={{ color: '#334155' }}>
+              <div className="eb">Free quote</div>
+              <h2>Join our <em>happy clients.</em></h2>
+              <p className="lead">
                 Tell us about your project and we’ll reply with expert advice and a fair, no-obligation quote within 24 hours.
               </p>
-              <div className="ct" style={{ color: '#111111' }}>
+              <div className="ct">
                 <div>
-                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ph" /></svg>07309 092376 / 02034 880652
+                  <svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652
                 </div>
                 <div>
-                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
+                  <svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
                 </div>
                 <div>
-                  <svg className="i" style={{ color: '#8F6A00' }}><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
+                  <svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
                 </div>
               </div>
             </div>

@@ -1,4 +1,12 @@
 /* Global Layout, Navigation & Responsive Overrides */
+:root {
+  --brand-ink: #12251F;
+  --brand-sage: #8F9C95;
+  --brand-sage-hover: #78857E;
+  --brand-heading: #505050;
+  --brand-muted: #787878;
+}
+
 *,
 *::before,
 *::after {
@@ -8,7 +16,7 @@
 html,
 body {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
   margin: 0;
   padding: 0;
 }
@@ -32,8 +40,8 @@ nav:not(.admin-sidebar-nav) {
   align-items: center;
 }
 
-nav > a,
-.dd > a {
+nav>a,
+.dd>a {
   position: relative;
   padding: 6px 0;
   display: inline-flex;
@@ -42,25 +50,25 @@ nav > a,
   text-decoration: none;
 }
 
-nav > a:after,
-.dd > a:after {
+nav>a:after,
+.dd>a:after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
   height: 3px;
-  background: var(--acc, #FFC62E);
+  background: #6B7280 !important;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.25s ease;
   border-radius: 3px;
 }
 
-nav > a:hover:after,
-.dd:hover > a:after,
-nav > a.on:after,
-.dd > a.on:after {
+nav>a:hover:after,
+.dd:hover>a:after,
+nav>a.on:after,
+.dd>a.on:after {
   transform: scaleX(1);
 }
 
@@ -496,32 +504,428 @@ a.btn.p:hover,
 }
 
 /* ==========================================================================
-   Footer - Slate Grey Theme (#6c757d)
+   Footer - Editorial Brand Watermark & Clean Light-Grey Theme (#F4F5F4)
    ========================================================================== */
-footer {
-  background: #6c757d !important;
-  color: #F1F5F9 !important;
+footer,
+footer.site-footer {
+  background: #F4F5F4 !important;
+  color: #505050 !important;
+  border-top: 1px solid rgba(0, 0, 0, 0.08) !important;
+  padding: clamp(54px, 6vw, 80px) 0 32px !important;
+  font-size: 0.9rem !important;
+  overflow: hidden !important;
 }
 
-footer h4 {
+.site-footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: block;
+}
+
+.site-footer-top {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 56px);
+  align-items: end;
+  padding-bottom: clamp(32px, 4vw, 48px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+footer.site-footer .site-footer-kicker {
+  display: block !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #787878 !important;
+  margin: 0 0 10px !important;
+}
+
+footer.site-footer .site-footer-headline {
+  font-size: clamp(1.65rem, 2.9vw, 2.4rem) !important;
+  font-weight: 600 !important;
+  color: #505050 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.15 !important;
+  margin: 0 !important;
+}
+
+footer.site-footer .site-footer-headline em {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  color: #8F9C95 !important;
+}
+
+footer.site-footer .site-footer-field-label {
+  display: block !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #787878 !important;
+  margin: 0 0 8px !important;
+}
+
+footer.site-footer form.site-footer-form {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+footer.site-footer form.site-footer-form input {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 11px 2px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #C8CECA !important;
+  border-radius: 0 !important;
+  font: 400 0.94rem 'Poppins', sans-serif !important;
+  color: #12251F !important;
+  box-shadow: none !important;
+  transition: border-color 0.2s ease !important;
+}
+
+footer.site-footer form.site-footer-form input::placeholder {
+  color: #8E9B95 !important;
+  opacity: 1 !important;
+}
+
+footer.site-footer form.site-footer-form input:focus {
+  outline: none !important;
+  border-bottom-color: #8F9C95 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+footer.site-footer .site-footer-submit {
+  flex: none !important;
+  padding: 12px 22px !important;
+  border-radius: 6px !important;
+  background: #8F9C95 !important;
+  border: 1px solid #8F9C95 !important;
   color: #FFFFFF !important;
-  font-weight: 700 !important;
+  font: 600 0.74rem 'Poppins', sans-serif !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background 0.2s ease, transform 0.2s ease !important;
+}
+
+footer.site-footer .site-footer-submit:hover {
+  background: #78857E !important;
+  border-color: #78857E !important;
+  transform: translateY(-2px) !important;
+}
+
+footer.site-footer .site-footer-submit:disabled {
+  opacity: 0.65 !important;
+  cursor: default !important;
+  transform: none !important;
+}
+
+footer.site-footer .site-footer-feedback {
+  margin: 10px 0 0 !important;
+  font-size: 0.8rem !important;
+  color: #505050 !important;
+  font-weight: 500 !important;
+}
+
+footer.site-footer .site-footer-feedback.is-error {
+  color: #DC2626 !important;
+}
+
+.site-footer-cols {
+  display: grid;
+  grid-template-columns: 1.75fr 1fr 1.15fr 1fr;
+  gap: clamp(28px, 4vw, 52px);
+  padding: clamp(38px, 4.8vw, 56px) 0 clamp(20px, 3vw, 34px);
+  align-items: start;
+}
+
+footer h4,
+footer.site-footer .site-footer-cols h4 {
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #787878 !important;
+  margin: 0 0 18px !important;
 }
 
 footer a,
-footer p {
-  color: #F1F5F9 !important;
+footer p,
+footer.site-footer .site-footer-cols a,
+footer.site-footer .site-footer-cols p {
+  display: block !important;
+  margin: 0 0 9px !important;
+  font-size: 0.88rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  color: #505050 !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
 }
 
-footer a:hover {
-  color: #FFFFFF !important;
-  text-decoration: underline;
+footer.site-footer .site-footer-cols .site-footer-about {
+  color: #787878 !important;
+  font-size: 0.86rem !important;
+  line-height: 1.7 !important;
+  max-width: 300px !important;
+  margin-top: 14px !important;
+}
+
+footer a:hover,
+footer.site-footer .site-footer-cols a:hover {
+  color: #12251F !important;
+  text-decoration: none !important;
+}
+
+footer.site-footer .site-footer-cols a.site-footer-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+  width: fit-content !important;
+}
+
+footer.site-footer .site-footer-cols a.site-footer-logo img {
+  height: 46px !important;
+  width: auto !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  object-fit: contain !important;
+}
+
+footer.site-footer .site-footer-cols a.site-footer-logo .ar-brand-typography {
+  margin: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  transform: translateY(-1px) !important;
+}
+
+.site-footer-watermark {
+  width: 100%;
+  margin: clamp(18px, 3vw, 34px) 0 0;
+  padding-bottom: clamp(12px, 2vw, 22px);
+  text-align: center;
+  font-family: 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif;
+  font-size: clamp(1.5rem, 7.9vw, 6.8rem);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 0.88;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(18, 37, 31, 0.085);
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  padding-top: 18px;
+  border-top: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+footer.site-footer .site-footer-bottom p,
+footer.site-footer .site-footer-bottom span {
+  display: inline-block !important;
+  margin: 0 !important;
+  font-size: 0.68rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #787878 !important;
+}
+
+@media (max-width: 980px) {
+  footer.site-footer {
+    padding-bottom: 92px !important;
+  }
+
+  .site-footer-top {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .site-footer-cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-footer-cols {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  footer.site-footer form.site-footer-form {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+
+  footer.site-footer .site-footer-submit {
+    width: 100% !important;
+    text-align: center !important;
+  }
+
+  .site-footer-watermark {
+    font-size: clamp(1.25rem, 7.2vw, 2.4rem);
+  }
+}
+
+/* ==========================================================================
+   Brand Logo with Typography (Navbar & Footer)
+   ========================================================================== */
+.logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  text-decoration: none !important;
+  vertical-align: middle !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+
+.logo img {
+  height: 50px !important;
+  width: auto !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+  transition: transform 0.3s ease !important;
+}
+
+.logo:hover img {
+  transform: scale(1.05) !important;
+}
+
+.ar-brand-typography {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  font-family: 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif !important;
+  text-decoration: none !important;
+  user-select: none !important;
+}
+
+.ar-brand-ar,
+.ar-brand-mid,
+.ar-brand-oss {
+  font-family: 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: #12251F !important;
+  letter-spacing: 0.025em !important;
+  line-height: 1.1 !important;
+  text-decoration: none !important;
+}
+
+.ar-brand-ar {
+  margin-right: 8px !important;
+}
+
+.ar-brand-mid {
+  white-space: nowrap !important;
+}
+
+.ar-brand-decorators {
+  display: flex !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  color: #12251F !important;
+  margin-top: 1.5px !important;
+}
+
+.ar-brand-decorators span {
+  font-family: 'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  color: #12251F !important;
+}
+
+.logo:hover .ar-brand-ar,
+.logo:hover .ar-brand-mid,
+.logo:hover .ar-brand-oss,
+.logo:hover .ar-brand-decorators span,
+footer .logo:hover .ar-brand-ar,
+footer .logo:hover .ar-brand-mid,
+footer .logo:hover .ar-brand-oss,
+footer .logo:hover .ar-brand-decorators span {
+  color: #12251F !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 768px) {
+
+  .ar-brand-ar,
+  .ar-brand-mid,
+  .ar-brand-oss {
+    font-size: 18px !important;
+  }
+
+  .ar-brand-decorators span {
+    font-size: 8.5px !important;
+  }
+
+  .ar-brand-ar {
+    margin-right: 6px !important;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .logo img {
+    height: 42px !important;
+  }
+
+  .ar-brand-ar,
+  .ar-brand-mid,
+  .ar-brand-oss {
+    font-size: 15px !important;
+  }
+
+  .ar-brand-decorators span {
+    font-size: 7.2px !important;
+  }
+
+  .ar-brand-ar {
+    margin-right: 5px !important;
+  }
 }
 
 /* ==========================================================================
    Header / Navbar - Fixed Positioning & High Z-Index
    ========================================================================== */
-header:not(.admin-topbar) {
+header:not(.admin-topbar):not(.ar-top-header):not(.ar-admin-root *) {
   position: fixed !important;
   top: 0 !important;
   left: 0 !important;
@@ -531,6 +935,19 @@ header:not(.admin-topbar) {
   background: rgba(255, 255, 255, 0.96) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
+}
+
+.ar-admin-root header,
+.ar-top-header,
+header.admin-topbar {
+  position: sticky !important;
+  top: 0 !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  z-index: 40 !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
 }
 
 .header-spacer {
@@ -564,20 +981,6 @@ header:not(.admin-topbar) {
   opacity: 1 !important;
 }
 
-.hero .hint {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  z-index: 10 !important;
-}
-
-.hero .rs {
-  display: block !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  z-index: 10 !important;
-}
-
 #ring {
   width: 160px !important;
   height: 160px !important;
@@ -601,8 +1004,16 @@ header:not(.admin-topbar) {
 /* ==========================================================================
    Quick Quote Form in #contact sections (Homepage & Service Pages)
    ========================================================================== */
+#contact,
+#contact.dk {
+  background: #f9f9f9 !important;
+  background: lab(98 0.02 0) !important;
+  color: #111111 !important;
+}
+
 #contact form {
-  background: #B0BBC0 !important;
+  background: #f9f9f9 !important;
+  background: lab(98 0.02 0) !important;
   color: #111111 !important;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08) !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
@@ -626,87 +1037,58 @@ header:not(.admin-topbar) {
 
 #contact form .btn.p,
 #contact form button.btn.p {
-  background: #12251F !important;
-  border-color: #12251F !important;
+  background: #8F9C95 !important;
+  border-color: #8F9C95 !important;
   color: #FFFFFF !important;
   font-weight: 700 !important;
   border-radius: 999px !important;
-  box-shadow: 0 8px 20px rgba(18, 37, 31, 0.18) !important;
+  box-shadow: 0 8px 20px rgba(143, 156, 149, 0.25) !important;
   transition: all 0.2s ease !important;
 }
 
 #contact form .btn.p:hover,
 #contact form button.btn.p:hover {
-  background: #1D3A31 !important;
-  border-color: #1D3A31 !important;
+  background: #78857E !important;
+  border-color: #78857E !important;
   color: #FFFFFF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 12px 28px rgba(18, 37, 31, 0.25) !important;
+  box-shadow: 0 12px 28px rgba(120, 133, 126, 0.3) !important;
 }
 
 /* ==========================================================================
-   Dedicated Contact Page (/contact) Form Card - Clean Luxury Styling
+   Dedicated Contact Page (/contact) - Clean Sage & Neutral Theme
    ========================================================================== */
-/* Contact Page - All 4 Info Cards Hover */
 .info .cd {
-  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
-}
-.info .cd:hover {
-  transform: translate(-4px, -4px) !important;
-  box-shadow: 8px 8px 0 var(--acc, #FFC83B) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
 }
 
-/* Contact Page - Areas We Cover Grey Theme (#B0BBC0) */
-.contact-band-grey,
-.band:has(.ar) {
-  background: #B0BBC0 !important;
-  color: #111111 !important;
-}
-.contact-band-grey h2,
-.band:has(.ar) h2 {
-  color: #111111 !important;
-}
-.contact-band-grey .eb,
-.band:has(.ar) .eb {
-  color: #8F6A00 !important;
-}
-.contact-band-grey .lead,
-.band:has(.ar) .lead {
-  color: #222222 !important;
-}
-.contact-band-grey .ar span,
-.band:has(.ar) .ar span {
-  border-color: #111111 !important;
-  color: #111111 !important;
-}
-.contact-band-grey .ar span:nth-child(2),
-.band:has(.ar) .ar span:nth-child(2) {
-  background: var(--acc, #FFC83B) !important;
-  color: #1A1411 !important;
-  border-color: #111111 !important;
+.info .cd:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08) !important;
+  border-color: rgba(143, 156, 149, 0.5) !important;
 }
 
 .fm {
   background: #FFFFFF !important;
-  border: 2.5px solid #12251F !important;
-  border-radius: 30px !important;
-  padding: clamp(28px, 4.5vw, 48px) !important;
-  box-shadow: 12px 12px 0 var(--acc, #FFC83B) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-radius: 20px !important;
+  padding: clamp(28px, 4.5vw, 44px) !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06) !important;
 }
 
 .fm h2 {
-  color: #12251F !important;
-  font-size: clamp(2rem, 3.5vw, 2.7rem) !important;
-  font-weight: 800 !important;
+  color: #505050 !important;
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem) !important;
+  font-weight: 700 !important;
   letter-spacing: -0.03em !important;
   margin-bottom: 8px !important;
 }
 
-.fm > p {
-  color: #475569 !important;
+.fm>p {
+  color: #787878 !important;
   font-size: 0.95rem !important;
-  line-height: 1.6 !important;
-  margin-bottom: 26px !important;
+  line-height: 1.65 !important;
+  margin-bottom: 24px !important;
 }
 
 .fm form,
@@ -720,9 +1102,9 @@ header:not(.admin-topbar) {
 }
 
 .fm label {
-  color: #12251F !important;
-  font-size: 0.78rem !important;
-  font-weight: 700 !important;
+  color: #505050 !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
   letter-spacing: 0.06em !important;
   text-transform: uppercase !important;
   display: block !important;
@@ -737,22 +1119,22 @@ header:not(.admin-topbar) {
 .fm select,
 .fm textarea {
   width: 100% !important;
-  background: #F8FAF9 !important;
-  border: 1.5px solid rgba(18, 37, 31, 0.16) !important;
-  border-radius: 14px !important;
-  color: #12251F !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D1D5DB !important;
+  border-radius: 10px !important;
+  color: #111111 !important;
   font-size: 0.95rem !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
   padding: 14px 16px !important;
   box-sizing: border-box !important;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s !important;
+  transition: border-color 0.2s, box-shadow 0.2s !important;
 }
 
 .fm select {
   cursor: pointer !important;
   appearance: none !important;
   -webkit-appearance: none !important;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2312251F%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23505050%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%2F%3E%3C%2Fsvg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: right 16px center !important;
   background-size: 16px 16px !important;
@@ -761,7 +1143,7 @@ header:not(.admin-topbar) {
 
 .fm input::placeholder,
 .fm textarea::placeholder {
-  color: #8E9B95 !important;
+  color: #9CA3AF !important;
   opacity: 1 !important;
 }
 
@@ -769,8 +1151,8 @@ header:not(.admin-topbar) {
 .fm select:focus,
 .fm textarea:focus {
   background: #FFFFFF !important;
-  border-color: #12251F !important;
-  box-shadow: 0 0 0 3.5px rgba(18, 37, 31, 0.09) !important;
+  border-color: #8F9C95 !important;
+  box-shadow: 0 0 0 3px rgba(143, 156, 149, 0.14) !important;
   outline: none !important;
 }
 
@@ -789,36 +1171,36 @@ header:not(.admin-topbar) {
 .fm .er {
   color: #DC2626 !important;
   font-size: 0.8rem !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   margin-top: 5px !important;
 }
 
 .fm .btn.p,
 .fm button.btn.p {
-  background: #12251F !important;
-  border: 2px solid #12251F !important;
+  background: #8F9C95 !important;
+  border: 1px solid #8F9C95 !important;
   color: #FFFFFF !important;
-  border-radius: 999px !important;
-  padding: 16px 32px !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
+  border-radius: 6px !important;
+  padding: 15px 30px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
   letter-spacing: 0.01em !important;
   cursor: pointer !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
   gap: 10px !important;
-  box-shadow: 0 8px 22px rgba(18, 37, 31, 0.18) !important;
+  box-shadow: 0 8px 20px rgba(143, 156, 149, 0.2) !important;
   transition: all 0.2s ease !important;
 }
 
 .fm .btn.p:hover,
 .fm button.btn.p:hover {
-  background: #1D3A31 !important;
-  border-color: #1D3A31 !important;
+  background: #78857E !important;
+  border-color: #78857E !important;
   color: #FFFFFF !important;
   transform: translateY(-2px) !important;
-  box-shadow: 0 12px 28px rgba(18, 37, 31, 0.25) !important;
+  box-shadow: 0 12px 26px rgba(120, 133, 126, 0.25) !important;
   filter: none !important;
 }
 
@@ -829,7 +1211,7 @@ header:not(.admin-topbar) {
 }
 
 .fm small.note {
-  color: #64748B !important;
+  color: #787878 !important;
   font-size: 0.82rem !important;
   text-align: center !important;
   display: block !important;
@@ -837,17 +1219,17 @@ header:not(.admin-topbar) {
 }
 
 .fm .ok .tick {
-  background: #12251F !important;
-  border: 3px solid #12251F !important;
+  background: #8F9C95 !important;
+  border: none !important;
   color: #FFFFFF !important;
 }
 
 .fm .ok h3 {
-  color: #12251F !important;
+  color: #505050 !important;
 }
 
 .fm .ok p {
-  color: #475569 !important;
+  color: #787878 !important;
 }
 
 /* ==========================================================================
@@ -855,7 +1237,6 @@ header:not(.admin-topbar) {
    ========================================================================== */
 .service-process-grey,
 .service-quote-grey,
-#contact.dk,
 #quote.dk {
   background: #B0BBC0 !important;
   color: #111111 !important;
@@ -877,7 +1258,6 @@ header:not(.admin-topbar) {
 
 .service-process-grey .eb,
 .service-quote-grey .eb,
-#contact.dk .eb,
 #quote.dk .eb {
   color: #8F6A00 !important;
 }
@@ -913,15 +1293,102 @@ header:not(.admin-topbar) {
   font-style: normal !important;
 }
 
+.mq {
+  background: transparent !important;
+  color: #111111 !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+.tr span:nth-child(even) {
+  color: #505050 !important;
+  -webkit-text-stroke: 0 !important;
+}
+
+.tr span:after {
+  content: "✺" !important;
+  color: var(--brand-sage, #8F9C95) !important;
+  -webkit-text-stroke: 0 !important;
+  font-weight: 400 !important;
+  font-size: 0.55em !important;
+}
+
+/* Portfolio, Services, Limewash, Service Detail, Testimonials & Contact Pages CTA Buttons */
+.portfolio-page .info .btn.p,
+.portfolio-page #quote .btn.p,
+.services-page .btn.p,
+.services-page .btn.o,
+.services-page .go,
+.lw-page .btn.p,
+.lw-page .btn.o,
+.service-detail-page .btn.p,
+.service-detail-page .btn.o,
+.testimonials-page .btn.p,
+.testimonials-page .btn.o,
+.contact-page .btn.p,
+.contact-page .btn.o {
+  border-radius: 6px !important;
+}
+
+.portfolio-page .info .btn.p,
+.portfolio-page #quote .btn.p,
+.lw-page #contact form .btn.p,
+.lw-page #contact form button.btn.p,
+.service-detail-page .btn.p,
+.service-detail-page #contact form .btn.p,
+.service-detail-page #contact form button.btn.p,
+.testimonials-page .btn.p,
+.testimonials-page #contact form .btn.p,
+.testimonials-page #contact form button.btn.p,
+.contact-page .btn.p {
+  background: #8F9C95 !important;
+  border-color: #8F9C95 !important;
+  color: #FFFFFF !important;
+}
+
+.portfolio-page .info .btn.p:hover,
+.portfolio-page #quote .btn.p:hover,
+.lw-page #contact form .btn.p:hover,
+.lw-page #contact form button.btn.p:hover,
+.service-detail-page .btn.p:hover,
+.service-detail-page #contact form .btn.p:hover,
+.service-detail-page #contact form button.btn.p:hover,
+.testimonials-page .btn.p:hover,
+.testimonials-page #contact form .btn.p:hover,
+.testimonials-page #contact form button.btn.p:hover,
+.contact-page .btn.p:hover {
+  background: #78857E !important;
+  border-color: #78857E !important;
+  color: #FFFFFF !important;
+}
+
+.lw-page #contact form,
+.service-detail-page #contact form,
+.testimonials-page #contact form {
+  background: #FFFFFF !important;
+}
+
 /* ==========================================================================
    Homepage Services & Project Cards (White Section Background + Pastel Cards)
    ========================================================================== */
 .home-services-section,
 .home-projects-section {
-  background: #FFFFFF !important;
+  background: #F9F9F9 !important;
+  background: lab(98 0.02 0) !important;
   padding: 100px 0 90px !important;
   color: #111111 !important;
   position: relative;
+}
+
+.home-why-section {
+  background: #F9F9F9 !important;
+  background: lab(98 0.02 0) !important;
+}
+
+.tsec,
+#testimonials {
+  background: #F6F6F6 !important;
+  background: lab(97 0.02 0) !important;
 }
 
 .home-projects-section {
@@ -935,7 +1402,7 @@ header:not(.admin-topbar) {
 
 .home-services-header .eb,
 .home-projects-header .eb {
-  color: #8F6A00 !important;
+  color: #222222 !important;
   font-size: 1.05rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.12em !important;
@@ -946,7 +1413,7 @@ header:not(.admin-topbar) {
 
 .home-services-header h2,
 .home-projects-header h2 {
-  color: #111111 !important;
+  color: #505050 !important;
   font-size: clamp(2.4rem, 5.2vw, 4.4rem) !important;
   font-weight: 800 !important;
   line-height: 1.05 !important;
@@ -956,11 +1423,212 @@ header:not(.admin-topbar) {
 
 .home-services-subtitle,
 .home-projects-subtitle {
-  color: #4A5568 !important;
+  color: #787878 !important;
   font-size: 1.05rem !important;
   line-height: 1.6 !important;
   max-width: 680px !important;
   margin: 0 !important;
+}
+
+/* ==========================================================================
+   Homepage Sections: Dark Grey Headings (#222222) & Light Grey Text (#595959)
+   Strictly scoped to user-selected sections (Banner is 100% untouched)
+   ========================================================================== */
+
+/* 1. Services Section */
+.home-services-header .eb {
+  color: #222222 !important;
+}
+
+.home-services-header h2 {
+  color: #505050 !important;
+}
+
+.home-services-subtitle,
+.home-services-footer span {
+  color: #787878 !important;
+}
+
+/* 2. Why Us Section - 3 Colour Shades Hierarchy */
+.home-why-section .eb,
+#why-us .eb {
+  color: #222222 !important;
+}
+
+.home-why-section .steps .st:before {
+  background: #222222 !important;
+}
+
+.home-why-section h2,
+#why-us h2,
+.why .bx h3,
+.home-why-section .steps .st h3 {
+  color: #505050 !important;
+}
+
+.why .bx h3 {
+  font-weight: 400 !important;
+}
+
+.why .bx li,
+.why .bx ul,
+.why .bx li span,
+.home-why-section .steps .st p {
+  color: #787878 !important;
+}
+
+.why .bx li {
+  font-weight: 400 !important;
+}
+
+.why .bx li svg {
+  color: #505050 !important;
+}
+
+.home-why-section .stats > div,
+#why-us .stats > div {
+  background: #FFFFFF !important;
+  color: #505050 !important;
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.08)) !important;
+  box-shadow: 0 18px 40px -26px rgba(18, 37, 31, 0.3) !important;
+}
+
+.home-why-section .stats b,
+#why-us .stats b {
+  color: #505050 !important;
+  font-weight: 700 !important;
+}
+
+.home-why-section .stats span,
+#why-us .stats span {
+  color: #787878 !important;
+  font-weight: 400 !important;
+}
+
+/* 3. Limewash Section - 3 Colour Shades Hierarchy */
+#limewash .eb,
+.lw-home-feature .eb,
+.lw-home-content .eb {
+  color: #222222 !important;
+}
+
+#limewash h2,
+.lw-home-feature h2,
+.lw-home-content h2,
+.lw-home-features b {
+  color: #505050 !important;
+}
+
+#limewash p.lead,
+.lw-home-feature p.lead,
+.lw-home-lead,
+.lw-home-features span,
+.lw-home-micro {
+  color: #787878 !important;
+}
+
+/* 4. Testimonials Section - 3 Colour Shades Hierarchy */
+.ey2 {
+  color: #222222 !important;
+}
+
+.ey2 i {
+  background: #222222 !important;
+}
+
+#testimonials h2,
+.tsec h2,
+.th2 h2 {
+  color: #505050 !important;
+}
+
+.th2-actions p,
+.th2 > p,
+.tnote,
+.tnote a {
+  color: #787878 !important;
+}
+
+.testimonials-marquee-card {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+.testimonials-marquee-card .ts {
+  font-weight: 400 !important;
+}
+
+.testimonials-marquee-card blockquote {
+  color: #505050 !important;
+  font-weight: 400 !important;
+}
+
+.testimonials-marquee-card .av {
+  font-weight: 400 !important;
+}
+
+.testimonials-marquee-card figcaption b {
+  color: #505050 !important;
+  font-weight: 400 !important;
+}
+
+.testimonials-marquee-card figcaption small {
+  color: #787878 !important;
+  font-weight: 400 !important;
+}
+
+/* 5. Contact Section - 3 Colour Shades Hierarchy */
+#contact .eb,
+#contact.dk .eb,
+.qt .eb {
+  color: #222222 !important;
+}
+
+#contact .eb:before,
+#contact.dk .eb:before,
+.qt .eb:before {
+  background: #222222 !important;
+}
+
+#contact h2,
+#contact.dk h2,
+.qt h2 {
+  color: #505050 !important;
+}
+
+#contact p.lead,
+#contact .ct,
+#contact .ct div,
+#contact .ct a,
+#contact form label,
+#contact form small {
+  color: #787878 !important;
+}
+
+/* 6. FAQs Section - 3 Colour Shades Hierarchy */
+#faqs .eb,
+#contact #faqs .eb,
+#contact.dk #faqs .eb {
+  color: #222222 !important;
+}
+
+#faqs .eb:before,
+#contact #faqs .eb:before,
+#contact.dk #faqs .eb:before {
+  background: #222222 !important;
+}
+
+#faqs summary {
+  color: #505050 !important;
+}
+
+#faqs summary:after {
+  color: #505050 !important;
+}
+
+#faqs details p,
+#faqs p {
+  color: #787878 !important;
 }
 
 .home-services-grid,
@@ -976,6 +1644,7 @@ header:not(.admin-topbar) {
 .home-project-card {
   display: flex !important;
   flex-direction: column !important;
+  background: #FFFFFF !important;
   border: 1px solid rgba(0, 0, 0, 0.08) !important;
   border-radius: 20px !important;
   padding: 34px 28px !important;
@@ -1033,7 +1702,7 @@ header:not(.admin-topbar) {
 }
 
 .service-card-title {
-  color: #111111 !important;
+  color: #505050 !important;
   font-size: 1.35rem !important;
   font-weight: 700 !important;
   letter-spacing: -0.02em !important;
@@ -1044,7 +1713,7 @@ header:not(.admin-topbar) {
 }
 
 .service-card-desc {
-  color: #333333 !important;
+  color: #787878 !important;
   font-size: 0.9rem !important;
   line-height: 1.55 !important;
   margin: 0 0 24px !important;
@@ -1073,14 +1742,14 @@ header:not(.admin-topbar) {
   display: flex !important;
   align-items: flex-start !important;
   gap: 10px !important;
-  color: #1F2937 !important;
+  color: #787878 !important;
   font-size: 0.88rem !important;
   font-weight: 500 !important;
   line-height: 1.45 !important;
 }
 
 .service-card-bullets .bullet-check {
-  color: #111111 !important;
+  color: #787878 !important;
   flex-shrink: 0 !important;
   margin-top: 2px !important;
 }
@@ -1242,6 +1911,7 @@ header:not(.admin-topbar) {
 /* Mobile Touch Scroll Optimization for Hero Banner */
 @media (max-width: 768px),
 (pointer: coarse) {
+
   #home.hero,
   #hero.hero {
     cursor: auto !important;

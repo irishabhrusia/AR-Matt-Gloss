@@ -30,7 +30,7 @@ export function getStylesheetForPath(pathname) {
   }
 
   if (clean.startsWith('/admin')) {
-    return null;
+    return '/assets/css/admin.css';
   }
 
   return '/assets/css/home.css';
