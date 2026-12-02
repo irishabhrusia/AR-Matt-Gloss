@@ -55,6 +55,15 @@ export function MobileMenu({ isOpen, onClose }) {
       className={`menu ${isOpen ? 'o' : ''}`}
       id="mn"
       aria-hidden={!isOpen}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 1050,
+        background: '#FFFFFF',
+        transform: isOpen ? 'translateY(0)' : 'translateY(-100%)',
+        visibility: isOpen ? 'visible' : 'hidden',
+        pointerEvents: isOpen ? 'auto' : 'none',
+      }}
       onClick={(e) => {
         if (e.target.id === 'mn') {
           onClose();

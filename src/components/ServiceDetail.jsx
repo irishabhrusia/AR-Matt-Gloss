@@ -1,4 +1,7 @@
 'use client';
+
+import { usePageSettings } from '@/hooks/usePageSettings';
+import { getDefaultServiceDetail } from '@/lib/pageDefaults';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -29,6 +32,168 @@ function getProjectSubtitle(serviceTitle, groupTitle) {
   return (
     SPACE_DESCRIPTIONS[groupTitle] ||
     `Careful surface preparation and specialist ${serviceTitle.toLowerCase()} craftsmanship.`
+  );
+}
+
+function BeforeAfterAutoSlider({ items, title, onEnlargeIdx }) {
+  const count = items?.length || 0;
+  const slides = count >= 2 ? [...items, items[0]] : (items || []);
+  const [slidePos, setSlidePos] = useState(0);
+  const [animate, setAnimate] = useState(true);
+  const [resetKey, setResetKey] = useState(0);
+
+  // Continuously advance right-to-left every 3 seconds
+  useEffect(() => {
+    if (count < 2) return;
+    const timer = window.setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
+      setAnimate(true);
+      setSlidePos((prev) => (prev >= count ? 1 : prev + 1));
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [count, resetKey]);
+
+  // Re-enable transition cleanly one painted frame after invisible clone snap
+  useEffect(() => {
+    if (animate) return;
+    let raf2 = 0;
+    const raf1 = window.requestAnimationFrame(() => {
+      raf2 = window.requestAnimationFrame(() => setAnimate(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(raf1);
+      if (raf2) window.cancelAnimationFrame(raf2);
+    };
+  }, [animate]);
+
+  const safeIdx = count > 0 ? slidePos % count : 0;
+  const activeLabel = safeIdx === 0 ? 'Before' : 'After';
+
+  const handleSelectSlide = (idx) => {
+    if (idx === safeIdx) {
+      setResetKey((k) => k + 1);
+      return;
+    }
+    setAnimate(true);
+    // Keep forward right-to-left flow: clicking Before from After slides into the clone
+    if (safeIdx === count - 1 && idx === 0) {
+      setSlidePos(count);
+    } else {
+      setSlidePos(idx);
+    }
+    setResetKey((k) => k + 1);
+  };
+
+  return (
+    <div
+      className="work-compare"
+      style={{ cursor: 'default' }}
+      aria-roledescription="carousel"
+      aria-label={`${title} before and after auto slider`}
+    >
+      <div
+        onTransitionEnd={(e) => {
+          if (e.target !== e.currentTarget || e.propertyName !== 'transform') return;
+          if (slidePos >= count && count >= 2) {
+            setAnimate(false);
+            setSlidePos(0);
+          }
+        }}
+        style={{
+          display: 'flex',
+          width: `${slides.length * 100}%`,
+          height: '100%',
+          transform: `translate3d(-${(slidePos * 100) / slides.length}%, 0, 0)`,
+          transition: animate ? 'transform 0.65s cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
+        }}
+      >
+        {slides.map((item, idx) => {
+          const semanticIdx = count > 0 ? idx % count : idx;
+          return (
+            <div
+              key={`${item.url}-${idx}`}
+              style={{
+                width: `${100 / slides.length}%`,
+                height: '100%',
+                position: 'relative',
+                flexShrink: 0,
+              }}
+            >
+              <img
+                src={item.url}
+                alt={`${title} ${semanticIdx === 0 ? 'before' : 'after'} decorating`}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                loading="eager"
+                draggable={false}
+              />
+            </div>
+          );
+        })}
+      </div>
+
+      <span
+        className="work-badge"
+        style={{
+          left: '14px',
+          top: '14px',
+          background: safeIdx === 0 ? 'rgba(255, 255, 255, 0.94)' : '#8F9C95',
+          color: safeIdx === 0 ? '#12251F' : '#FFFFFF',
+        }}
+      >
+        {activeLabel}
+      </span>
+
+      <div
+        style={{
+          position: 'absolute',
+          left: '14px',
+          bottom: '14px',
+          zIndex: 5,
+          display: 'inline-flex',
+          gap: '4px',
+          padding: '4px',
+          borderRadius: '8px',
+          background: 'rgba(18, 37, 31, 0.72)',
+          backdropFilter: 'blur(6px)',
+        }}
+      >
+        {items.map((_, idx) => {
+          const isCurrent = idx === safeIdx;
+          const label = idx === 0 ? 'Before' : idx === 1 ? 'After' : `Photo ${idx + 1}`;
+          return (
+            <button
+              key={label}
+              type="button"
+              onClick={() => handleSelectSlide(idx)}
+              aria-label={`Show ${title} ${label}`}
+              aria-pressed={isCurrent}
+              style={{
+                padding: '4px 10px',
+                borderRadius: '6px',
+                border: 'none',
+                background: isCurrent ? '#FFFFFF' : 'transparent',
+                color: isCurrent ? '#12251F' : 'rgba(255, 255, 255, 0.88)',
+                fontSize: '0.72rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                transition: 'background-color 0.2s ease, color 0.2s ease',
+              }}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+
+      <button
+        type="button"
+        className="work-compare-enlarge"
+        aria-label={`View ${title} full size`}
+        onClick={() => onEnlargeIdx(safeIdx)}
+      >
+        ⤢ Full size
+      </button>
+    </div>
   );
 }
 
@@ -141,9 +306,18 @@ export function ServiceDetail({ slug: propSlug }) {
   usePageStyle(`/assets/css/${svc.slug}.css`);
   useReveal([svc.slug]);
 
-  // Gallery filter & lightbox state
+  // Gallery filter & lightbox state (scoped strictly to the active project section)
   const [activeWorkCat, setActiveWorkCat] = useState('All spaces');
-  const [lightboxIdx, setLightboxIdx] = useState(null);
+  const [lightbox, setLightbox] = useState(null);
+
+  const openLightbox = (items, index = 0, title = '') => {
+    if (!items || !items.length) return;
+    setLightbox({
+      items,
+      index: Math.max(0, Math.min(index, items.length - 1)),
+      title,
+    });
+  };
 
   // Form submission state
   const [formSubmitted, setFormSubmitted] = useState(false);
@@ -153,10 +327,36 @@ export function ServiceDetail({ slug: propSlug }) {
     setActiveWorkCat('All spaces');
   }, [svc.slug]);
 
+  // Related other services
+  const { pageData, company } = usePageSettings('serviceDetails', getDefaultServiceDetail(svc.slug), svc.slug);
+  const useAutoSlider = [
+    'cabinet-refinishing',
+    'interior-painting',
+    'exterior-painting',
+    'decorative-finishes',
+    'commercial-painting',
+  ].includes(svc.slug);
+  const otherServices = SERVICES.filter((s) => s.slug !== svc.slug).slice(0, 3);
+  const activeTitle = pageData.title || svc.title || '';
+  const titleParts = activeTitle.trim().split(/\s+/);
+  const lastTitleWord = titleParts.length > 1 ? titleParts.pop() : '';
+  const leadingTitleWords = titleParts.join(' ');
+  const activeIncluded = Array.isArray(pageData.included) && pageData.included.length > 0 ? pageData.included : svc.included;
+  const activeMarquee = Array.isArray(pageData.marqueeWords) && pageData.marqueeWords.length > 0 ? pageData.marqueeWords : svc.marqueeWords;
+  const activeProcessSteps = Array.isArray(pageData.processSteps) && pageData.processSteps.length > 0
+    ? pageData.processSteps
+    : getDefaultServiceDetail(svc.slug).processSteps;
+  const activeSpaces = Array.isArray(pageData.spaces) && pageData.spaces.length > 0 ? pageData.spaces : svc.spaces;
+  const activeFaqs = Array.isArray(pageData.faqs) && pageData.faqs.length > 0 ? pageData.faqs : svc.faqs;
+  const activeBrands = Array.isArray(pageData.brandsList) && pageData.brandsList.length > 0 ? pageData.brandsList : BRANDS;
+  const activePhotos = Array.isArray(pageData.photos) && pageData.photos.length > 0
+    ? pageData.photos.map((p) => (Array.isArray(p) ? p : [p.url || '', p.label || 'Project']))
+    : svc.photos;
+
   // Gallery categories & grouped Before/After project showcases
   const projectGroups = [];
   const groupMap = new Map();
-  svc.photos.forEach((photo, index) => {
+  activePhotos.forEach((photo, index) => {
     const label = photo[1] || 'Project';
     let group = groupMap.get(label);
     if (!group) {
@@ -172,36 +372,36 @@ export function ServiceDetail({ slug: propSlug }) {
     (g) => activeWorkCat === 'All spaces' || g.title === activeWorkCat
   );
 
-  // Keyboard navigation for lightbox
+  // Keyboard navigation for lightbox (strictly within the opened section's photos)
   useEffect(() => {
-    if (lightboxIdx === null) return;
+    if (!lightbox) return;
     function onKeyDown(e) {
-      if (e.key === 'Escape') setLightboxIdx(null);
-      if (e.key === 'ArrowLeft') {
-        setLightboxIdx((prev) => (prev - 1 + svc.photos.length) % svc.photos.length);
-      }
-      if (e.key === 'ArrowRight') {
-        setLightboxIdx((prev) => (prev + 1) % svc.photos.length);
+      if (e.key === 'Escape') setLightbox(null);
+      if (lightbox.items.length > 1) {
+        if (e.key === 'ArrowLeft') {
+          setLightbox((prev) =>
+            prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
+          );
+        }
+        if (e.key === 'ArrowRight') {
+          setLightbox((prev) =>
+            prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+          );
+        }
       }
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIdx, svc.photos.length]);
-
-  // Related other services
-  const otherServices = SERVICES.filter((s) => s.slug !== svc.slug).slice(0, 3);
-  const titleParts = (svc.title || '').trim().split(/\s+/);
-  const lastTitleWord = titleParts.length > 1 ? titleParts.pop() : '';
-  const leadingTitleWords = titleParts.join(' ');
+  }, [lightbox]);
 
   return (
     <main className="service-detail-page">
       <div className="hero">
         <div className="w">
           <div className="crumb">
-            <Link href="/">Home</Link>/<Link href="/services">Services</Link>/<b>{svc.title}</b>
+            <Link href="/">Home</Link>/<Link href="/services">Services</Link>/<b>{activeTitle}</b>
           </div>
-          <div className="eb">Specialist {svc.title.toLowerCase()}</div>
+          <div className="eb">{pageData.eyebrow}</div>
           <h1>
             {leadingTitleWords}
             {lastTitleWord ? (
@@ -212,11 +412,11 @@ export function ServiceDetail({ slug: propSlug }) {
             ) : null}
           </h1>
           <div className="hh">
-            <p className="lead">{svc.desc}</p>
+            <p className="lead">{pageData.lead}</p>
             <div className="hs stats rvl">
-              <div><b data-n={svc.included.length}>0</b><span>Key inclusions</span></div>
-              <div><b data-n={svc.photos.length}>0</b><span>Real photos</span></div>
-              <div><b data-n="28">0</b><span>Years of experience</span></div>
+              <div><b data-n={activeIncluded.length}>0</b><span>{pageData.stat1Label}</span></div>
+              <div><b data-n={activePhotos.length}>0</b><span>{pageData.stat2Label}</span></div>
+              <div><b data-n={pageData.stat3Value}>0</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
         </div>
@@ -224,7 +424,7 @@ export function ServiceDetail({ slug: propSlug }) {
 
       <div className="mq">
         <div className="tr" id="tr">
-          {Array(4).fill(svc.marqueeWords).flat().map((w, i) => (
+          {Array(4).fill(activeMarquee).flat().map((w, i) => (
             <span key={i}>{w}</span>
           ))}
         </div>
@@ -234,13 +434,13 @@ export function ServiceDetail({ slug: propSlug }) {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">What’s included</div>
-              <h2>Everything, handled.</h2>
+              <div className="eb">{pageData.includedEyebrow}</div>
+              <h2>{pageData.includedTitle}</h2>
             </div>
-            <p className="lead">{svc.title} from our certified team, from first look to final walk-through.</p>
+            <p className="lead">{pageData.includedLead}</p>
           </div>
           <div className="inc">
-            {svc.included.map((item, i) => (
+            {activeIncluded.map((item, i) => (
               <div key={i} className="ic">
                 <h3>{item.title}</h3>
                 <p>{item.desc}</p>
@@ -255,11 +455,13 @@ export function ServiceDetail({ slug: propSlug }) {
         <div className="w">
           <div className="work-intro rvl">
             <div className="work-headline">
-              <div className="eb">Our work</div>
-              <h2 id="work-heading">The difference<br /><em>is in the details.</em></h2>
+              <div className="eb">{pageData.workEyebrow}</div>
+              <h2 id="work-heading">{pageData.workTitleLine1}<br /><em>{pageData.workTitleEm}</em></h2>
             </div>
             <div className="work-summary">
-              <p>Real spaces, real transformations. Slide between before and after results, or enlarge any project photo.</p>
+              <p>
+                {pageData.workSummary}
+              </p>
               <Link className="work-all" href="/portfolio">Explore our full portfolio <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
@@ -278,13 +480,16 @@ export function ServiceDetail({ slug: propSlug }) {
                 </button>
               ))}
             </div>
-            <span className="work-tip">Drag ↔ handle to compare before &amp; after</span>
+            <span className="work-tip">
+              {useAutoSlider
+                ? 'Auto-sliding Before & After every 3 seconds'
+                : 'Drag ↔ handle to compare before & after'}
+            </span>
           </div>
 
           <div className="work-cases" id="gal" aria-live="polite">
             {filteredGroups.map((group, visIdx) => {
               const isPair = group.items.length >= 2;
-              const primaryItem = group.items[1] || group.items[0];
               return (
                 <article
                   key={group.title}
@@ -303,7 +508,7 @@ export function ServiceDetail({ slug: propSlug }) {
                       <button
                         type="button"
                         className="btn p work-case-btn"
-                        onClick={() => setLightboxIdx(primaryItem.index)}
+                        onClick={() => openLightbox(group.items, group.items.length > 1 ? 1 : 0, group.title)}
                       >
                         View Full Size{' '}
                         <svg className="i">
@@ -315,23 +520,31 @@ export function ServiceDetail({ slug: propSlug }) {
 
                   <div className="work-case-media">
                     {isPair ? (
-                      <BeforeAfterFrame
-                        beforeItem={group.items[0]}
-                        afterItem={group.items[1]}
-                        title={group.title}
-                        onEnlarge={() => setLightboxIdx(group.items[1].index)}
-                      />
+                      useAutoSlider ? (
+                        <BeforeAfterAutoSlider
+                          items={group.items}
+                          title={group.title}
+                          onEnlargeIdx={(localIdx) => openLightbox(group.items, localIdx, group.title)}
+                        />
+                      ) : (
+                        <BeforeAfterFrame
+                          beforeItem={group.items[0]}
+                          afterItem={group.items[1]}
+                          title={group.title}
+                          onEnlarge={() => openLightbox(group.items, 1, group.title)}
+                        />
+                      )
                     ) : (
                       <figure
                         className="work-single-frame"
                         tabIndex={0}
                         role="button"
                         aria-label={`View ${group.title} photo in full size`}
-                        onClick={() => setLightboxIdx(group.items[0].index)}
+                        onClick={() => openLightbox(group.items, 0, group.title)}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' || e.key === ' ') {
                             e.preventDefault();
-                            setLightboxIdx(group.items[0].index);
+                            openLightbox(group.items, 0, group.title);
                           }
                         }}
                       >
@@ -350,7 +563,7 @@ export function ServiceDetail({ slug: propSlug }) {
           </div>
 
           <div className="work-foot rvl">
-            <span>Thoughtful preparation. A beautiful finish.</span>
+            <span>{pageData.workFootNote}</span>
             <Link href="/portfolio">See more of our work <span aria-hidden="true">↗</span></Link>
           </div>
         </div>
@@ -361,28 +574,18 @@ export function ServiceDetail({ slug: propSlug }) {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">How it works</div>
-              <h2>Our proven process.</h2>
+              <div className="eb">{pageData.processEyebrow}</div>
+              <h2>{pageData.processTitle}</h2>
             </div>
-            <p className="lead">A systematic approach that ensures quality results on every project.</p>
+            <p className="lead">{pageData.processLead}</p>
           </div>
           <div className="steps rvl">
-            <div className="st">
-              <h3>Consultation</h3>
-              <p>Free on-site assessment and detailed quote.</p>
-            </div>
-            <div className="st">
-              <h3>Preparation</h3>
-              <p>Surface prep, protection, and material selection.</p>
-            </div>
-            <div className="st">
-              <h3>Execution</h3>
-              <p>Professional painting with attention to detail.</p>
-            </div>
-            <div className="st">
-              <h3>Inspection</h3>
-              <p>Final walkthrough and quality assurance.</p>
-            </div>
+            {activeProcessSteps.map((st, idx) => (
+              <div className="st" key={idx}>
+                <h3>{st.title}</h3>
+                <p>{st.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -391,17 +594,17 @@ export function ServiceDetail({ slug: propSlug }) {
       <section>
         <div className="w two">
           <div className="rvl">
-            <div className="eb">Perfect for</div>
-            <h2>Made for every space.</h2>
+            <div className="eb">{pageData.spacesEyebrow}</div>
+            <h2>{pageData.spacesTitle}</h2>
             <div className="chp">
-              {svc.spaces.map((sp, i) => (
+              {activeSpaces.map((sp, i) => (
                 <span key={i}>{sp}</span>
               ))}
             </div>
           </div>
           <div className="rvl">
-            <div className="eb">FAQs</div>
-            {svc.faqs.map((faq, i) => (
+            <div className="eb">{pageData.faqsEyebrow}</div>
+            {activeFaqs.map((faq, i) => (
               <details key={i} open={i === 0}>
                 <summary>{faq.q}</summary>
                 <p>{faq.a}</p>
@@ -416,13 +619,13 @@ export function ServiceDetail({ slug: propSlug }) {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">Trusted brands</div>
-              <h2>Brands we use.</h2>
+              <div className="eb">{pageData.brandsEyebrow}</div>
+              <h2>{pageData.brandsTitle}</h2>
             </div>
-            <p className="lead">We partner with industry-leading manufacturers for premium quality, exceptional durability and a flawless finish.</p>
+            <p className="lead">{pageData.brandsLead}</p>
           </div>
           <div className="brands rvl">
-            {BRANDS.map((brand, i) => (
+            {activeBrands.map((brand, i) => (
               <span key={i}>{brand}</span>
             ))}
           </div>
@@ -434,8 +637,8 @@ export function ServiceDetail({ slug: propSlug }) {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">More services</div>
-              <h2>Keep exploring.</h2>
+              <div className="eb">{pageData.moreEyebrow}</div>
+              <h2>{pageData.moreTitle}</h2>
             </div>
           </div>
           <div className="rel rvl">
@@ -462,15 +665,15 @@ export function ServiceDetail({ slug: propSlug }) {
         <div className="w">
           <div className="qt">
             <div className="rvl">
-              <div className="eb">Free quote</div>
-              <h2>Let’s talk <em>{cleanSlug.split('-')[0]}.</em></h2>
+              <div className="eb">{pageData.quoteEyebrow}</div>
+              <h2>{pageData.quoteTitlePrefix} <em>{pageData.quoteTitleEm}</em></h2>
               <p className="lead">
-                No job is too small or too big. Tell us your idea and we’ll reply with expert advice and a fair quote within 24 hours.
+                {pageData.quoteLead}
               </p>
               <div className="ct">
-                <div><svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652</div>
-                <div><svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com</div>
-                <div><svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA</div>
+                <div><svg className="i"><use href="#ph" /></svg>{company.phone1} / {company.phone2}</div>
+                <div><svg className="i"><use href="#ml" /></svg>{company.email}</div>
+                <div><svg className="i"><use href="#mp" /></svg>{company.address}</div>
               </div>
             </div>
 
@@ -575,42 +778,58 @@ export function ServiceDetail({ slug: propSlug }) {
         </div>
       </section>
 
-      {/* Lightbox */}
+      {/* Lightbox (Scoped strictly to the active project section) */}
       <div
-        className={`lb ${lightboxIdx !== null ? 'o' : ''}`}
+        className={`lb ${lightbox ? 'o' : ''}`}
         id="lb"
         onClick={(e) => {
           if (e.target.id === 'lb' || e.target.closest('.x')) {
-            setLightboxIdx(null);
+            setLightbox(null);
           }
         }}
       >
-        <button className="x" aria-label="Close" onClick={() => setLightboxIdx(null)}>×</button>
-        <button
-          className="pv2"
-          aria-label="Previous"
-          onClick={(e) => {
-            e.stopPropagation();
-            setLightboxIdx((lightboxIdx - 1 + svc.photos.length) % svc.photos.length);
-          }}
-        >‹</button>
-        {lightboxIdx !== null && (
+        <button className="x" aria-label="Close" onClick={() => setLightbox(null)}>×</button>
+        {lightbox && lightbox.items.length > 1 && (
+          <button
+            className="pv2"
+            aria-label="Previous"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox((prev) =>
+                prev ? { ...prev, index: (prev.index - 1 + prev.items.length) % prev.items.length } : null
+              );
+            }}
+          >‹</button>
+        )}
+        {lightbox && lightbox.items[lightbox.index] && (
           <>
-            <img src={svc.photos[lightboxIdx][0]} alt="" />
+            <img
+              src={lightbox.items[lightbox.index].url}
+              alt={`${lightbox.title || lightbox.items[lightbox.index].label} decorating project`}
+            />
             <div className="cap">
-              {svc.photos[lightboxIdx][1]}
-              <small>Browse with the arrows</small>
+              {lightbox.title || lightbox.items[lightbox.index].label}
+              {lightbox.items.length >= 2 ? ` · ${lightbox.index === 0 ? 'Before' : lightbox.index === 1 ? 'After' : `Photo ${lightbox.index + 1}`}` : ''}
+              {lightbox.items.length > 1 && (
+                <small>
+                  {lightbox.index + 1} / {lightbox.items.length} · Browse with the arrows
+                </small>
+              )}
             </div>
           </>
         )}
-        <button
-          className="nx"
-          aria-label="Next"
-          onClick={(e) => {
-            e.stopPropagation();
-            setLightboxIdx((lightboxIdx + 1) % svc.photos.length);
-          }}
-        >›</button>
+        {lightbox && lightbox.items.length > 1 && (
+          <button
+            className="nx"
+            aria-label="Next"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightbox((prev) =>
+                prev ? { ...prev, index: (prev.index + 1) % prev.items.length } : null
+              );
+            }}
+          >›</button>
+        )}
       </div>
     </main>
   );

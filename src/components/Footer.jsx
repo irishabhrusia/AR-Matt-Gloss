@@ -4,6 +4,10 @@ import Link from 'next/link';
 import BrandLogo from './BrandLogo';
 
 const DEFAULT_FOOTER = {
+  calloutKicker: 'Free consultation',
+  calloutHeadline: 'Walls finished with',
+  calloutEm: 'craftsmanship.',
+  subscribeLabel: 'Your email for a quote',
   aboutText:
     'Professional painters and decorators across Surrey, London and Greater London. We undertake jobs within Greater London areas and up to 30 miles outside M25.',
   logoUrl: '/assets/images/header-logo.jpg',
@@ -25,7 +29,9 @@ const DEFAULT_FOOTER = {
   hoursWeekday: 'Monday to Friday: 8am – 5pm',
   hoursSaturday: 'Saturday: 8am – 5pm',
   hoursSunday: 'Sunday: on request',
+  watermarkText: 'AR MATT & GLOSS',
   copyright: '© 2026 AR Matt & Gloss Decorators',
+  bottomLocation: 'SURREY · LONDON · GREATER LONDON',
 };
 
 export function Footer() {
@@ -35,7 +41,7 @@ export function Footer() {
   const [quickMsg, setQuickMsg] = useState('');
 
   useEffect(() => {
-    fetch('/api/settings')
+    fetch('/api/settings', { cache: 'no-store' })
       .then((res) => res.json())
       .then((json) => {
         if (json.success && json.settings?.footer) {
@@ -46,6 +52,17 @@ export function Footer() {
         }
       })
       .catch((err) => console.error('Error loading dynamic footer:', err));
+
+    const handleSync = (event) => {
+      if (event.data?.type === 'AR_ADMIN_SYNC' && event.data?.settings?.footer) {
+        setData((prev) => ({
+          ...prev,
+          ...event.data.settings.footer,
+        }));
+      }
+    };
+    window.addEventListener('message', handleSync);
+    return () => window.removeEventListener('message', handleSync);
   }, []);
 
   const handleQuickSubmit = async (e) => {
@@ -94,15 +111,15 @@ export function Footer() {
         {/* Top Callout & Quick Quote Bar */}
         <div className="site-footer-top">
           <div className="site-footer-callout">
-            <span className="site-footer-kicker">Free consultation</span>
+            <span className="site-footer-kicker">{data.calloutKicker || 'Free consultation'}</span>
             <h3 className="site-footer-headline">
-              Walls finished with <em>craftsmanship.</em>
+              {data.calloutHeadline || 'Walls finished with'} <em>{data.calloutEm || 'craftsmanship.'}</em>
             </h3>
           </div>
 
           <div className="site-footer-subscribe">
             <label className="site-footer-field-label" htmlFor="footer-email">
-              Your email for a quote
+              {data.subscribeLabel || 'Your email for a quote'}
             </label>
             <form className="site-footer-form" onSubmit={handleQuickSubmit} noValidate suppressHydrationWarning>
               <input
@@ -195,13 +212,13 @@ export function Footer() {
 
         {/* Full-Width Architectural Brand Watermark */}
         <div className="site-footer-watermark" aria-hidden="true">
-          AR MATT &amp; GLOSS
+          {data.watermarkText || 'AR MATT & GLOSS'}
         </div>
 
         {/* Bottom Baseline Metadata */}
         <div className="site-footer-bottom">
           <p>{data.copyright}</p>
-          <span>SURREY · LONDON · GREATER LONDON</span>
+          <span>{data.bottomLocation || 'SURREY · LONDON · GREATER LONDON'}</span>
         </div>
       </div>
     </footer>

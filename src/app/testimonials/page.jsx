@@ -1,4 +1,7 @@
 'use client';
+
+import { usePageSettings } from '@/hooks/usePageSettings';
+import { DEFAULT_TESTIMONIALS_PAGE } from '@/lib/pageDefaults';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
@@ -150,6 +153,9 @@ export function Testimonials() {
 
   const getInitials = (name) => (name || 'C').split(' ').map((x) => x[0]).join('');
 
+  const { pageData, company } = usePageSettings('testimonialsPage', DEFAULT_TESTIMONIALS_PAGE);
+  const phrasesList = Array.isArray(pageData.phrases) && pageData.phrases.length > 0 ? pageData.phrases : TESTIMONIAL_PHRASES;
+
   const safeActiveIdx = filteredReviews.length ? activeIdx % filteredReviews.length : 0;
   const deckCount = filteredReviews.length;
 
@@ -161,10 +167,10 @@ export function Testimonials() {
           <div className="crumb">
             <Link href="/">Home</Link>/<b>Testimonials</b>
           </div>
-          <div className="eb">Kind words, real people</div>
-          <h1>What our <span>clients</span> say</h1>
+          <div className="eb">{pageData.eyebrow}</div>
+          <h1>{pageData.titlePrefix} <span>{pageData.titleHighlight}</span> {pageData.titleSuffix}</h1>
           <p className="lead">
-            Don’t just take our word for it. Here’s what our satisfied clients have to say about their experience with AR Matt &amp; Gloss Decorators.
+            {pageData.lead}
           </p>
           <div className="stats rvl" id="stats">
             <div className="sc">
@@ -189,8 +195,8 @@ export function Testimonials() {
               </div>
               <div>
                 <span className="stx">★★★★★</span>
-                <b>4.9/5</b>
-                <span>Average Rating</span>
+                <b>{pageData.stat1Value}</b>
+                <span>{pageData.stat1Label}</span>
               </div>
             </div>
 
@@ -215,8 +221,8 @@ export function Testimonials() {
                 </svg>
               </div>
               <div>
-                <b data-n="847">0</b>
-                <span>Happy Clients</span>
+                <b data-n={pageData.stat2Value}>0</b>
+                <span>{pageData.stat2Label}</span>
               </div>
             </div>
 
@@ -241,8 +247,8 @@ export function Testimonials() {
                 </svg>
               </div>
               <div>
-                <b data-n="97" data-s="%">0</b>
-                <span>Would Recommend</span>
+                <b data-n={pageData.stat3Value} data-s="%">0</b>
+                <span>{pageData.stat3Label}</span>
               </div>
             </div>
           </div>
@@ -251,7 +257,7 @@ export function Testimonials() {
 
       <div className="mq">
         <div className="tr" id="tr">
-          {Array(4).fill(TESTIMONIAL_PHRASES).flat().map((ph, i) => (
+          {Array(4).fill(phrasesList).flat().map((ph, i) => (
             <span key={i}>{ph}</span>
           ))}
         </div>
@@ -281,10 +287,10 @@ export function Testimonials() {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">Review wall</div>
-              <h2>Every review, every project.</h2>
+              <div className="eb">{pageData.wallEyebrow}</div>
+              <h2>{pageData.wallTitle}</h2>
             </div>
-            <p className="lead">Filter by the kind of work to see what clients say about it.</p>
+            <p className="lead">{pageData.wallLead}</p>
           </div>
 
           <div className="chips rvl" id="chips">
@@ -464,11 +470,11 @@ export function Testimonials() {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">WHERE OUR CLIENTS ARE</div>
-              <h2>Trusted across London and Surrey.</h2>
+              <div className="eb">{pageData.areasEyebrow}</div>
+              <h2>{pageData.areasTitle}</h2>
             </div>
             <p className="lead">
-              Our clients span some of London’s best-known neighbourhoods. We work within Greater London and up to 30 miles outside the M25.
+              {pageData.areasLead}
             </p>
           </div>
           <div className="ar rvl" id="ar">
@@ -483,20 +489,20 @@ export function Testimonials() {
         <div className="w">
           <div className="qt">
             <div className="rvl">
-              <div className="eb">Free quote</div>
-              <h2>Join our <em>happy clients.</em></h2>
+              <div className="eb">{pageData.quoteEyebrow}</div>
+              <h2>{pageData.quoteTitlePrefix} <em>{pageData.quoteTitleEm}</em></h2>
               <p className="lead">
-                Tell us about your project and we’ll reply with expert advice and a fair, no-obligation quote within 24 hours.
+                {pageData.quoteLead}
               </p>
               <div className="ct">
                 <div>
-                  <svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652
+                  <svg className="i"><use href="#ph" /></svg>{company.phone1} / {company.phone2}
                 </div>
                 <div>
-                  <svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
+                  <svg className="i"><use href="#ml" /></svg>{company.email}
                 </div>
                 <div>
-                  <svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
+                  <svg className="i"><use href="#mp" /></svg>{company.address}
                 </div>
               </div>
             </div>

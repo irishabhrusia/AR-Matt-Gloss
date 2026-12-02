@@ -1,4 +1,7 @@
 'use client';
+
+import { usePageSettings } from '@/hooks/usePageSettings';
+import { DEFAULT_PORTFOLIO_PAGE } from '@/lib/pageDefaults';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
@@ -69,6 +72,8 @@ export function Portfolio() {
 
   const activeProjectsCount = getFilteredCount(curCategory);
 
+  const { pageData, company } = usePageSettings('portfolioPage', DEFAULT_PORTFOLIO_PAGE);
+
   return (
     <main className="portfolio-page">
       {/* Hero */}
@@ -77,18 +82,18 @@ export function Portfolio() {
           <div className="crumb">
             <Link href="/">Home</Link>/<b>Portfolio</b>
           </div>
-          <div className="eb">Portfolio</div>
+          <div className="eb">{pageData.eyebrow}</div>
           <h1>
-            Trans<em>forma</em>tions
+            {pageData.titlePrefix}<em>{pageData.titleEm}</em>{pageData.titleSuffix}
           </h1>
           <div className="hh">
             <p className="lead">
-              Witness the difference professional painting makes. Browse our gallery of recent projects to see how we breathe new life into homes and businesses.
+              {pageData.lead}
             </p>
             <div className="hs stats rvl">
-              <div><b data-n="12">0</b><span>Project types</span></div>
-              <div><b data-n="24">0</b><span>Real photos</span></div>
-              <div><b data-n="28">0</b><span>Years of experience</span></div>
+              <div><b data-n={pageData.stat1Value}>0</b><span>{pageData.stat1Label}</span></div>
+              <div><b data-n={pageData.stat2Value}>0</b><span>{pageData.stat2Label}</span></div>
+              <div><b data-n={pageData.stat3Value}>0</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
         </div>
@@ -133,10 +138,10 @@ export function Portfolio() {
                     <div>
                       <span className="tag">{p.category}</span>
                       <h2>{p.title}</h2>
-                      <p>Original project photos from our portfolio. Click a photo to view it full size.</p>
+                      <p>{pageData.cardDescription}</p>
                     </div>
                     <a className="btn p" href="#quote">
-                      Get a similar finish{' '}
+                      {pageData.cardCtaText}{' '}
                       <svg className="i">
                         <use href="#ar" />
                       </svg>
@@ -179,22 +184,22 @@ export function Portfolio() {
         <div className="w">
           <div className="qt">
             <div className="rvl in">
-              <div className="eb">Free quote</div>
+              <div className="eb">{pageData.quoteEyebrow}</div>
               <h2>
-                Ready for your own <em>transformation?</em>
+                {pageData.quoteTitlePrefix} <em>{pageData.quoteTitleEm}</em>
               </h2>
               <p className="lead">
-                Let us bring your vision to life with the same quality and attention to detail you see in our portfolio. Contact us today for a free consultation.
+                {pageData.quoteLead}
               </p>
               <div className="ct">
                 <div>
-                  <svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652
+                  <svg className="i"><use href="#ph" /></svg>{company.phone1} / {company.phone2}
                 </div>
                 <div>
-                  <svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com
+                  <svg className="i"><use href="#ml" /></svg>{company.email}
                 </div>
                 <div>
-                  <svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA
+                  <svg className="i"><use href="#mp" /></svg>{company.address}
                 </div>
               </div>
             </div>

@@ -3,6 +3,13 @@ import { connectToDatabase } from '@/lib/mongodb';
 import Setting from '@/lib/models/Setting';
 import { getSettings, saveSettings } from '@/lib/storage';
 
+export const dynamic = 'force-dynamic';
+
+function toPlain(val) {
+  if (!val) return {};
+  return typeof val.toObject === 'function' ? val.toObject() : val;
+}
+
 // GET /api/settings - Fetch all global site settings
 export async function GET() {
   try {
@@ -36,15 +43,42 @@ export async function PUT(request) {
       if (!setting) {
         setting = await Setting.create(body);
       } else {
-        if (body.theme) setting.theme = { ...setting.theme, ...body.theme };
-        if (body.hero) setting.hero = { ...setting.hero, ...body.hero };
-        if (body.home) setting.home = { ...(setting.home || {}), ...body.home };
-        if (body.about) setting.about = { ...setting.about, ...body.about };
-        if (body.announcement) setting.announcement = { ...setting.announcement, ...body.announcement };
-        if (body.whatsapp) setting.whatsapp = { ...setting.whatsapp, ...body.whatsapp };
-        if (body.company) setting.company = { ...setting.company, ...body.company };
-        if (body.footer) setting.footer = { ...setting.footer, ...body.footer };
-        if (body.cloudinary) setting.cloudinary = { ...(setting.cloudinary || {}), ...body.cloudinary };
+        if (body.theme) setting.theme = { ...toPlain(setting.theme), ...body.theme };
+        if (body.hero) setting.hero = { ...toPlain(setting.hero), ...body.hero };
+        if (body.home) {
+          setting.home = { ...toPlain(setting.home), ...body.home };
+          setting.markModified('home');
+        }
+        if (body.servicesPage) {
+          setting.servicesPage = { ...toPlain(setting.servicesPage), ...body.servicesPage };
+          setting.markModified('servicesPage');
+        }
+        if (body.serviceDetails) {
+          setting.serviceDetails = { ...toPlain(setting.serviceDetails), ...body.serviceDetails };
+          setting.markModified('serviceDetails');
+        }
+        if (body.limewashPage) {
+          setting.limewashPage = { ...toPlain(setting.limewashPage), ...body.limewashPage };
+          setting.markModified('limewashPage');
+        }
+        if (body.portfolioPage) {
+          setting.portfolioPage = { ...toPlain(setting.portfolioPage), ...body.portfolioPage };
+          setting.markModified('portfolioPage');
+        }
+        if (body.contactPage) {
+          setting.contactPage = { ...toPlain(setting.contactPage), ...body.contactPage };
+          setting.markModified('contactPage');
+        }
+        if (body.testimonialsPage) {
+          setting.testimonialsPage = { ...toPlain(setting.testimonialsPage), ...body.testimonialsPage };
+          setting.markModified('testimonialsPage');
+        }
+        if (body.about) setting.about = { ...toPlain(setting.about), ...body.about };
+        if (body.announcement) setting.announcement = { ...toPlain(setting.announcement), ...body.announcement };
+        if (body.whatsapp) setting.whatsapp = { ...toPlain(setting.whatsapp), ...body.whatsapp };
+        if (body.company) setting.company = { ...toPlain(setting.company), ...body.company };
+        if (body.footer) setting.footer = { ...toPlain(setting.footer), ...body.footer };
+        if (body.cloudinary) setting.cloudinary = { ...toPlain(setting.cloudinary), ...body.cloudinary };
         await setting.save();
       }
       return NextResponse.json({ success: true, source: 'mongodb', settings: setting });

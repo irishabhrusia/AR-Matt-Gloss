@@ -1,4 +1,7 @@
 'use client';
+
+import { usePageSettings } from '@/hooks/usePageSettings';
+import { DEFAULT_CONTACT_PAGE } from '@/lib/pageDefaults';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
@@ -156,21 +159,27 @@ export function Contact() {
     setFormSubmitted(true);
   };
 
+  const { pageData: contactPageData, company: syncedCompany } = usePageSettings('contactPage', DEFAULT_CONTACT_PAGE);
+  const activeCompany = {
+    ...companyInfo,
+    ...syncedCompany,
+  };
+
   return (
     <main className="contact-page">
       {/* Hero */}
       <div className="hero">
-        <div className="bg" aria-hidden="true">Hi</div>
+        <div className="bg" aria-hidden="true">{contactPageData.bgText}</div>
         <div className="w">
           <div className="crumb">
             <Link href="/">Home</Link>/<b>Contact</b>
           </div>
-          <div className="eb">Free consultation and quote</div>
+          <div className="eb">{contactPageData.eyebrow}</div>
           <h1>
-            Get in <span>Touch</span>
+            {contactPageData.titlePrefix || 'Get in'} <span>{contactPageData.titleHighlight || 'Touch'}</span>
           </h1>
           <p className="lead">
-            Ready to transform your home or business space? Contact us today for a free consultation and personalised quote.
+            {contactPageData.lead}
           </p>
           <div className="open" id="open">
             <i className={openStatus.isOpen ? 'on' : ''}></i>
@@ -191,13 +200,13 @@ export function Contact() {
                 <small>Phone</small>
                 <h3>Call us</h3>
                 <div className="cl">
-                  <a href={`tel:${companyInfo.phone1.replace(/\s+/g, '')}`}>{companyInfo.phone1}</a>
-                  <a href={`tel:${companyInfo.phone2.replace(/\s+/g, '')}`}>{companyInfo.phone2}</a>
+                  <a href={`tel:${activeCompany.phone1.replace(/\s+/g, '')}`}>{activeCompany.phone1}</a>
+                  <a href={`tel:${activeCompany.phone2.replace(/\s+/g, '')}`}>{activeCompany.phone2}</a>
                 </div>
               </div>
             </div>
 
-            <a className="cd" href={`mailto:${companyInfo.email}`}>
+            <a className="cd" href={`mailto:${activeCompany.email}`}>
               <span className="ic">
                 <svg className="i"><use href="#ml" /></svg>
               </span>
@@ -205,14 +214,14 @@ export function Contact() {
                 <small>Email</small>
                 <h3>Write to us</h3>
                 <p className="cd-val" style={{ wordBreak: 'break-word' }}>
-                  {companyInfo.email}
+                  {activeCompany.email}
                 </p>
               </div>
             </a>
 
             <a
               className="cd"
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyInfo.address)}`}
+              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(activeCompany.address)}`}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -223,7 +232,7 @@ export function Contact() {
                 <small>Address</small>
                 <h3>Visit us</h3>
                 <p className="cd-val">
-                  {companyInfo.address}
+                  {activeCompany.address}
                 </p>
                 <p>Open in Google Maps ↗</p>
               </div>
@@ -238,20 +247,20 @@ export function Contact() {
                 <h3>When we’re in</h3>
                 <div className="hrs">
                   <b>Monday to Friday</b>
-                  <span className="t">08am – 5pm</span>
+                  <span className="t">{contactPageData.hoursMondayFriday}</span>
                   <b>Saturday</b>
-                  <span className="t">08am – 5pm</span>
+                  <span className="t">{contactPageData.hoursSaturday}</span>
                   <b>Sunday</b>
-                  <span>On request</span>
+                  <span>{contactPageData.hoursSunday}</span>
                 </div>
               </div>
             </div>
           </div>
 
           <div className="fm rvl" id="form">
-            <h2>Send us a message</h2>
+            <h2>{contactPageData.formTitle}</h2>
             <p>
-              Have questions about our services? Need a quote for your project? We’re here to help. Fill out the form for a prompt response.
+              {contactPageData.formLead}
             </p>
 
             <form id="f" noValidate onSubmit={handleSubmit} suppressHydrationWarning>
@@ -351,7 +360,7 @@ export function Contact() {
                       <use href="#ar" />
                     </svg>
                   </button>
-                  <small className="note">We reply within 24 hours. Free, no-obligation quotation.</small>
+                  <small className="note">{contactPageData.formNote}</small>
                 </div>
               ) : (
                 <div className="ok" id="ok" style={{ display: 'block' }}>
@@ -375,15 +384,18 @@ export function Contact() {
       {/* Areas */}
       <section className="contact-areas">
         <div className="w">
-          <div className="eb">Areas we cover</div>
-          <h2>Wherever you are, we’ll come to you.</h2>
+          <div className="eb">{contactPageData.areasEyebrow}</div>
+          <h2>{contactPageData.areasTitle}</h2>
           <p className="lead">
-            We undertake jobs within Greater London areas and up to 30 miles outside the M25.
+            {contactPageData.areasLead}
           </p>
           <div className="ar">
-            <span>Surrey</span>
-            <span>London</span>
-            <span>Greater London</span>
+            {(Array.isArray(contactPageData.areasList) && contactPageData.areasList.length > 0
+              ? contactPageData.areasList
+              : ['Surrey', 'London', 'Greater London']
+            ).map((area, i) => (
+              <span key={i}>{area}</span>
+            ))}
           </div>
         </div>
       </section>

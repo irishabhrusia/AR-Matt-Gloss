@@ -90,10 +90,10 @@ export default function ImageUploadField({
       {/* Main Upload Box with Live Thumbnail */}
       <div
         style={{
-          border: '1px solid #e2e8f0',
+          border: '1px solid #E5E7EB',
           borderRadius: '10px',
           padding: '12px 14px',
-          background: '#f8fafc',
+          background: '#F9F9F9',
           display: 'flex',
           alignItems: 'center',
           gap: '14px',
@@ -108,8 +108,8 @@ export default function ImageUploadField({
               height: '64px',
               borderRadius: '8px',
               overflow: 'hidden',
-              border: '2px solid #e2e8f0',
-              background: '#0f172a',
+              border: '2px solid #E5E7EB',
+              background: '#12251F',
               flexShrink: 0,
               boxShadow: '0 2px 6px rgba(0,0,0,0.06)',
             }}
@@ -130,13 +130,13 @@ export default function ImageUploadField({
               width: '64px',
               height: '64px',
               borderRadius: '8px',
-              background: '#f1f5f9',
-              border: '1px dashed #cbd5e1',
+              background: '#F4F5F4',
+              border: '1px dashed #D1D5DB',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: '1.5rem',
-              color: '#94a3b8',
+              color: '#787878',
               flexShrink: 0,
             }}
           >
@@ -161,7 +161,7 @@ export default function ImageUploadField({
               style={{
                 padding: '8px 14px',
                 borderRadius: '8px',
-                background: uploading ? '#94a3b8' : '#0f172a',
+                background: uploading ? '#B8C2BD' : '#8F9C95',
                 color: '#ffffff',
                 border: 'none',
                 fontSize: '0.78rem',
@@ -170,7 +170,7 @@ export default function ImageUploadField({
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: '6px',
-                boxShadow: '0 2px 6px rgba(15,23,42,0.12)',
+                boxShadow: '0 2px 6px rgba(143, 156, 149, 0.25)',
               }}
             >
               {uploading ? '⏳ Uploading...' : '📁 Choose Image from Device'}

@@ -21,6 +21,10 @@ body {
   padding: 0;
 }
 
+html.ar-css-pending body {
+  opacity: 0 !important;
+}
+
 img,
 video,
 canvas,
@@ -1054,6 +1058,7 @@ header.admin-topbar {
 }
 
 #bar {
+  background: #8F9C95 !important;
   z-index: 1001 !important;
 }
 

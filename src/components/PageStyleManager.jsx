@@ -1,8 +1,9 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import { useLayoutEffect, useEffect, useState } from 'react';
+import { useLayoutEffect, useEffect, useRef } from 'react';
 
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+const warmedStylesheets = new Set();
 
 export function getStylesheetForPath(pathname) {
   if (!pathname || pathname === '/' || pathname === '/index.html') {
@@ -26,7 +27,6 @@ export function getStylesheetForPath(pathname) {
   }
   if (clean.includes('/services/commercial-painting')) return '/assets/css/commercial-painting.css';
 
-  // Dynamic service slugs like /services/[slug]
   if (clean.startsWith('/services/')) {
     const slug = clean.split('/')[2];
     if (slug) return `/assets/css/${slug}.css`;
@@ -37,6 +37,24 @@ export function getStylesheetForPath(pathname) {
   }
 
   return '/assets/css/home.css';
+}
+
+export function warmStylesheetForPath(pathname) {
+  if (typeof document === 'undefined') return;
+  const css = getStylesheetForPath(pathname);
+  if (!css || warmedStylesheets.has(css)) return;
+  warmedStylesheets.add(css);
+
+  const already = Array.from(document.head.querySelectorAll('link[rel="stylesheet"], link[rel="prefetch"]')).some(
+    (link) => link.getAttribute('href') === css
+  );
+  if (already) return;
+
+  const link = document.createElement('link');
+  link.rel = 'prefetch';
+  link.as = 'style';
+  link.href = css;
+  document.head.appendChild(link);
 }
 
 function isLinkReady(link) {
@@ -54,44 +72,79 @@ function isLinkReady(link) {
 export function PageStyleManager() {
   const pathname = usePathname();
   const targetCss = getStylesheetForPath(pathname);
-  // Keep initial SSR href immutable so React never mutates href in-place
-  // or unmounts its own SSR <link> during client-side navigation.
-  const [ssrCss] = useState(() => targetCss);
+  const activeTargetRef = useRef(targetCss);
+  activeTargetRef.current = targetCss;
 
   useIsomorphicLayoutEffect(() => {
     if (typeof document === 'undefined') return;
 
     let cancelled = false;
-    let rafId = 0;
+    let pollId = 0;
 
     const disableOtherPageLinks = (activeLink) => {
-      const ssrLink = document.getElementById('ssr-page-style');
-      if (ssrLink && ssrLink !== activeLink) {
-        ssrLink.disabled = true;
-      }
+      const links = document.querySelectorAll('link[rel="stylesheet"], link[data-precedence]');
 
-      document.querySelectorAll('link[data-dynamic-css="true"]').forEach((link) => {
-        if (link !== activeLink) {
-          link.disabled = true;
-        }
-      });
-
-      // Remove any stray Next.js / React-hoisted /assets/css/ links we do not manage
-      const allLinks = document.head.querySelectorAll('link[rel="stylesheet"], link[data-precedence]');
-      allLinks.forEach((link) => {
+      links.forEach((link) => {
         const href = link.getAttribute('href') || '';
-        if (
-          href.includes('/assets/css/') &&
-          link !== activeLink &&
-          link !== ssrLink &&
-          link.getAttribute('data-dynamic-css') !== 'true'
-        ) {
-          link.remove();
+        if (!href.includes('/assets/css/')) return;
+
+        if (link === activeLink) {
+          link.disabled = false;
+          return;
         }
+
+        if (link.id === 'ssr-page-style' || link.getAttribute('data-dynamic-css') === 'true') {
+          link.disabled = true;
+          return;
+        }
+
+        link.remove();
       });
     };
 
-    const ssrLink = document.getElementById('ssr-page-style');
+    const waitForLinkReady = (link, onReady) => {
+      const finish = (status) => {
+        if (cancelled || activeTargetRef.current !== targetCss) return;
+        if (pollId) {
+          window.clearInterval(pollId);
+          pollId = 0;
+        }
+        onReady(status);
+      };
+
+      if (isLinkReady(link)) {
+        finish(link.dataset.cssStatus || 'loaded');
+        return () => {};
+      }
+
+      if (document.documentElement.dataset.readyPageCss === targetCss) {
+        delete document.documentElement.dataset.readyPageCss;
+      }
+
+      const onLoad = () => finish('loaded');
+      const onError = () => finish('error');
+      link.addEventListener('load', onLoad, { once: true });
+      link.addEventListener('error', onError, { once: true });
+
+      let ticks = 0;
+      pollId = window.setInterval(() => {
+        ticks += 1;
+        if (isLinkReady(link)) {
+          finish(link.dataset.cssStatus || 'loaded');
+        } else if (ticks >= 100) {
+          finish('error');
+        }
+      }, 25);
+
+      return () => {
+        if (pollId) {
+          window.clearInterval(pollId);
+          pollId = 0;
+        }
+        link.removeEventListener('load', onLoad);
+        link.removeEventListener('error', onError);
+      };
+    };
 
     if (!targetCss) {
       disableOtherPageLinks(null);
@@ -99,42 +152,17 @@ export function PageStyleManager() {
       return;
     }
 
-    // Returning to or staying on the initial SSR stylesheet: toggle enabled synchronously.
-    if (ssrLink && targetCss === ssrCss) {
-      ssrLink.disabled = false;
-      disableOtherPageLinks(ssrLink);
+    warmedStylesheets.add(targetCss);
 
-      const markReady = (status) => {
-        if (cancelled) return;
-        ssrLink.dataset.cssStatus = status;
-        document.documentElement.dataset.readyPageCss = targetCss;
-      };
+    // Reuse #ssr-page-style created in <head> on boot OR an existing dynamic <link> in <head>
+    const ssrLink = document.getElementById('ssr-page-style');
+    let targetLink =
+      ssrLink && ssrLink.getAttribute('href') === targetCss
+        ? ssrLink
+        : Array.from(document.head.querySelectorAll('link[data-dynamic-css="true"]')).find(
+            (link) => link.getAttribute('href') === targetCss
+          );
 
-      if (isLinkReady(ssrLink)) {
-        markReady(ssrLink.dataset.cssStatus || 'loaded');
-        return;
-      }
-
-      if (document.documentElement.dataset.readyPageCss === targetCss) {
-        delete document.documentElement.dataset.readyPageCss;
-      }
-
-      const onLoad = () => markReady('loaded');
-      const onError = () => markReady('error');
-      ssrLink.addEventListener('load', onLoad, { once: true });
-      ssrLink.addEventListener('error', onError, { once: true });
-      return () => {
-        cancelled = true;
-        ssrLink.removeEventListener('load', onLoad);
-        ssrLink.removeEventListener('error', onError);
-      };
-    }
-
-    // Reuse previously cached dynamic stylesheet if available, otherwise append a new one
-    // while keeping existing page CSS enabled until the incoming stylesheet loads.
-    let targetLink = Array.from(document.querySelectorAll('link[data-dynamic-css="true"]')).find(
-      (link) => link.getAttribute('href') === targetCss
-    );
     let createdNew = false;
 
     if (!targetLink) {
@@ -146,49 +174,30 @@ export function PageStyleManager() {
       createdNew = true;
     }
 
-    const activateTarget = (status) => {
-      if (cancelled) return;
-      targetLink.dataset.cssStatus = status;
-      targetLink.disabled = false;
-      disableOtherPageLinks(targetLink);
-
-      rafId = window.requestAnimationFrame(() => {
-        if (cancelled) return;
-        document.documentElement.dataset.readyPageCss = targetCss;
-      });
-    };
-
     if (isLinkReady(targetLink)) {
       targetLink.disabled = false;
       disableOtherPageLinks(targetLink);
       document.documentElement.dataset.readyPageCss = targetCss;
+      document.documentElement.classList.remove('ar-css-pending');
       return;
     }
 
-    // Clear readiness marker while targetCss is still downloading so PaintTransition waits.
-    if (document.documentElement.dataset.readyPageCss === targetCss) {
-      delete document.documentElement.dataset.readyPageCss;
-    }
-
-    const onLoad = () => activateTarget('loaded');
-    const onError = () => activateTarget('error');
-    targetLink.addEventListener('load', onLoad, { once: true });
-    targetLink.addEventListener('error', onError, { once: true });
+    const stopWait = waitForLinkReady(targetLink, (status) => {
+      targetLink.dataset.cssStatus = status;
+      targetLink.disabled = false;
+      disableOtherPageLinks(targetLink);
+      document.documentElement.dataset.readyPageCss = targetCss;
+      document.documentElement.classList.remove('ar-css-pending');
+    });
 
     return () => {
       cancelled = true;
-      if (rafId) window.cancelAnimationFrame(rafId);
-      targetLink.removeEventListener('load', onLoad);
-      targetLink.removeEventListener('error', onError);
-      // Remove an unfinished link if navigation moved away before it ever loaded.
+      stopWait();
       if (createdNew && !isLinkReady(targetLink)) {
         targetLink.remove();
       }
     };
-  }, [pathname, targetCss, ssrCss]);
+  }, [pathname, targetCss]);
 
-  if (!ssrCss) return null;
-
-  // Render on initial SSR so the server-rendered HTML includes the page stylesheet immediately.
-  return <link id="ssr-page-style" rel="stylesheet" href={ssrCss} />;
+  return null;
 }

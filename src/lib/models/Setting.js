@@ -102,13 +102,34 @@ const SettingSchema = new mongoose.Schema(
       apiSecret: { type: String, default: '' },
     },
     footer: {
+      calloutKicker: { type: String, default: 'Free consultation' },
+      calloutHeadline: { type: String, default: 'Walls finished with' },
+      calloutEm: { type: String, default: 'craftsmanship.' },
+      subscribeLabel: { type: String, default: 'Your email for a quote' },
       aboutText: {
         type: String,
         default: 'Professional painters and decorators across Surrey, London and Greater London. We undertake jobs within Greater London areas and up to 30 miles outside M25.',
       },
       logoUrl: {
         type: String,
-        default: 'https://horizons-cdn.hostinger.com/f595585e-4a4f-4dfc-a114-05631f9697b2/1275896739a421cf642ea5e88346c08b.png',
+        default: '/assets/images/header-logo.jpg',
+      },
+      servicesHeading: { type: String, default: 'Services' },
+      servicesLinks: {
+        type: [
+          {
+            label: String,
+            href: String,
+          },
+        ],
+        default: [
+          { label: 'Interior Painting', href: '/services/interior-painting' },
+          { label: 'Exterior Painting', href: '/services/exterior-painting' },
+          { label: 'Limewash Specialist', href: '/services/limewash-specialist' },
+          { label: 'Decorative Finishes', href: '/services/decorative-finishes' },
+          { label: 'Spray Refinishing', href: '/services/cabinet-refinishing' },
+          { label: 'Commercial Painting', href: '/services/commercial-painting' },
+        ],
       },
       contactHeading: { type: String, default: 'Contact us' },
       phone1: { type: String, default: '07309 092376' },
@@ -119,9 +140,35 @@ const SettingSchema = new mongoose.Schema(
       hoursWeekday: { type: String, default: 'Monday to Friday: 8am – 5pm' },
       hoursSaturday: { type: String, default: 'Saturday: 8am – 5pm' },
       hoursSunday: { type: String, default: 'Sunday: on request' },
+      watermarkText: { type: String, default: 'AR MATT & GLOSS' },
       copyright: { type: String, default: '© 2026 AR Matt & Gloss Decorators' },
+      bottomLocation: { type: String, default: 'SURREY · LONDON · GREATER LONDON' },
     },
     home: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    servicesPage: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    serviceDetails: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    limewashPage: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    portfolioPage: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    contactPage: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    testimonialsPage: {
       type: mongoose.Schema.Types.Mixed,
       default: {},
     },

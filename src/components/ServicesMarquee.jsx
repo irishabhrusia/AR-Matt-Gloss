@@ -51,12 +51,25 @@ export default function ServicesMarquee({ cards = [] }) {
 
       let rafId;
       let lastTime = performance.now();
+      let isInView = true;
+
+      let io;
+      if (typeof IntersectionObserver !== 'undefined' && wrapRef.current) {
+        io = new IntersectionObserver(
+          (entries) => {
+            isInView = entries[0]?.isIntersecting ?? true;
+            if (isInView) lastTime = performance.now();
+          },
+          { threshold: 0 }
+        );
+        io.observe(wrapRef.current);
+      }
 
       const animate = (now) => {
         const dt = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
 
-        if (!isDraggingRef.current && !isHoveredRef.current && !reducedMotionRef.current) {
+        if (isInView && !isDraggingRef.current && !isHoveredRef.current && !reducedMotionRef.current) {
           xRef.current -= SPEED_PX_PER_SEC * dt;
 
           const setWidth = singleSetWidthRef.current;
@@ -82,6 +95,7 @@ export default function ServicesMarquee({ cards = [] }) {
 
       return () => {
         cancelAnimationFrame(rafId);
+        if (io) io.disconnect();
         window.removeEventListener('resize', updateMetrics);
         media.removeEventListener('change', handleMediaChange);
       };

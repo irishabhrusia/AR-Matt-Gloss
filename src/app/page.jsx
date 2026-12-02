@@ -1,4 +1,4 @@
-'use client'; // vishnu singh tomar
+'use client'; 
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
@@ -320,7 +320,7 @@ export function Home() {
 
   // Fetch dynamic content from APIs
   useEffect(() => {
-    fetch('/api/settings')
+    fetch('/api/settings', { cache: 'no-store' })
       .then((r) => r.json())
       .then((j) => {
         if (j.success && j.settings) {
@@ -433,10 +433,12 @@ export function Home() {
     const rl = rollerRef.current;
     if (!cv || !hero || !rl) return;
 
-    const cx = cv.getContext('2d');
+    const cx = cv.getContext('2d', { alpha: true, desynchronized: true }) || cv.getContext('2d');
     let W = 0, H = 0, RW = 110, CH = 34, CY = 17;
     let lx = null, ly = null;
     let auto = false;
+    let hasPainted = false;
+    let isHeroVisible = true;
     let path = [], pi = 0, px = 0, py = 0;
     let lastTime = null;
 
@@ -444,10 +446,24 @@ export function Home() {
       const heroW = Math.round(Math.max(hero.offsetWidth || 0, hero.clientWidth || 0, window.innerWidth || 0, 320));
       const heroH = Math.round(Math.max(hero.offsetHeight || 0, hero.clientHeight || 0, 620));
 
-      if (heroW <= 0 || heroH <= 0) return;
+      if (heroW <= 0 || heroH <= 0 || (W === heroW && H === heroH)) return;
+
+      // Preserve existing painted wall color if the canvas is resized
+      let snapshot = null;
+      if (hasPainted && W > 0 && H > 0) {
+        snapshot = document.createElement('canvas');
+        snapshot.width = W;
+        snapshot.height = H;
+        const sctx = snapshot.getContext('2d');
+        if (sctx) sctx.drawImage(cv, 0, 0);
+      }
 
       W = cv.width = heroW;
       H = cv.height = heroH;
+
+      if (snapshot) {
+        cx.drawImage(snapshot, 0, 0, W, H);
+      }
 
       RW = W < 700 ? 82 : 115;
       CH = RW * (34 / 110);
@@ -456,6 +472,7 @@ export function Home() {
     }
 
     function stamp(x, y, color) {
+      hasPainted = true;
       cx.fillStyle = color;
       if (lx === null || ly === null) {
         lx = x;
@@ -464,9 +481,18 @@ export function Home() {
         return;
       }
 
+      if (Math.abs(x - lx) < 0.5) {
+        const minY = Math.min(ly, y) - CH / 2;
+        const height = Math.abs(y - ly) + CH;
+        cx.fillRect(x - RW / 2, minY, RW, height);
+        lx = x;
+        ly = y;
+        return;
+      }
+
       const d = Math.hypot(x - lx, y - ly);
-      // Fine 1.5px step creates an ultra-smooth, gapless, solid paint stripe with zero dots
-      const steps = Math.max(1, Math.ceil(d / 1.5));
+      const stepSize = Math.max(5, CH * 0.4);
+      const steps = Math.max(1, Math.ceil(d / stepSize));
 
       for (let i = 1; i <= steps; i++) {
         const interX = lx + (x - lx) * (i / steps);
@@ -479,7 +505,7 @@ export function Home() {
 
     function place(x, y) {
       rl.style.opacity = '1';
-      rl.style.transform = `translate(${x - RW / 2}px, ${y - CY}px)`;
+      rl.style.transform = `translate3d(${x - RW / 2}px, ${y - CY}px, 0)`;
     }
 
     function cancelAutoSweep() {
@@ -498,8 +524,8 @@ export function Home() {
     function scheduleNextSweep() {
       if (autoTimerRef.current) clearTimeout(autoTimerRef.current);
       autoTimerRef.current = setTimeout(() => {
-        // If user changed tabs, wait till visible
-        if (typeof document !== 'undefined' && document.hidden) {
+        // Pause sweeps while tab is hidden or hero is scrolled off-screen
+        if ((typeof document !== 'undefined' && document.hidden) || !isHeroVisible) {
           scheduleNextSweep();
           return;
         }
@@ -523,15 +549,8 @@ export function Home() {
       ly = null;
       lastTime = null;
 
-      // Always ensure valid dimensions before calculating sweep path
-      const heroW = Math.round(Math.max(hero.offsetWidth || 0, cv.width || 0, window.innerWidth || 0, 320));
-      const heroH = Math.round(Math.max(hero.offsetHeight || 0, cv.height || 0, 620));
-      W = cv.width = heroW;
-      H = cv.height = heroH;
-      RW = W < 700 ? 82 : 115;
-      CH = RW * (34 / 110);
-      CY = RW * (17 / 110);
-      rl.style.width = RW + 'px';
+      // Ensure canvas matches hero size without resetting existing painted color
+      size();
 
       path = [];
       let d = 1;
@@ -591,6 +610,7 @@ export function Home() {
     hero._sweep = sweep;
     hero._scheduleNext = scheduleNextSweep;
     hero._clear = () => {
+      hasPainted = false;
       cx.clearRect(0, 0, W, H);
       lx = null;
       ly = null;
@@ -605,6 +625,17 @@ export function Home() {
       ro.observe(hero);
     }
 
+    let heroIo = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      heroIo = new IntersectionObserver(
+        (entries) => {
+          isHeroVisible = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.05 }
+      );
+      heroIo.observe(hero);
+    }
+
     initialTimerRef.current = setTimeout(() => {
       sweep(activeColorRef.current, scheduleNextSweep);
     }, 300);
@@ -613,6 +644,7 @@ export function Home() {
       cancelAutoSweep();
       window.removeEventListener('resize', size);
       if (ro) ro.disconnect();
+      if (heroIo) heroIo.disconnect();
     };
   }, []);
 
@@ -682,8 +714,20 @@ export function Home() {
       <div className="hero" id="home" ref={heroRef}>
         <canvas id="cv" ref={canvasRef}></canvas>
         <h1>{heroData.headline || 'Make your walls unforgettable.'}</h1>
-        <div className="roller" id="rl" ref={rollerRef}>
-          <svg viewBox="-6 -4 126 112" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
+        <div
+          className="roller"
+          id="rl"
+          ref={rollerRef}
+          style={{
+            position: 'absolute',
+            left: 0,
+            top: 0,
+            width: '110px',
+            zIndex: 4,
+            pointerEvents: 'none',
+          }}
+        >
+          <svg width="110" height="98" viewBox="-6 -4 126 112" style={{ width: '100%', height: 'auto', overflow: 'visible' }}>
             <defs>
               {/* 3D Cylindrical Wet Paint Specular Glaze & Shading */}
               <linearGradient id="rl_cyl_shading" x1="0" y1="0" x2="0" y2="1">
@@ -1067,14 +1111,28 @@ export function Home() {
               <p className="lead" style={{ color: '#787878' }}>
                 {homeData.contactIntro?.lead || 'No job is too small or too big. Tell us your idea and we’ll reply with expert advice and a fair quote within 24 hours.'}
               </p>
-              <div className="ct" style={{ color: '#787878' }}>
-                <div>
-                  <svg className="i"><use href="#ph" /></svg>{homeData.contactIntro?.phone || '07309 092376 / 02034 880652'}
+              <div className="ct" style={{ color: '#787878' }} suppressHydrationWarning>
+                <div suppressHydrationWarning>
+                  <svg className="i"><use href="#ph" /></svg>
+                  <a
+                    href={`tel:${(homeData.contactIntro?.phone || '07309092376').split('/')[0].replace(/\s+/g, '')}`}
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                    suppressHydrationWarning
+                  >
+                    {homeData.contactIntro?.phone || '07309 092376 / 02034 880652'}
+                  </a>
                 </div>
-                <div>
-                  <svg className="i"><use href="#ml" /></svg>{homeData.contactIntro?.email || 'contact@ar-mattandgloss-decorators.com'}
+                <div suppressHydrationWarning>
+                  <svg className="i"><use href="#ml" /></svg>
+                  <a
+                    href={`mailto:${homeData.contactIntro?.email || 'contact@ar-mattandgloss-decorators.com'}`}
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                    suppressHydrationWarning
+                  >
+                    {homeData.contactIntro?.email || 'contact@ar-mattandgloss-decorators.com'}
+                  </a>
                 </div>
-                <div>
+                <div suppressHydrationWarning>
                   <svg className="i"><use href="#mp" /></svg>{homeData.contactIntro?.address || '23 Church Road, Richmond, Surrey TW9 2QA'}
                 </div>
               </div>

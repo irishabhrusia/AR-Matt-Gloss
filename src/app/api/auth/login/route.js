@@ -1,18 +1,23 @@
 import { NextResponse } from 'next/server';
-import { getAdminCredentials, signToken, COOKIE_NAME } from '@/lib/auth';
+import {
+  resolveAdminCredentials,
+  verifyAdminPassword,
+  signToken,
+  COOKIE_NAME,
+} from '@/lib/auth';
 
 export async function POST(request) {
   try {
     const body = await request.json();
     const { username, password } = body || {};
 
-    const creds = getAdminCredentials();
+    const creds = await resolveAdminCredentials();
 
     if (
       typeof username === 'string' &&
       typeof password === 'string' &&
       username.trim() === creds.username &&
-      password === creds.password
+      verifyAdminPassword(password, creds)
     ) {
       const token = signToken(creds.username);
       const res = NextResponse.json({

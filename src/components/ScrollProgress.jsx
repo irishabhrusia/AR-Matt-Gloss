@@ -1,23 +1,37 @@
 'use client';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export function ScrollProgress() {
-  const [width, setWidth] = useState(0);
+  const barRef = useRef(null);
 
   useEffect(() => {
-    function handleScroll() {
+    let rafId = 0;
+
+    const updateBar = () => {
+      rafId = 0;
+      const el = barRef.current;
+      if (!el) return;
       const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollHeight > 0) {
-        setWidth((window.scrollY / scrollHeight) * 100);
-      } else {
-        setWidth(0);
+      const pct = scrollHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollHeight) * 100)) : 0;
+      el.style.width = `${pct}%`;
+    };
+
+    const handleScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateBar);
       }
-    }
+    };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll, { passive: true });
+    updateBar();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
-  return <div id="bar" style={{ width: `${width}%` }}></div>;
+  return <div id="bar" ref={barRef} style={{ width: '0%', willChange: 'width' }}></div>;
 }

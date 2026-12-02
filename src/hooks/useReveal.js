@@ -1,7 +1,21 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 export function useReveal(deps = []) {
+  // Synchronously reveal elements already in viewport so pages never flash hidden after route transition
+  useIsomorphicLayoutEffect(() => {
+    const vh = window.innerHeight || 800;
+    const revealElements = document.querySelectorAll('.rvl');
+    revealElements.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.96 && rect.bottom > 0) {
+        el.classList.add('in');
+      }
+    });
+  }, deps);
+
   useEffect(() => {
     // 1. Reveal on scroll observer
     const io = new IntersectionObserver((entries) => {
@@ -11,10 +25,14 @@ export function useReveal(deps = []) {
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, { threshold: 0.08 });
 
     const revealElements = document.querySelectorAll('.rvl');
-    revealElements.forEach((el) => io.observe(el));
+    revealElements.forEach((el) => {
+      if (!el.classList.contains('in')) {
+        io.observe(el);
+      }
+    });
 
     // 2. Animated numbers observer
     const io2 = new IntersectionObserver((entries) => {

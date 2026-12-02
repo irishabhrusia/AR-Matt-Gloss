@@ -1,7 +1,7 @@
 'use client';
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { getStylesheetForPath } from './PageStyleManager';
+import { getStylesheetForPath, warmStylesheetForPath } from './PageStyleManager';
 
 export const PaintTransitionContext = createContext({
   startPaintTransition: () => {}
@@ -9,7 +9,7 @@ export const PaintTransitionContext = createContext({
 
 export const usePaintTransition = () => useContext(PaintTransitionContext);
 
-const COLOR = '#FFC62E';
+const COLOR = '#8F9C95';
 // Sweep duration: ~1400ms (calm, satisfying speed that thoroughly paints the full screen)
 const SWEEP_DUR = 1400;
 const REVEAL_DUR = 260;
@@ -30,6 +30,7 @@ export function PaintTransition({ children, onNavigate }) {
 
   const canvasRef = useRef(null);
   const rollerRef = useRef(null);
+  const brandRef = useRef(null);
   const animRef = useRef(null);
   const isTransitioningRef = useRef(false);
   const rafIdRef = useRef(null);
@@ -71,9 +72,10 @@ export function PaintTransition({ children, onNavigate }) {
     const expectedCss = getStylesheetForPath(targetNorm);
     const canvas = canvasRef.current;
     const roller = rollerRef.current;
-    const ctx = canvas.getContext('2d');
+    const brand = brandRef.current;
+    const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true }) || canvas.getContext('2d');
 
-    const dpr = typeof window !== 'undefined' ? (window.devicePixelRatio || 1) : 1;
+    const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.25) : 1;
     const W = window.innerWidth;
     const H = window.innerHeight;
 
@@ -93,6 +95,12 @@ export function PaintTransition({ children, onNavigate }) {
     roller.style.width = RW + 'px';
     roller.style.display = 'block';
     roller.style.opacity = '1';
+
+    if (brand) {
+      brand.style.display = 'flex';
+      brand.style.opacity = '1';
+      brand.style.clipPath = `inset(0 ${W}px 0 0)`;
+    }
 
     // Generous vertical margins so the roller covers past screen edges
     const margin = CH + 50;
@@ -142,8 +150,18 @@ export function PaintTransition({ children, onNavigate }) {
         return;
       }
 
+      if (Math.abs(x - lx) < 0.5) {
+        const minY = Math.min(ly, y) - CH / 2;
+        const height = Math.abs(y - ly) + CH;
+        ctx.fillRect(x - RW / 2, minY, RW, height);
+        lx = x;
+        ly = y;
+        return;
+      }
+
       const dist = Math.hypot(x - lx, y - ly);
-      const steps = Math.max(1, Math.ceil(dist / 1.5));
+      const stepSize = Math.max(5, CH * 0.35);
+      const steps = Math.max(1, Math.ceil(dist / stepSize));
       for (let i = 1; i <= steps; i++) {
         const interX = lx + (x - lx) * (i / steps);
         const interY = ly + (y - ly) * (i / steps);
@@ -154,7 +172,7 @@ export function PaintTransition({ children, onNavigate }) {
     };
 
     const placeRoller = (x, y) => {
-      roller.style.transform = `translate(${x - RW / 2}px, ${y - CY}px)`;
+      roller.style.transform = `translate3d(${x - RW / 2}px, ${y - CY}px, 0)`;
     };
 
     let pi = 0;
@@ -200,16 +218,24 @@ export function PaintTransition({ children, onNavigate }) {
 
         placeRoller(px, py);
 
+        if (brand) {
+          const rightClip = Math.max(0, Math.round(W - (px - RW * 0.35)));
+          brand.style.clipPath = `inset(0 ${rightClip}px 0 0)`;
+        }
+
         if (pi < path.length) {
           rafIdRef.current = requestAnimationFrame(frame);
           return;
         }
       }
 
-      // Sweep finished: screen is 100% solidly covered with Sunshine Yellow!
+      // Sweep finished: screen is 100% solidly covered with transition paint!
       if (!swapped) {
         ctx.fillStyle = COLOR;
         ctx.fillRect(0, 0, W, H);
+        if (brand) {
+          brand.style.clipPath = 'inset(0 0 0 0)';
+        }
         swapped = true;
         swapStart = now;
 
@@ -248,6 +274,9 @@ export function PaintTransition({ children, onNavigate }) {
         const alpha = 1 - revealP;
         canvas.style.opacity = String(alpha);
         roller.style.opacity = String(alpha);
+        if (brand) {
+          brand.style.opacity = String(alpha);
+        }
         rafIdRef.current = requestAnimationFrame(frame);
       } else {
         // Complete: clean up
@@ -256,6 +285,11 @@ export function PaintTransition({ children, onNavigate }) {
         canvas.style.opacity = '1';
         roller.style.display = 'none';
         roller.style.opacity = '1';
+        if (brand) {
+          brand.style.display = 'none';
+          brand.style.opacity = '1';
+          brand.style.clipPath = 'inset(0 100% 0 0)';
+        }
         isTransitioningRef.current = false;
         animRef.current = null;
       }
@@ -326,8 +360,24 @@ export function PaintTransition({ children, onNavigate }) {
     };
 
     document.addEventListener('click', onGlobalClick, true);
+    const onPointerOver = (e) => {
+      const anchor = e.target.closest?.('a');
+      if (!anchor) return;
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('tel:') || rawHref.startsWith('mailto:')) return;
+      try {
+        const url = new URL(anchor.href, window.location.origin);
+        if (url.origin === window.location.origin) {
+          warmStylesheetForPath(url.pathname);
+        }
+      } catch {
+        // Ignore invalid URLs
+      }
+    };
+    document.addEventListener('pointerover', onPointerOver, { passive: true });
     return () => {
       document.removeEventListener('click', onGlobalClick, true);
+      document.removeEventListener('pointerover', onPointerOver);
       if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
     };
   }, []);
@@ -347,11 +397,62 @@ export function PaintTransition({ children, onNavigate }) {
           width: '100vw',
           height: '100vh',
           pointerEvents: 'none',
-          zIndex: 999998,
+          zIndex: 999997,
           display: 'none',
           transition: 'opacity 0.05s linear'
         }}
       />
+
+      {/* Center Brand Name Overlay revealed cleanly as the roller sweeps */}
+      <div
+        ref={brandRef}
+        aria-hidden="true"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          display: 'none',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          pointerEvents: 'none',
+          zIndex: 999998,
+          padding: '24px',
+          textAlign: 'center',
+          userSelect: 'none',
+          willChange: 'clip-path, opacity',
+          clipPath: 'inset(0 100% 0 0)',
+          transition: 'opacity 0.05s linear',
+        }}
+      >
+        <div
+          style={{
+            fontFamily: "'Book Antiqua', Palatino, 'Palatino Linotype', Georgia, serif",
+            fontSize: 'clamp(2.8rem, 9.2vw, 7.2rem)',
+            fontWeight: 700,
+            letterSpacing: '0.05em',
+            color: '#FFFFFF',
+            lineHeight: 1.05,
+            textTransform: 'uppercase',
+            textShadow: '0 4px 28px rgba(18, 37, 31, 0.18)',
+          }}
+        >
+          AR Matt &amp; Gloss
+        </div>
+        <div
+          style={{
+            fontFamily: "'Poppins', system-ui, -apple-system, sans-serif",
+            fontSize: 'clamp(1.1rem, 2.5vw, 1.95rem)',
+            fontWeight: 600,
+            letterSpacing: '0.48em',
+            paddingLeft: '0.48em',
+            color: 'rgba(255, 255, 255, 0.94)',
+            textTransform: 'uppercase',
+            marginTop: '16px',
+          }}
+        >
+          Decorators
+        </div>
+      </div>
 
       {/* 3D Illusion AR Paint Roller */}
       <div
@@ -367,7 +468,8 @@ export function PaintTransition({ children, onNavigate }) {
           zIndex: 999999,
           display: 'none',
           willChange: 'transform, opacity',
-          filter: 'drop-shadow(0 14px 26px rgba(18, 37, 31, 0.38)) drop-shadow(0 4px 8px rgba(0,0,0,0.22))'
+          contain: 'layout style',
+          filter: 'drop-shadow(0 10px 16px rgba(18, 37, 31, 0.28))'
         }}
       >
         <svg viewBox="-6 -4 126 112" style={{ width: '100%', height: '100%', overflow: 'visible' }}>

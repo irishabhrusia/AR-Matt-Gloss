@@ -7,6 +7,7 @@ const SETTINGS_FILE = path.join(DATA_DIR, 'settings.json');
 const SERVICES_FILE = path.join(DATA_DIR, 'services.json');
 const PORTFOLIO_FILE = path.join(DATA_DIR, 'portfolio.json');
 const REVIEWS_FILE = path.join(DATA_DIR, 'reviews.json');
+const ADMIN_AUTH_FILE = path.join(DATA_DIR, 'admin-auth.json');
 
 function ensureDir() {
   if (!fs.existsSync(DATA_DIR)) {
@@ -144,8 +145,21 @@ const SEED_SETTINGS = {
     coverage: 'Richmond, Surrey, Central London, and 30 miles around M25',
   },
   footer: {
+    calloutKicker: 'Free consultation',
+    calloutHeadline: 'Walls finished with',
+    calloutEm: 'craftsmanship.',
+    subscribeLabel: 'Your email for a quote',
     aboutText: 'Professional painters and decorators across Surrey, London and Greater London. We undertake jobs within Greater London areas and up to 30 miles outside M25.',
-    logoUrl: 'https://horizons-cdn.hostinger.com/f595585e-4a4f-4dfc-a114-05631f9697b2/1275896739a421cf642ea5e88346c08b.png',
+    logoUrl: '/assets/images/header-logo.jpg',
+    servicesHeading: 'Services',
+    servicesLinks: [
+      { label: 'Interior Painting', href: '/services/interior-painting' },
+      { label: 'Exterior Painting', href: '/services/exterior-painting' },
+      { label: 'Limewash Specialist', href: '/services/limewash-specialist' },
+      { label: 'Decorative Finishes', href: '/services/decorative-finishes' },
+      { label: 'Spray Refinishing', href: '/services/cabinet-refinishing' },
+      { label: 'Commercial Painting', href: '/services/commercial-painting' },
+    ],
     contactHeading: 'Contact us',
     phone1: '07309 092376',
     phone2: '02034 880652',
@@ -155,7 +169,9 @@ const SEED_SETTINGS = {
     hoursWeekday: 'Monday to Friday: 8am – 5pm',
     hoursSaturday: 'Saturday: 8am – 5pm',
     hoursSunday: 'Sunday: on request',
+    watermarkText: 'AR MATT & GLOSS',
     copyright: '© 2026 AR Matt & Gloss Decorators',
+    bottomLocation: 'SURREY · LONDON · GREATER LONDON',
   },
   home: {
     faqsTitle: 'FAQs',
@@ -458,6 +474,12 @@ export function getSettings() {
     theme: { ...SEED_SETTINGS.theme, ...(data.theme || {}) },
     hero: { ...SEED_SETTINGS.hero, ...(data.hero || {}) },
     home: { ...(SEED_SETTINGS.home || {}), ...(data.home || {}) },
+    servicesPage: { ...(SEED_SETTINGS.servicesPage || {}), ...(data.servicesPage || {}) },
+    serviceDetails: { ...(SEED_SETTINGS.serviceDetails || {}), ...(data.serviceDetails || {}) },
+    limewashPage: { ...(SEED_SETTINGS.limewashPage || {}), ...(data.limewashPage || {}) },
+    portfolioPage: { ...(SEED_SETTINGS.portfolioPage || {}), ...(data.portfolioPage || {}) },
+    contactPage: { ...(SEED_SETTINGS.contactPage || {}), ...(data.contactPage || {}) },
+    testimonialsPage: { ...(SEED_SETTINGS.testimonialsPage || {}), ...(data.testimonialsPage || {}) },
     about: { ...SEED_SETTINGS.about, ...(data.about || {}) },
     announcement: { ...SEED_SETTINGS.announcement, ...(data.announcement || {}) },
     whatsapp: { ...SEED_SETTINGS.whatsapp, ...(data.whatsapp || {}) },
@@ -474,6 +496,12 @@ export function saveSettings(settings) {
     theme: { ...cur.theme, ...(settings.theme || {}) },
     hero: { ...cur.hero, ...(settings.hero || {}) },
     home: { ...(cur.home || {}), ...(settings.home || {}) },
+    servicesPage: { ...(cur.servicesPage || {}), ...(settings.servicesPage || {}) },
+    serviceDetails: { ...(cur.serviceDetails || {}), ...(settings.serviceDetails || {}) },
+    limewashPage: { ...(cur.limewashPage || {}), ...(settings.limewashPage || {}) },
+    portfolioPage: { ...(cur.portfolioPage || {}), ...(settings.portfolioPage || {}) },
+    contactPage: { ...(cur.contactPage || {}), ...(settings.contactPage || {}) },
+    testimonialsPage: { ...(cur.testimonialsPage || {}), ...(settings.testimonialsPage || {}) },
     about: { ...cur.about, ...(settings.about || {}) },
     announcement: { ...cur.announcement, ...(settings.announcement || {}) },
     whatsapp: { ...cur.whatsapp, ...(settings.whatsapp || {}) },
@@ -602,4 +630,14 @@ export function deleteReview(id) {
   const filtered = all.filter((r) => r.id !== id && r._id !== id);
   saveReviews(filtered);
   return true;
+}
+
+// Stored Admin Credentials (kept isolated from public settings)
+export function getStoredAdminConfig() {
+  return readJson(ADMIN_AUTH_FILE, null);
+}
+
+export function saveStoredAdminConfig(config) {
+  writeJson(ADMIN_AUTH_FILE, config);
+  return config;
 }

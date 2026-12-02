@@ -1,4 +1,7 @@
 'use client';
+
+import { usePageSettings } from '@/hooks/usePageSettings';
+import { DEFAULT_LIMEWASH_PAGE } from '@/lib/pageDefaults';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
@@ -93,45 +96,60 @@ export function LimewashSpecialist() {
     let W = 0, H = 0;
     let lx = null, ly = null;
     let auto = false;
+    let userPainted = false;
+    let hasStartedInitialSweep = false;
     let pts = [], pi = 0, px = 0, py = 0;
     const RM = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
     function sz() {
       const r = hero.getBoundingClientRect();
-      if (cv.width > 0 && cv.height > 0 && (cv.width !== r.width || cv.height !== r.height)) {
-        const temp = document.createElement('canvas');
-        temp.width = cv.width;
-        temp.height = cv.height;
-        const tempCtx = temp.getContext('2d');
-        tempCtx.drawImage(cv, 0, 0);
+      const targetW = Math.max(1, Math.round(r.width));
+      const targetH = Math.max(1, Math.round(r.height));
+      if (cv.width !== targetW || cv.height !== targetH) {
+        const prevW = cv.width;
+        const prevH = cv.height;
+        if (prevW > 1 && prevH > 1) {
+          const temp = document.createElement('canvas');
+          temp.width = prevW;
+          temp.height = prevH;
+          const tempCtx = temp.getContext('2d');
+          tempCtx.drawImage(cv, 0, 0);
 
-        W = cv.width = r.width;
-        H = cv.height = r.height;
-        cx.drawImage(temp, 0, 0);
-      } else if (cv.width === 0 || cv.height === 0) {
-        W = cv.width = r.width;
-        H = cv.height = r.height;
+          W = cv.width = targetW;
+          H = cv.height = targetH;
+          cx.drawImage(temp, 0, 0, targetW, targetH);
+        } else {
+          W = cv.width = targetW;
+          H = cv.height = targetH;
+        }
+        // Only start initial sweep once hero has full CSS height; never restart if already started
+        if (!hasStartedInitialSweep && !userPainted && targetH > 200) {
+          hasStartedInitialSweep = true;
+          cx.clearRect(0, 0, W, H);
+          sweep();
+        }
       }
     }
 
     function blob(x, y) {
-      const toneRGB = hexToRgb(TONES[activeToneIdxRef.current][0]);
-      const n = 6;
-      const R = W < 700 ? 120 : 160;
+      const toneList = Array.isArray(tonesRef.current) && tonesRef.current.length > 0 ? tonesRef.current : TONES;
+      const safeTone = toneList[activeToneIdxRef.current] || toneList[0] || TONES[0];
+      const toneRGB = hexToRgb(safeTone[0]);
+      const ringRadius = ring.offsetWidth ? ring.offsetWidth / 2 : 75;
+      const n = 5;
       for (let i = 0; i < n; i++) {
-        const r = R * (0.65 + Math.random() * 0.35);
-        // Multi-directional bristle spread mimicking a wide block brush
         const ang = Math.random() * Math.PI * 2;
-        const dist = Math.random() * (R * 0.52);
+        const dist = Math.random() * (ringRadius * 0.12);
+        const r = ringRadius * (0.84 + Math.random() * 0.16); // fills exact 100% of circle up to ringRadius
         const ox = Math.cos(ang) * dist;
         const oy = Math.sin(ang) * dist;
         const v = (Math.random() - 0.5) * 16;
         const g = cx.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, r);
         const c = `rgba(${clampByte(toneRGB[0] + v)},${clampByte(toneRGB[1] + v * 0.95)},${clampByte(toneRGB[2] + v * 0.9)},`;
-        // Soft mineral translucent layering with rich velvet coverage without harsh lines or gaps
-        g.addColorStop(0, c + (0.16 + Math.random() * 0.05) + ')');
-        g.addColorStop(0.42, c + (0.09 + Math.random() * 0.03) + ')');
-        g.addColorStop(0.78, c + (0.025 + Math.random() * 0.015) + ')');
+        // Paint strictly within 100% of the visible brush circle
+        g.addColorStop(0, c + (0.26 + Math.random() * 0.06) + ')');
+        g.addColorStop(0.68, c + (0.16 + Math.random() * 0.04) + ')');
+        g.addColorStop(0.92, c + (0.05 + Math.random() * 0.02) + ')');
         g.addColorStop(1, c + '0)');
         cx.fillStyle = g;
         cx.fillRect(x + ox - r, y + oy - r, r * 2, r * 2);
@@ -144,7 +162,7 @@ export function LimewashSpecialist() {
         ly = y;
       }
       const d = Math.hypot(x - lx, y - ly);
-      const step = W < 700 ? 14 : 18;
+      const step = W < 700 ? 14 : 16;
       const n = Math.max(1, Math.ceil(d / step));
       for (let i = 1; i <= n; i++) {
         blob(lx + (x - lx) * (i / n), ly + (y - ly) * (i / n));
@@ -155,9 +173,10 @@ export function LimewashSpecialist() {
 
     function sweep() {
       cancelAnimationFrame(animRef.current);
+      if (W < 10 || H < 10) return;
       if (RM) {
-        const stepY = W < 700 ? 32 : 40;
-        const stepX = W < 700 ? 45 : 55;
+        const stepY = W < 700 ? 36 : 46;
+        const stepX = W < 700 ? 48 : 60;
         for (let yy = -40; yy < H + 80; yy += stepY) {
           for (let xx = -40; xx < W + 80; xx += stepX) {
             const ox = (Math.random() - 0.5) * 24;
@@ -171,21 +190,20 @@ export function LimewashSpecialist() {
       lx = null;
       pts = [];
 
-      // Denser rows that overlap by >70% with unified harmonic curvature to eliminate all horizontal banding
-      const rowStep = W < 700 ? 36 : 44;
-      const rows = Math.ceil((H + 120) / rowStep) + 1;
-      const colStep = W < 700 ? 70 : 90;
-      const cols = Math.ceil((W + 180) / colStep) + 1;
+      const ringRadius = ring.offsetWidth ? ring.offsetWidth / 2 : 75;
+      const rowStep = Math.max(36, Math.round(ringRadius * 0.72));
+      const rows = Math.ceil((H + 100) / rowStep) + 1;
+      const colStep = Math.max(60, Math.round(ringRadius * 1.1));
+      const cols = Math.ceil((W + 160) / colStep) + 1;
 
       let d = true;
       for (let r = 0; r < rows; r++) {
-        const baseY = -50 + r * rowStep;
+        const baseY = -20 + r * rowStep;
         for (let c = 0; c < cols; c++) {
-          const x = d ? (-80 + c * colStep) : (W + 80 - c * colStep);
-          const normX = (x + 80) / ((W || 1000) + 160);
-          // Natural sweeping curved brush arcs in unison across all rows to prevent row divergence
-          const wave = Math.sin(normX * Math.PI * 2) * 14;
-          const jitterY = (Math.random() - 0.5) * 6;
+          const x = d ? (-40 + c * colStep) : (W + 40 - c * colStep);
+          const normX = (x + 40) / ((W || 1000) + 80);
+          const wave = Math.sin(normX * Math.PI * 2) * 10;
+          const jitterY = (Math.random() - 0.5) * 4;
           const y = baseY + wave + jitterY;
           pts.push([Math.round(x), Math.round(y)]);
         }
@@ -198,7 +216,7 @@ export function LimewashSpecialist() {
 
       function f() {
         if (!auto) return;
-        const sp = Math.max(50, Math.min(80, (W || 1000) / 16));
+        const sp = Math.max(34, Math.min(56, (W || 1000) / 24));
         const t = pts[pi];
         const dx = t[0] - px;
         const dy = t[1] - py;
@@ -226,19 +244,33 @@ export function LimewashSpecialist() {
     }
 
     hero._sweep = sweep;
-    hero._clear = () => cx.clearRect(0, 0, W, H);
+    hero._clear = () => {
+      userPainted = false;
+      cx.clearRect(0, 0, W, H);
+    };
 
-    function onPointerMove(e) {
-      if (e.target.closest('.hbar')) return;
-      if (e.pointerType === 'touch' || e.pointerType === 'pen') return;
+    function paintAt(clientX, clientY) {
+      userPainted = true;
       auto = false;
       cancelAnimationFrame(animRef.current);
       const r = hero.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
+      const x = clientX - r.left;
+      const y = clientY - r.top;
       ring.style.opacity = '1';
       ring.style.transform = `translate3d(${x}px,${y}px,0)`;
       stroke(x, y);
+    }
+
+    function onPointerDown(e) {
+      if (e.target.closest('.hbar')) return;
+      lx = null;
+      paintAt(e.clientX, e.clientY);
+    }
+
+    function onPointerMove(e) {
+      if (e.target.closest('.hbar')) return;
+      if (e.pointerType === 'touch' && e.buttons === 0) return;
+      paintAt(e.clientX, e.clientY);
     }
 
     function onPointerLeave() {
@@ -248,24 +280,72 @@ export function LimewashSpecialist() {
 
     sz();
     window.addEventListener('resize', sz);
+    hero.addEventListener('pointerdown', onPointerDown);
     hero.addEventListener('pointermove', onPointerMove);
     hero.addEventListener('pointerleave', onPointerLeave);
 
-    const timer = setTimeout(() => sweep(), 500);
+    let ro = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      ro = new ResizeObserver(() => sz());
+      ro.observe(hero);
+    }
+
+    const timer = setTimeout(() => {
+      sz();
+      if (!hasStartedInitialSweep && !userPainted && W > 10 && H > 10) {
+        hasStartedInitialSweep = true;
+        sweep();
+      }
+    }, 350);
 
     return () => {
       cancelAnimationFrame(animRef.current);
       clearTimeout(timer);
       window.removeEventListener('resize', sz);
+      hero.removeEventListener('pointerdown', onPointerDown);
       hero.removeEventListener('pointermove', onPointerMove);
       hero.removeEventListener('pointerleave', onPointerLeave);
+      if (ro) ro.disconnect();
     };
   }, []);
+
+  const { pageData, company } = usePageSettings('limewashPage', DEFAULT_LIMEWASH_PAGE);
+  const activeTones = Array.isArray(pageData.tones) && pageData.tones.length > 0
+    ? pageData.tones.map((t) => (Array.isArray(t) ? t : [t.hex || '#8F9C95', t.label || 'Tone']))
+    : TONES;
+  const activeSpaces = Array.isArray(pageData.spaces) && pageData.spaces.length > 0
+    ? pageData.spaces.map((s) => (Array.isArray(s) ? s : [s.title || '', s.desc || '']))
+    : SPACES;
+  const activeMarquee = Array.isArray(pageData.marqueeWords) && pageData.marqueeWords.length > 0
+    ? pageData.marqueeWords
+    : DEFAULT_LIMEWASH_PAGE.marqueeWords;
+  const activeAccordions = Array.isArray(pageData.editorialAccordions) && pageData.editorialAccordions.length > 0
+    ? pageData.editorialAccordions
+    : DEFAULT_LIMEWASH_PAGE.editorialAccordions;
+  const activeValues = Array.isArray(pageData.valuesStrip) && pageData.valuesStrip.length > 0
+    ? pageData.valuesStrip
+    : DEFAULT_LIMEWASH_PAGE.valuesStrip;
+  const activeProcessSteps = Array.isArray(pageData.processSteps) && pageData.processSteps.length > 0
+    ? pageData.processSteps
+    : DEFAULT_LIMEWASH_PAGE.processSteps;
+  const activeGalleryProjects = (
+    Array.isArray(pageData.galleryProjects) && pageData.galleryProjects.length > 0
+      ? pageData.galleryProjects
+      : LIMEWASH_PROJECTS
+  ).map((p, idx) => ({
+    ...p,
+    url: p.url || (p.id ? `${HOSTINGER_CDN}${p.id}.jpg` : ''),
+    keyId: p.id || `lw-${idx}`,
+  }));
+  const activeGalleryCats = ['All', ...Array.from(new Set(activeGalleryProjects.map((p) => p.cat).filter(Boolean)))];
+  const tonesRef = useRef(activeTones);
+  tonesRef.current = activeTones;
 
   const handleToneChange = (idx) => {
     activeToneIdxRef.current = idx;
     setActiveToneIdx(idx);
-    document.documentElement.style.setProperty('--wash', TONES[idx][0]);
+    const chosen = activeTones[idx] || activeTones[0] || TONES[0];
+    document.documentElement.style.setProperty('--wash', chosen[0]);
     if (heroRef.current && heroRef.current._clear && heroRef.current._sweep) {
       heroRef.current._clear();
       heroRef.current._sweep();
@@ -273,13 +353,13 @@ export function LimewashSpecialist() {
   };
 
   // 2. Filtered items & card-swap deck handlers
-  const filteredItems = LIMEWASH_PROJECTS
+  const filteredItems = activeGalleryProjects
     .map((p, origIdx) => ({ ...p, origIdx }))
     .filter((item) => curGalleryCat === 'All' || item.cat === curGalleryCat);
 
   const deckCount = filteredItems.length;
   const safeDeckIdx = deckCount ? deckIdx % deckCount : 0;
-  const curProject = filteredItems[safeDeckIdx] || filteredItems[0] || LIMEWASH_PROJECTS[0];
+  const curProject = filteredItems[safeDeckIdx] || filteredItems[0] || activeGalleryProjects[0];
 
   useEffect(() => {
     clearTimeout(swapTimerRef.current);
@@ -379,20 +459,21 @@ export function LimewashSpecialist() {
       if (lightboxIdx !== null) {
         if (e.key === 'Escape') setLightboxIdx(null);
         if (e.key === 'ArrowLeft') {
-          setLightboxIdx((prev) => (prev - 1 + LIMEWASH_PROJECTS.length) % LIMEWASH_PROJECTS.length);
+          setLightboxIdx((prev) => (prev - 1 + activeGalleryProjects.length) % activeGalleryProjects.length);
         }
         if (e.key === 'ArrowRight') {
-          setLightboxIdx((prev) => (prev + 1) % LIMEWASH_PROJECTS.length);
+          setLightboxIdx((prev) => (prev + 1) % activeGalleryProjects.length);
         }
       }
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightboxIdx]);
+  }, [lightboxIdx, activeGalleryProjects.length]);
 
   const pickRoom = (idx) => {
     setSelectedRoom(idx);
-    setSpaceSelectVal(SPACES[idx][0]);
+    const sp = activeSpaces[idx] || SPACES[idx] || ['', ''];
+    setSpaceSelectVal(sp[0]);
   };
 
   return (
@@ -400,15 +481,15 @@ export function LimewashSpecialist() {
       {/* Hero */}
       <div className="hero" id="hero" ref={heroRef}>
         <canvas id="wall" ref={canvasRef}></canvas>
-        <h1>Limewash Specialist</h1>
+        <h1>{pageData.heroTitle}</h1>
         <div id="ring" ref={ringRef}></div>
         <div className="hbar" style={{ zIndex: 10, visibility: 'visible' }}>
           <div>
-            <b>Limewash Specialist in Surrey, London and Greater London</b>
-            <p>Professional limewash painting and decorative limewash finishes for beautiful, timeless interiors.</p>
+            <b>{pageData.heroSubtitle}</b>
+            <p>{pageData.heroLead}</p>
           </div>
           <div className="tones" id="tn" style={{ display: 'flex', alignItems: 'center', gap: '8px', visibility: 'visible' }}>
-            {TONES.map(([hex, label], i) => (
+            {activeTones.map(([hex, label], i) => (
               <button
                 key={i}
                 className={`tn ${i === activeToneIdx ? 'on' : ''}`}
@@ -418,7 +499,7 @@ export function LimewashSpecialist() {
                 onClick={() => handleToneChange(i)}
               ></button>
             ))}
-            <span className="tnn" id="tnn">{TONES[activeToneIdx][1]}</span>
+            <span className="tnn" id="tnn">{(activeTones[activeToneIdx] || activeTones[0])[1]}</span>
           </div>
           <div className="cta">
             <a className="btn p" href="#contact">
@@ -435,7 +516,7 @@ export function LimewashSpecialist() {
       {/* Marquee */}
       <div className="mq">
         <div className="tr" id="tr">
-          {Array(4).fill(['Limewash', 'Natural tonal variation', 'Subtle movement', 'Distinctive texture', 'Character', 'Timeless']).flat().map((w, i) => (
+          {Array(4).fill(activeMarquee).flat().map((w, i) => (
             <span key={i}>{w}</span>
           ))}
         </div>
@@ -445,56 +526,41 @@ export function LimewashSpecialist() {
       <section className="lw-editorial" id="story" aria-labelledby="lw-editorial-title">
         <div className="w">
           <div className="lw-ed-top">
-            <span className="lw-eyebrow"><span></span> THE ART BEHIND THE FINISH</span>
-            <span className="lw-ed-topright">AR MATT &amp; GLOSS · LIMEWASH SPECIALISTS</span>
+            <span className="lw-eyebrow"><span></span> {pageData.editorialEyebrow}</span>
+            <span className="lw-ed-topright">{pageData.editorialTag}</span>
           </div>
           <div className="lw-ed-layout">
             <div className="lw-ed-intro">
-              <h2 id="lw-editorial-title">Beautifully subtle.<br /><em>Never ordinary.</em></h2>
+              <h2 id="lw-editorial-title">{pageData.editorialTitleLine1}<br /><em>{pageData.editorialTitleEm}</em></h2>
               <p>
-                There’s something special about a wall that doesn’t look manufactured. Limewash brings soft movement and natural character to a space — and the way it’s applied makes all the difference.
+                {pageData.editorialLead}
               </p>
               <a className="lw-text-link" href="#transformations">
                 See the finished work <span aria-hidden="true">↗</span>
               </a>
               <div className="lw-ed-signature">
                 <span className="lw-ed-line" aria-hidden="true"></span>
-                <span>Thoughtful preparation.<br />Careful application.<br />Beautifully individual walls.</span>
+                <span>
+                  {String(pageData.editorialSignature || '').split('\n').map((line, li, arr) => (
+                    <span key={li}>{line}{li < arr.length - 1 && <br />}</span>
+                  ))}
+                </span>
               </div>
             </div>
             <div className="lw-ed-accordions" aria-label="Our approach to limewash">
               <span className="lw-ed-accordions-head">WHAT MAKES THE DIFFERENCE</span>
-              <details className="lw-ed-item" open>
-                <summary>
-                  <span className="lw-ed-itemname">A feel for your space</span>
-                  <span className="lw-ed-toggle" aria-hidden="true"></span>
-                </summary>
-                <p>We consider the natural light, surrounding materials and the atmosphere you want to create before recommending a finish.</p>
-              </details>
-              <details className="lw-ed-item">
-                <summary>
-                  <span className="lw-ed-itemname">Preparation that matters</span>
-                  <span className="lw-ed-toggle" aria-hidden="true"></span>
-                </summary>
-                <p>The right surface preparation is essential to an even, lasting decorative finish. We take care of the details before the first brushstroke.</p>
-              </details>
-              <details className="lw-ed-item">
-                <summary>
-                  <span className="lw-ed-itemname">Applied with intention</span>
-                  <span className="lw-ed-toggle" aria-hidden="true"></span>
-                </summary>
-                <p>Our hand-applied technique creates the layered movement and understated texture that give limewash its distinctive character.</p>
-              </details>
-              <details className="lw-ed-item">
-                <summary>
-                  <span className="lw-ed-itemname">Made to feel like yours</span>
-                  <span className="lw-ed-toggle" aria-hidden="true"></span>
-                </summary>
-                <p>Every room is different. We work with you to choose a colour and finish that complements the architecture and your personal style.</p>
-              </details>
+              {activeAccordions.map((item, idx) => (
+                <details className="lw-ed-item" key={idx} open={idx === 0}>
+                  <summary>
+                    <span className="lw-ed-itemname">{item.title}</span>
+                    <span className="lw-ed-toggle" aria-hidden="true"></span>
+                  </summary>
+                  <p>{item.desc}</p>
+                </details>
+              ))}
               <div className="lw-ed-aside">
                 <span className="lw-ed-aside-symbol" aria-hidden="true">✳</span>
-                <p>Quiet luxury is found in the details.</p>
+                <p>{pageData.editorialAsideText}</p>
                 <span className="lw-ed-aside-bottom">THE BEAUTY OF LIMEWASH</span>
               </div>
             </div>
@@ -504,11 +570,12 @@ export function LimewashSpecialist() {
 
       <section className="lw-values-strip" aria-label="Our limewash approach">
         <div className="w">
-          <span>Natural tonal movement</span>
-          <i aria-hidden="true"></i>
-          <span>Soft, distinctive texture</span>
-          <i aria-hidden="true"></i>
-          <span>Made with care</span>
+          {activeValues.map((val, vi) => (
+            <span key={vi} style={{ display: 'contents' }}>
+              <span>{val}</span>
+              {vi < activeValues.length - 1 && <i aria-hidden="true"></i>}
+            </span>
+          ))}
         </div>
       </section>
 
@@ -517,17 +584,17 @@ export function LimewashSpecialist() {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">Limewash transformations</div>
-              <h2>See the difference a natural finish can make.</h2>
+              <div className="eb">{pageData.galleryEyebrow}</div>
+              <h2>{pageData.galleryTitle}</h2>
             </div>
             <p className="lead">
-              Original before and after photos from our limewash projects. Drag a card sideways, click a stacked card behind, or open full size.
+              {pageData.galleryLead}
             </p>
           </div>
 
           <div className="chips rvl" id="chips">
-            {GALLERY_CATS.map((cat) => {
-              const count = LIMEWASH_PROJECTS.filter((p) => cat === 'All' || p.cat === cat).length;
+            {activeGalleryCats.map((cat) => {
+              const count = activeGalleryProjects.filter((p) => cat === 'All' || p.cat === cat).length;
               return (
                 <button
                   key={cat}
@@ -639,11 +706,11 @@ export function LimewashSpecialist() {
                       }
                     : undefined;
 
-                const imgUrl = `${HOSTINGER_CDN}${proj.id}.jpg`;
+                const imgUrl = proj.url || `${HOSTINGER_CDN}${proj.id}.jpg`;
 
                 return (
                   <figure
-                    key={`${proj.id}-${i}`}
+                    key={`${proj.keyId || proj.id || i}-${i}`}
                     className={`lw-card ${slotClass} ${exitClass}`}
                     style={dragStyle}
                     aria-hidden={!isFront}
@@ -717,10 +784,10 @@ export function LimewashSpecialist() {
         <div className="w">
           <div className="lw-spaces-heading">
             <div>
-              <div className="lw-eyebrow"><span></span> OUR LIMEWASH PAINTING SERVICES</div>
-              <h2 id="lw-spaces-title">A natural fit for<br /><em>every space.</em></h2>
+              <div className="lw-eyebrow"><span></span> {pageData.spacesEyebrow}</div>
+              <h2 id="lw-spaces-title">{pageData.spacesTitleLine1}<br /><em>{pageData.spacesTitleEm}</em></h2>
             </div>
-            <p>From quiet corners to statement rooms, limewash adds depth without overpowering a space. Explore where it can work beautifully.</p>
+            <p>{pageData.spacesLead}</p>
           </div>
 
           <div className="lw-room-collections">
@@ -789,19 +856,19 @@ export function LimewashSpecialist() {
               <span className="lw-space-focus-ornament" aria-hidden="true">✳</span>
             </div>
             <div className="lw-space-focus-text">
-              <h3 id="lw-space-selected">{SPACES[selectedRoom][0]}</h3>
-              <p id="lw-space-description">{SPACES[selectedRoom][1]}</p>
+              <h3 id="lw-space-selected">{(activeSpaces[selectedRoom] || SPACES[selectedRoom])[0]}</h3>
+              <p id="lw-space-description">{(activeSpaces[selectedRoom] || SPACES[selectedRoom])[1]}</p>
             </div>
             <a
               href="#contact"
               id="lw-space-quote"
               className="lw-space-focus-link"
-              onClick={() => setSpaceSelectVal(SPACES[selectedRoom][0])}
+              onClick={() => setSpaceSelectVal((activeSpaces[selectedRoom] || SPACES[selectedRoom])[0])}
             >
               Discuss your space <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <p className="lw-spaces-smallprint">Every project is approached individually to complement the character, light and style of the property.</p>
+          <p className="lw-spaces-smallprint">{pageData.spacesSmallprint}</p>
         </div>
       </section>
 
@@ -810,28 +877,18 @@ export function LimewashSpecialist() {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">How it works</div>
-              <h2>Our proven process.</h2>
+              <div className="eb">{pageData.processEyebrow}</div>
+              <h2>{pageData.processTitle}</h2>
             </div>
-            <p className="lead">A systematic approach that ensures quality results on every project.</p>
+            <p className="lead">{pageData.processLead}</p>
           </div>
           <div className="steps rvl">
-            <div className="st">
-              <h3>Consultation</h3>
-              <p>Free on-site assessment and detailed quote.</p>
-            </div>
-            <div className="st">
-              <h3>Preparation</h3>
-              <p>Surface prep, protection, and material selection.</p>
-            </div>
-            <div className="st">
-              <h3>Execution</h3>
-              <p>Professional painting with attention to detail.</p>
-            </div>
-            <div className="st">
-              <h3>Inspection</h3>
-              <p>Final walkthrough and quality assurance.</p>
-            </div>
+            {activeProcessSteps.map((st, idx) => (
+              <div className="st" key={idx}>
+                <h3>{st.title}</h3>
+                <p>{st.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -841,15 +898,15 @@ export function LimewashSpecialist() {
         <div className="w">
           <div className="qt">
             <div className="rvl">
-              <div className="eb">Free, no-obligation quotation</div>
-              <h2>Ready to bring <span style={{ color: '#8F9C95' }}>limewash</span> to your space?</h2>
+              <div className="eb">{pageData.quoteEyebrow}</div>
+              <h2>{pageData.quoteTitlePrefix} <span style={{ color: '#8F9C95' }}>{pageData.quoteTitleHighlight}</span> {pageData.quoteTitleSuffix}</h2>
               <p className="lead">
-                Contact us today to discuss your limewash painting project and arrange your free, no-obligation quotation.
+                {pageData.quoteLead}
               </p>
               <div className="ct">
-                <div><svg className="i"><use href="#ph" /></svg>07309 092376 / 02034 880652</div>
-                <div><svg className="i"><use href="#ml" /></svg>contact@ar-mattandgloss-decorators.com</div>
-                <div><svg className="i"><use href="#mp" /></svg>23 Church Road, Richmond, Surrey TW9 2QA</div>
+                <div><svg className="i"><use href="#ph" /></svg>{company.phone1} / {company.phone2}</div>
+                <div><svg className="i"><use href="#ml" /></svg>{company.email}</div>
+                <div><svg className="i"><use href="#mp" /></svg>{company.address}</div>
               </div>
             </div>
 
@@ -894,7 +951,7 @@ export function LimewashSpecialist() {
                       onChange={(e) => setSpaceSelectVal(e.target.value)}
                       suppressHydrationWarning
                     >
-                      {SPACES.map((sp, i) => (
+                      {activeSpaces.map((sp, i) => (
                         <option key={i}>{sp[0]}</option>
                       ))}
                       <option>Other / not sure</option>
@@ -974,15 +1031,15 @@ export function LimewashSpecialist() {
           aria-label="Previous"
           onClick={(e) => {
             e.stopPropagation();
-            setLightboxIdx((lightboxIdx - 1 + LIMEWASH_PROJECTS.length) % LIMEWASH_PROJECTS.length);
+            setLightboxIdx((lightboxIdx - 1 + activeGalleryProjects.length) % activeGalleryProjects.length);
           }}
         >‹</button>
-        {lightboxIdx !== null && (
+        {lightboxIdx !== null && activeGalleryProjects[lightboxIdx] && (
           <>
-            <img src={`${HOSTINGER_CDN}${LIMEWASH_PROJECTS[lightboxIdx].id}.jpg`} alt="" />
+            <img src={activeGalleryProjects[lightboxIdx].url} alt="" />
             <div className="cap">
-              {LIMEWASH_PROJECTS[lightboxIdx].title} · limewash before and after
-              <small>{lightboxIdx + 1} / {LIMEWASH_PROJECTS.length}</small>
+              {activeGalleryProjects[lightboxIdx].title} · limewash before and after
+              <small>{lightboxIdx + 1} / {activeGalleryProjects.length}</small>
             </div>
           </>
         )}
@@ -991,7 +1048,7 @@ export function LimewashSpecialist() {
           aria-label="Next"
           onClick={(e) => {
             e.stopPropagation();
-            setLightboxIdx((lightboxIdx + 1) % LIMEWASH_PROJECTS.length);
+            setLightboxIdx((lightboxIdx + 1) % activeGalleryProjects.length);
           }}
         >›</button>
       </div>

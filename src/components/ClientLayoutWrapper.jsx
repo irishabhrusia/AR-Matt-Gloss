@@ -45,38 +45,33 @@ export default function ClientLayoutWrapper({ children }) {
     }
   }, [pathname]);
 
-  if (isAdmin) {
-    return (
-      <>
-        <PageStyleManager />
-        <div style={{ height: '100vh', maxHeight: '100vh', overflow: 'hidden', background: '#F6F3EE' }}>{children}</div>
-      </>
-    );
-  }
-
   return (
     <>
       <PageStyleManager />
-      <PaintTransition onNavigate={handleNavigate}>
-        <ScrollToTopAndHash />
-        <SvgDefs />
-        <ScrollProgress />
+      {isAdmin ? (
+        <div style={{ minHeight: '100vh', background: '#F9F9F9' }}>{children}</div>
+      ) : (
+        <PaintTransition onNavigate={handleNavigate}>
+          <ScrollToTopAndHash />
+          <SvgDefs />
+          <ScrollProgress />
 
-        <Header
-          menuOpen={menuOpen}
-          setMenuOpen={setMenuOpen}
-          dropdownClosed={dropdownClosed}
-          onCloseDropdown={closeDropdown}
-          onResetDropdown={resetDropdown}
-        />
-        <MobileMenu isOpen={menuOpen} onClose={closeMenu} />
+          <Header
+            menuOpen={menuOpen}
+            setMenuOpen={setMenuOpen}
+            dropdownClosed={dropdownClosed}
+            onCloseDropdown={closeDropdown}
+            onResetDropdown={resetDropdown}
+          />
+          <MobileMenu isOpen={menuOpen} onClose={closeMenu} />
 
-        {children}
+          {children}
 
-        <WhatsAppButton />
-        <Footer />
-        <MobileBottomBar />
-      </PaintTransition>
+          <WhatsAppButton />
+          <Footer />
+          <MobileBottomBar />
+        </PaintTransition>
+      )}
     </>
   );
 }

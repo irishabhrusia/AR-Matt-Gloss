@@ -1,4 +1,7 @@
 'use client';
+
+import { usePageSettings } from '@/hooks/usePageSettings';
+import { DEFAULT_SERVICES_PAGE } from '@/lib/pageDefaults';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
@@ -38,22 +41,27 @@ export function Services() {
 
   useEffect(() => {
     const STEP = 16;
-    function flow() {
+    let rafId = 0;
+
+    function updateFlow() {
+      rafId = 0;
       if (!stackRef.current) return;
       const cards = Array.from(stackRef.current.querySelectorAll('.sv'));
       if (window.innerWidth < 981 || window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
         cards.forEach((c) => {
-          c.style.transform = '';
-          c.style.filter = '';
+          if (c.style.transform) c.style.transform = '';
+          if (c.style.filter) c.style.filter = '';
         });
         return;
       }
 
-      const progress = cards.map((c, i) => {
-        const next = cards[i + 1];
-        if (!next) return 0;
-        const h = c.offsetHeight || 500;
-        const d = next.getBoundingClientRect().top - c.getBoundingClientRect().top;
+      // Batch all DOM measurements before mutating styles (zero layout thrash)
+      const tops = cards.map((c) => c.getBoundingClientRect().top);
+      const heights = cards.map((c) => c.offsetHeight || 500);
+      const progress = cards.map((_, i) => {
+        if (i >= cards.length - 1) return 0;
+        const h = heights[i];
+        const d = tops[i + 1] - tops[i];
         return Math.max(0, Math.min(1, (h - d) / Math.max(1, h - STEP)));
       });
 
@@ -64,20 +72,31 @@ export function Services() {
         }
         const scale = Math.max(0.82, 1 - 0.035 * depth);
         const brightness = Math.max(0.84, 1 - 0.03 * depth);
-        cards[i].style.transform = depth > 0 ? `scale(${scale})` : '';
-        cards[i].style.filter = depth > 0 ? `brightness(${brightness})` : '';
+        const nextTransform = depth > 0 ? `scale(${scale})` : '';
+        const nextFilter = depth > 0 ? `brightness(${brightness})` : '';
+        if (cards[i].style.transform !== nextTransform) cards[i].style.transform = nextTransform;
+        if (cards[i].style.filter !== nextFilter) cards[i].style.filter = nextFilter;
       }
     }
 
-    window.addEventListener('scroll', flow, { passive: true });
-    window.addEventListener('resize', flow);
-    flow();
+    function scheduleFlow() {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateFlow);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleFlow, { passive: true });
+    window.addEventListener('resize', scheduleFlow, { passive: true });
+    updateFlow();
 
     return () => {
-      window.removeEventListener('scroll', flow);
-      window.removeEventListener('resize', flow);
+      window.removeEventListener('scroll', scheduleFlow);
+      window.removeEventListener('resize', scheduleFlow);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, [servicesList.length]);
+
+  const { pageData } = usePageSettings('servicesPage', DEFAULT_SERVICES_PAGE);
 
   return (
     <main className="services-page">
@@ -86,16 +105,16 @@ export function Services() {
           <div className="crumb">
             <Link href="/">Home</Link>/<b>Services</b>
           </div>
-          <div className="eb">What we do</div>
-          <h1>Our <span>Services</span></h1>
+          <div className="eb">{pageData.eyebrow}</div>
+          <h1>{pageData.titlePrefix} <span>{pageData.titleHighlight}</span></h1>
           <div className="hh">
             <p className="lead">
-              Professional painting and decorating for homes and businesses across Greater London and Surrey. Choose a service to see exactly what’s included.
+              {pageData.lead}
             </p>
             <div className="hs stats rvl">
-              <div><b data-n={servicesList.length}>0</b><span>Services offered</span></div>
-              <div><b data-n={BRANDS.length}>0</b><span>Trusted brands</span></div>
-              <div><b data-n="28">0</b><span>Years of experience</span></div>
+              <div><b data-n={servicesList.length}>0</b><span>{pageData.stat1Label}</span></div>
+              <div><b data-n={(Array.isArray(pageData.brandsList) && pageData.brandsList.length) || BRANDS.length}>0</b><span>{pageData.stat2Label}</span></div>
+              <div><b data-n={pageData.stat3Value}>0</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
           <div className="jump" id="jump">
@@ -155,15 +174,15 @@ export function Services() {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">Trusted brands</div>
-              <h2>Brands we use.</h2>
+              <div className="eb">{pageData.brandsEyebrow}</div>
+              <h2>{pageData.brandsTitle}</h2>
             </div>
             <p className="lead">
-              We partner with industry-leading manufacturers for premium quality, exceptional durability and a flawless finish.
+              {pageData.brandsLead}
             </p>
           </div>
           <div className="brands rvl" id="br">
-            {BRANDS.map((brand, i) => (
+            {(Array.isArray(pageData.brandsList) && pageData.brandsList.length > 0 ? pageData.brandsList : BRANDS).map((brand, i) => (
               <span key={i}>{brand}</span>
             ))}
           </div>
@@ -174,44 +193,37 @@ export function Services() {
         <div className="w">
           <div className="hd rvl">
             <div>
-              <div className="eb">Our process</div>
-              <h2>Our proven process.</h2>
+              <div className="eb">{pageData.processEyebrow}</div>
+              <h2>{pageData.processTitle}</h2>
             </div>
-            <p className="lead">A systematic approach that ensures quality results on every project.</p>
+            <p className="lead">{pageData.processLead}</p>
           </div>
           <div className="steps rvl">
-            <div className="st">
-              <h3>Consultation</h3>
-              <p>Free on-site assessment and detailed quote.</p>
-            </div>
-            <div className="st">
-              <h3>Preparation</h3>
-              <p>Surface prep, protection, and material selection.</p>
-            </div>
-            <div className="st">
-              <h3>Execution</h3>
-              <p>Professional painting with attention to detail.</p>
-            </div>
-            <div className="st">
-              <h3>Inspection</h3>
-              <p>Final walkthrough and quality assurance.</p>
-            </div>
+            {(Array.isArray(pageData.processSteps) && pageData.processSteps.length > 0
+              ? pageData.processSteps
+              : DEFAULT_SERVICES_PAGE.processSteps
+            ).map((step, idx) => (
+              <div className="st" key={idx}>
+                <h3>{step.title}</h3>
+                <p>{step.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="cta">
         <div className="w rvl">
-          <h2>Not sure which service you need?</h2>
-          <p>Tell us about your project and we’ll recommend the right approach, with a free, no-obligation quote.</p>
+          <h2>{pageData.ctaTitle}</h2>
+          <p>{pageData.ctaLead}</p>
           <div className="acts" style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Link className="btn p" href="/contact">
-              Get a free quote{' '}
+              {pageData.ctaPrimaryText}{' '}
               <svg className="i">
                 <use href="#ar" />
               </svg>
             </Link>
-            <Link className="btn o" href="/portfolio">See our portfolio</Link>
+            <Link className="btn o" href="/portfolio">{pageData.ctaSecondaryText}</Link>
           </div>
         </div>
       </section>
