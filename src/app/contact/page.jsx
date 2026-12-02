@@ -254,7 +254,7 @@ export function Contact() {
               Have questions about our services? Need a quote for your project? We’re here to help. Fill out the form for a prompt response.
             </p>
 
-            <form id="f" noValidate onSubmit={handleSubmit}>
+            <form id="f" noValidate onSubmit={handleSubmit} suppressHydrationWarning>
               {!formSubmitted ? (
                 <div id="fb" style={{ display: 'grid', gap: '18px' }}>
                   <div className={`fld ${errors.name ? 'bad' : ''}`}>
@@ -265,6 +265,7 @@ export function Contact() {
                       placeholder="Your full name"
                       value={formData.name}
                       onChange={(e) => handleChange('name', e.target.value)}
+                      suppressHydrationWarning
                     />
                     <div className="er">Please enter your name.</div>
                   </div>
@@ -279,6 +280,7 @@ export function Contact() {
                         placeholder="you@email.com"
                         value={formData.email}
                         onChange={(e) => handleChange('email', e.target.value)}
+                        suppressHydrationWarning
                       />
                       <div className="er">Please enter a valid email address.</div>
                     </div>
@@ -289,9 +291,10 @@ export function Contact() {
                         id="p"
                         type="tel"
                         autoComplete="tel"
-                        placeholder="07…"
+                        placeholder="e.g. 07700 900123"
                         value={formData.phone}
                         onChange={(e) => handleChange('phone', e.target.value)}
+                        suppressHydrationWarning
                       />
                       <div className="er">Please enter your phone number.</div>
                     </div>
@@ -304,6 +307,7 @@ export function Contact() {
                         id="s"
                         value={formData.service}
                         onChange={(e) => handleChange('service', e.target.value)}
+                        suppressHydrationWarning
                       >
                         <option value="">Select a service</option>
                         {SERVICES.map((s) => (
@@ -319,6 +323,7 @@ export function Contact() {
                         id="bd"
                         value={formData.budget}
                         onChange={(e) => handleChange('budget', e.target.value)}
+                        suppressHydrationWarning
                       >
                         <option value="">Select a range</option>
                         {BUDGETS.map((b) => (
@@ -335,11 +340,12 @@ export function Contact() {
                       placeholder="Tell us about your project: rooms or areas, finishes, timing…"
                       value={formData.details}
                       onChange={(e) => handleChange('details', e.target.value)}
+                      suppressHydrationWarning
                     />
                     <div className="er">Please tell us a little about your project.</div>
                   </div>
 
-                  <button className="btn p" type="submit" style={{ justifyContent: 'center' }}>
+                  <button className="btn p" type="submit" style={{ justifyContent: 'center' }} suppressHydrationWarning>
                     Send Message{' '}
                     <svg className="i">
                       <use href="#ar" />

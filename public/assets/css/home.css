@@ -274,7 +274,7 @@ nav>a.on:after,
 }
 
 .ddm a:hover {
-    background: #FFF3CF
+    background: #F3F4F6
 }
 
 .hc {
@@ -309,9 +309,9 @@ nav>a.on:after,
     display: none;
     width: 44px;
     height: 44px;
-    border-radius: 50%;
-    border: 2px solid var(--ink);
-    background: none;
+    border-radius: 6px;
+    border: 1px solid #D1D5DB;
+    background: #FFFFFF;
     cursor: pointer;
     position: relative
 }
@@ -323,7 +323,7 @@ nav>a.on:after,
     left: 11px;
     right: 11px;
     height: 2px;
-    background: var(--ink);
+    background: #505050;
     transition: .3s
 }
 
@@ -339,13 +339,13 @@ nav>a.on:after,
     position: fixed;
     inset: 0;
     z-index: 55;
-    background: var(--ink);
-    color: #fff;
+    background: #FFFFFF;
+    color: #505050;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 90px 30px 30px;
-    gap: 4px;
+    justify-content: flex-start;
+    padding: 14px 24px 36px;
+    gap: 6px;
     transform: translateY(-100%);
     transition: transform .5s cubic-bezier(.7, 0, .2, 1)
 }
@@ -355,14 +355,15 @@ nav>a.on:after,
 }
 
 .menu a {
-    font-size: clamp(2.2rem, 10vw, 3.6rem);
-    font-weight: 700;
-    letter-spacing: -.03em;
-    line-height: 1.15
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+    color: #505050
 }
 
 .menu a:hover {
-    color: var(--acc)
+    color: #8F9C95
 }
 
 /* hero */
@@ -1967,9 +1968,12 @@ footer a:hover {
 }
 
 .dk :focus-visible,
-footer :focus-visible,
-.menu :focus-visible {
+footer :focus-visible {
     outline-color: var(--acc)
+}
+
+.menu :focus-visible {
+    outline-color: #8F9C95
 }
 
 .btn.p:hover {
@@ -2328,13 +2332,13 @@ footer :focus-visible,
 .lb2 {
     position: fixed;
     inset: 0;
-    z-index: 120;
+    z-index: 2000;
     background: rgba(10, 14, 12, .95);
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px
+    padding: 78px 80px 32px
 }
 
 .lb2.o {
@@ -2342,9 +2346,9 @@ footer :focus-visible,
 }
 
 .lb2 img {
-    max-width: min(94vw, 1100px);
-    max-height: 78vh;
-    border-radius: 16px;
+    max-width: min(86vw, 1180px);
+    max-height: 76vh;
+    border-radius: 0;
     object-fit: contain
 }
 
@@ -2364,14 +2368,14 @@ footer :focus-visible,
 .lb2 button {
     position: absolute;
     border: 0;
-    background: var(--acc);
-    color: var(--on);
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
+    background: #8F9C95;
+    color: #FFFFFF;
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
     font-size: 1.5rem;
     cursor: pointer;
-    font-weight: 700
+    font-weight: 600
 }
 
 .lb2 .x {
@@ -3651,7 +3655,7 @@ footer :focus-visible,
     position: relative;
     z-index: 1;
     aspect-ratio: 5/5.6;
-    border-radius: 160px 160px 20px 20px;
+    border-radius: 0;
     overflow: hidden;
     box-shadow: 16px 16px 0 var(--acc);
     background: radial-gradient(ellipse at 65% 25%, #DFD0B8, #BAA58A 55%, #7D816B)
@@ -3882,7 +3886,7 @@ footer :focus-visible,
 
 .rf-finished {
     aspect-ratio: 1.5/1;
-    border-radius: 24px;
+    border-radius: 0;
     background: #34473F;
     position: relative;
     min-width: 0;

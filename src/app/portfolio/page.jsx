@@ -202,6 +202,7 @@ export function Portfolio() {
             <form
               id="f"
               className="rvl in"
+              suppressHydrationWarning
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!phoneVal.trim()) {
@@ -215,7 +216,7 @@ export function Portfolio() {
                 <div id="fb2" style={{ display: 'grid', gap: '16px' }}>
                   <div>
                     <label htmlFor="s">Project type</label>
-                    <select id="s">
+                    <select id="s" suppressHydrationWarning>
                       {PORTFOLIO_PROJECTS.map((p, i) => (
                         <option key={i}>{p.title}</option>
                       ))}
@@ -225,28 +226,29 @@ export function Portfolio() {
                   <div className="f2">
                     <div>
                       <label htmlFor="n">Name</label>
-                      <input id="n" placeholder="Your name" autoComplete="name" />
+                      <input id="n" placeholder="Your name" autoComplete="name" suppressHydrationWarning />
                     </div>
                     <div>
                       <label htmlFor="p">Phone</label>
                       <input
                         id="p"
                         type="tel"
-                        placeholder="07…"
+                        placeholder="e.g. 07700 900123"
                         autoComplete="tel"
                         value={phoneVal}
                         onChange={(e) => setPhoneVal(e.target.value)}
+                        suppressHydrationWarning
                       />
                     </div>
                   </div>
                   <div className="f2">
                     <div>
                       <label htmlFor="a">Postcode</label>
-                      <input id="a" placeholder="e.g. TW9 2QA" autoComplete="postal-code" />
+                      <input id="a" placeholder="e.g. TW9 2QA" autoComplete="postal-code" suppressHydrationWarning />
                     </div>
                     <div>
                       <label htmlFor="bd">Budget</label>
-                      <select id="bd" defaultValue="">
+                      <select id="bd" defaultValue="" suppressHydrationWarning>
                         <option value="">Select a range</option>
                         <option>Under £500</option>
                         <option>£500 – £1,000</option>
@@ -257,7 +259,7 @@ export function Portfolio() {
                       </select>
                     </div>
                   </div>
-                  <button className="btn p" type="submit" style={{ justifyContent: 'center' }}>
+                  <button className="btn p" type="submit" style={{ justifyContent: 'center' }} suppressHydrationWarning>
                     Get a free quote{' '}
                     <svg className="i">
                       <use href="#ar" />

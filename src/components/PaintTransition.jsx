@@ -1,6 +1,7 @@
 'use client';
 import React, { createContext, useContext, useEffect, useRef } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
+import { getStylesheetForPath } from './PageStyleManager';
 
 export const PaintTransitionContext = createContext({
   startPaintTransition: () => {}
@@ -12,8 +13,18 @@ const COLOR = '#FFC62E';
 // Sweep duration: ~1400ms (calm, satisfying speed that thoroughly paints the full screen)
 const SWEEP_DUR = 1400;
 const REVEAL_DUR = 260;
+const CSS_WAIT_TIMEOUT = 2500;
 
-export function PaintTransition({ children }) {
+function normalizeRoute(p) {
+  return (
+    (p || '/')
+      .replace(/\/index\.html$/, '/')
+      .replace(/\.html$/, '')
+      .replace(/\/$/, '') || '/'
+  );
+}
+
+export function PaintTransition({ children, onNavigate }) {
   const router = useRouter();
   const pathname = usePathname() || '/';
 
@@ -28,6 +39,11 @@ export function PaintTransition({ children }) {
     curLocationRef.current = pathname;
   }, [pathname]);
 
+  const onNavigateRef = useRef(onNavigate);
+  useEffect(() => {
+    onNavigateRef.current = onNavigate;
+  }, [onNavigate]);
+
   const runTransition = (targetDestination) => {
     if (isTransitioningRef.current || !canvasRef.current || !rollerRef.current) return;
 
@@ -39,6 +55,20 @@ export function PaintTransition({ children }) {
     }
 
     isTransitioningRef.current = true;
+    try {
+      router.prefetch?.(targetDestination);
+    } catch {
+      // Ignore prefetch errors on dynamic or malformed routes
+    }
+
+    let targetPathname = '/';
+    try {
+      targetPathname = new URL(targetDestination, window.location.origin).pathname;
+    } catch {
+      targetPathname = String(targetDestination || '/').split('?')[0].split('#')[0] || '/';
+    }
+    const targetNorm = normalizeRoute(targetPathname);
+    const expectedCss = getStylesheetForPath(targetNorm);
     const canvas = canvasRef.current;
     const roller = rollerRef.current;
     const ctx = canvas.getContext('2d');
@@ -132,6 +162,8 @@ export function PaintTransition({ children }) {
     let py = path[0][1];
     let lastTime = null;
     let swapped = false;
+    let swapStart = null;
+    let settledAt = null;
     let revealStart = null;
 
     stamp(px, py);
@@ -179,14 +211,34 @@ export function PaintTransition({ children }) {
         ctx.fillStyle = COLOR;
         ctx.fillRect(0, 0, W, H);
         swapped = true;
-        revealStart = now;
+        swapStart = now;
 
-        // Perform instant route switch under paint cover
+        // Perform route switch under opaque paint cover
         router.push(targetDestination);
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 
         rafIdRef.current = requestAnimationFrame(frame);
         return;
+      }
+
+      // Keep opaque cover up until Next.js commits target route and its CSS finishes loading
+      if (revealStart === null) {
+        const routeCommitted = normalizeRoute(curLocationRef.current) === targetNorm;
+        const cssApplied = !expectedCss || document.documentElement.dataset.readyPageCss === expectedCss;
+        const timedOut = now - swapStart >= CSS_WAIT_TIMEOUT;
+
+        if ((routeCommitted && cssApplied) || timedOut) {
+          if (settledAt === null && !timedOut) {
+            settledAt = now;
+            // Wait one painted frame under cover so the styled page settles cleanly
+            rafIdRef.current = requestAnimationFrame(frame);
+            return;
+          }
+          revealStart = now;
+        } else {
+          rafIdRef.current = requestAnimationFrame(frame);
+          return;
+        }
       }
 
       // Phase 2: Smooth snappy reveal of newly loaded page
@@ -253,25 +305,21 @@ export function PaintTransition({ children }) {
       // External links
       if (url.origin !== window.location.origin) return;
 
-      const normalize = (p) =>
-        p
-          .replace(/\/index\.html$/, '/')
-          .replace(/\.html$/, '')
-          .replace(/\/$/, '') || '/';
-
-      const curNorm = normalize(curLocationRef.current);
-      const targetNorm = normalize(url.pathname);
+      const curNorm = normalizeRoute(curLocationRef.current);
+      const targetNorm = normalizeRoute(url.pathname);
 
       // If clicking same route
       if (curNorm === targetNorm) {
+        onNavigateRef.current?.();
         if (url.hash) return;
         e.preventDefault();
         return;
       }
 
-      // Target is a different page -> Start paint transition!
+      // Target is a different page -> Close mobile menu & start paint transition!
       e.preventDefault();
       e.stopPropagation();
+      onNavigateRef.current?.();
 
       const destination = url.pathname + url.search + url.hash;
       runTransition(destination);

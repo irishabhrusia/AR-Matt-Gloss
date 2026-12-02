@@ -4,11 +4,18 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import BrandLogo from './BrandLogo';
 
-export function Header({ menuOpen, setMenuOpen }) {
+export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown, onResetDropdown }) {
   const pathname = usePathname() || '/';
   const path = pathname;
 
   const [phone, setPhone] = useState('07309 092376');
+
+  const handleDropdownSelect = () => {
+    if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    onCloseDropdown?.();
+  };
 
   useEffect(() => {
     fetch('/api/settings')
@@ -65,8 +72,11 @@ export function Header({ menuOpen, setMenuOpen }) {
         </Link>
         <nav>
           <Link className={isHome ? 'on' : ''} href="/" onClick={handleHomeClick}>Home</Link>
-          <div className="dd">
-            <Link className={isServices ? 'on' : ''} href="/services">
+          <div
+            className={`dd ${dropdownClosed ? 'dd-closed' : ''}`}
+            onMouseLeave={() => onResetDropdown?.()}
+          >
+            <Link className={isServices ? 'on' : ''} href="/services" onClick={handleDropdownSelect}>
               Services <span className="dd-chevron" aria-hidden="true">▾</span>
             </Link>
             <div className="ddm">
@@ -74,36 +84,42 @@ export function Header({ menuOpen, setMenuOpen }) {
                 <Link
                   className={path.includes('interior-painting') ? 'cur' : ''}
                   href="/services/interior-painting"
+                  onClick={handleDropdownSelect}
                 >
                   Interior Painting<span>→</span>
                 </Link>
                 <Link
                   className={path.includes('exterior-painting') ? 'cur' : ''}
                   href="/services/exterior-painting"
+                  onClick={handleDropdownSelect}
                 >
                   Exterior Painting<span>→</span>
                 </Link>
                 <Link
                   className={path.includes('limewash-specialist') ? 'cur' : ''}
                   href="/services/limewash-specialist"
+                  onClick={handleDropdownSelect}
                 >
                   Limewash Specialist<span>→</span>
                 </Link>
                 <Link
                   className={path.includes('decorative-finishes') ? 'cur' : ''}
                   href="/services/decorative-finishes"
+                  onClick={handleDropdownSelect}
                 >
                   Decorative Finishes<span>→</span>
                 </Link>
                 <Link
                   className={path.includes('cabinet-refinishing') || path.includes('spray-refinishing') ? 'cur' : ''}
                   href="/services/cabinet-refinishing"
+                  onClick={handleDropdownSelect}
                 >
                   Spray Refinishing<span>→</span>
                 </Link>
                 <Link
                   className={path.includes('commercial-painting') ? 'cur' : ''}
                   href="/services/commercial-painting"
+                  onClick={handleDropdownSelect}
                 >
                   Commercial Painting<span>→</span>
                 </Link>

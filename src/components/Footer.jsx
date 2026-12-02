@@ -72,6 +72,7 @@ export function Footer() {
           source: 'Footer Quick Quote',
         }),
       });
+      
       const json = await res.json();
       if (json.success) {
         setQuickState('sent');
@@ -103,12 +104,13 @@ export function Footer() {
             <label className="site-footer-field-label" htmlFor="footer-email">
               Your email for a quote
             </label>
-            <form className="site-footer-form" onSubmit={handleQuickSubmit} noValidate>
+            <form className="site-footer-form" onSubmit={handleQuickSubmit} noValidate suppressHydrationWarning>
               <input
                 id="footer-email"
                 type="email"
                 placeholder="you@email.com"
                 autoComplete="email"
+                suppressHydrationWarning
                 value={quickEmail}
                 onChange={(e) => {
                   setQuickEmail(e.target.value);
@@ -122,6 +124,7 @@ export function Footer() {
                 type="submit"
                 className="site-footer-submit"
                 disabled={quickState === 'submitting'}
+                suppressHydrationWarning
               >
                 {quickState === 'submitting' ? 'Sending…' : 'Get quote ↗'}
               </button>

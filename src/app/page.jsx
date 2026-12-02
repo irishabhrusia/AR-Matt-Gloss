@@ -1,4 +1,4 @@
-'use client';
+'use client'; // vishnu singh tomar
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import { usePageStyle } from '@/hooks/usePageStyle';
@@ -170,7 +170,7 @@ const DEFAULT_HOME_REVIEWS = [
 ];
 
 export function Home() {
-  usePageStyle('/assets/css/home.css?v=2');
+  usePageStyle('/assets/css/home.css');
   useReveal();
 
   // Color picker state & canvas
@@ -1136,7 +1136,7 @@ export function Home() {
                       <input
                         id="p"
                         type="tel"
-                        placeholder="07…"
+                        placeholder="e.g. 07700 900123"
                         autoComplete="tel"
                         value={phoneVal}
                         onChange={(e) => setPhoneVal(e.target.value)}

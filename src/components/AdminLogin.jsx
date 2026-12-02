@@ -189,7 +189,7 @@ export default function AdminLogin({ onLoginSuccess }) {
         )}
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
+        <form onSubmit={handleSubmit} suppressHydrationWarning style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div>
             <label
               style={{
@@ -211,6 +211,7 @@ export default function AdminLogin({ onLoginSuccess }) {
               onChange={(e) => setUsername(e.target.value)}
               placeholder="admin"
               className="login-input"
+              suppressHydrationWarning
               style={{
                 width: '100%',
                 padding: '12px 14px',
@@ -263,6 +264,7 @@ export default function AdminLogin({ onLoginSuccess }) {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 className="login-input"
+                suppressHydrationWarning
                 style={{
                   width: '100%',
                   padding: '12px 14px',
@@ -282,6 +284,7 @@ export default function AdminLogin({ onLoginSuccess }) {
           <button
             type="submit"
             disabled={loading}
+            suppressHydrationWarning
             style={{
               marginTop: '8px',
               width: '100%',

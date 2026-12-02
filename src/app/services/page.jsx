@@ -88,9 +88,16 @@ export function Services() {
           </div>
           <div className="eb">What we do</div>
           <h1>Our <span>Services</span></h1>
-          <p className="lead">
-            Professional painting and decorating for homes and businesses across Greater London and Surrey. Choose a service to see exactly what’s included.
-          </p>
+          <div className="hh">
+            <p className="lead">
+              Professional painting and decorating for homes and businesses across Greater London and Surrey. Choose a service to see exactly what’s included.
+            </p>
+            <div className="hs stats rvl">
+              <div><b data-n={servicesList.length}>0</b><span>Services offered</span></div>
+              <div><b data-n={BRANDS.length}>0</b><span>Trusted brands</span></div>
+              <div><b data-n="28">0</b><span>Years of experience</span></div>
+            </div>
+          </div>
           <div className="jump" id="jump">
             {servicesList.map((s, i) => (
               <a key={s.slug} href={`#s${i}`}>{s.title}</a>

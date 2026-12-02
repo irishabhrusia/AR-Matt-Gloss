@@ -8,12 +8,29 @@ export function MobileMenu({ isOpen, onClose }) {
   const path = pathname;
   const [servicesOpen, setServicesOpen] = useState(false);
 
+  const isHome = path === '/' || path === '/index.html';
+  const isServices = path.startsWith('/services') && !path.includes('limewash-specialist');
+  const isLimewash = path.includes('limewash-specialist');
+  const isPortfolio = path === '/portfolio' || path === '/portfolio.html';
+  const isTestimonials = path === '/testimonials' || path === '/testimonials.html';
+  const isContact = path === '/contact' || path === '/contact.html';
+
   // Auto-expand services if the user is currently on a service page
   useEffect(() => {
     if (path.startsWith('/services')) {
       setServicesOpen(true);
     }
   }, [path]);
+
+  // Close mobile menu on Escape
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   // Lock body scroll when mobile menu is open
   useEffect(() => {
@@ -46,7 +63,19 @@ export function MobileMenu({ isOpen, onClose }) {
     >
       {/* Top Header inside Menu */}
       <div className="mobile-menu-top">
-        <span className="mobile-menu-brand">AR Matt &amp; Gloss</span>
+        <Link href="/" className="mobile-menu-brand-wrap" onClick={onClose}>
+          <img
+            src="/assets/images/header-logo.jpg"
+            alt="AR Matt & Gloss Decorators"
+            className="mobile-menu-logo-img"
+            style={{ mixBlendMode: 'multiply' }}
+            onError={(e) => {
+              e.target.onerror = null;
+              e.target.src = '/assets/graphics/brand-fallback.svg';
+            }}
+          />
+          <span className="mobile-menu-brand">AR Matt &amp; Gloss</span>
+        </Link>
         <button
           type="button"
           className="mobile-menu-close"
@@ -57,14 +86,14 @@ export function MobileMenu({ isOpen, onClose }) {
         </button>
       </div>
 
-      <Link className="mobile-menu-link" href="/" onClick={onClose}>
+      <Link className={`mobile-menu-link ${isHome ? 'active' : ''}`} href="/" onClick={onClose}>
         Home
       </Link>
 
       {/* Services with Collapse / Expand Accordion */}
       <div className="mobile-services-accordion">
         <div className="mobile-services-header">
-          <Link className="mobile-menu-link" href="/services" onClick={onClose}>
+          <Link className={`mobile-menu-link ${isServices ? 'active' : ''}`} href="/services" onClick={onClose}>
             Services
           </Link>
           <button
@@ -133,22 +162,22 @@ export function MobileMenu({ isOpen, onClose }) {
         </div>
       </div>
 
-      <Link className="mobile-menu-link" href="/portfolio" onClick={onClose}>
+      <Link className={`mobile-menu-link ${isPortfolio ? 'active' : ''}`} href="/portfolio" onClick={onClose}>
         Portfolio
       </Link>
-      <Link className="mobile-menu-link" href="/services/limewash-specialist" onClick={onClose}>
+      <Link className={`mobile-menu-link ${isLimewash ? 'active' : ''}`} href="/services/limewash-specialist" onClick={onClose}>
         Limewash Specialist
       </Link>
-      <Link className="mobile-menu-link" href="/testimonials" onClick={onClose}>
+      <Link className={`mobile-menu-link ${isTestimonials ? 'active' : ''}`} href="/testimonials" onClick={onClose}>
         Testimonials
       </Link>
-      <Link className="mobile-menu-link" href="/contact" onClick={onClose}>
+      <Link className={`mobile-menu-link ${isContact ? 'active' : ''}`} href="/contact" onClick={onClose}>
         Contact
       </Link>
 
       {/* Quick Call & Quote at bottom of menu */}
       <div className="mobile-menu-cta">
-        <a className="mobile-tel-link" href="tel:07309092376">
+        <a className="mobile-tel-link" href="tel:07309092376" onClick={onClose}>
           <svg className="i" style={{ width: '1.2em', height: '1.2em' }}>
             <use href="#ph" />
           </svg>

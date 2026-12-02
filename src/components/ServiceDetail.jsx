@@ -6,6 +6,131 @@ import { usePageStyle } from '@/hooks/usePageStyle';
 import { useReveal } from '@/hooks/useReveal';
 import { SERVICES, BRANDS } from '@/data/servicesData';
 
+const SPACE_DESCRIPTIONS = {
+  'Living Room': 'Careful masking, silky matt finishes, and sharp cut lines around trims.',
+  Bedroom: 'Restful, even colour and low-VOC finishes crafted for calm everyday living.',
+  Kitchen: 'Durable, scrubbable paintwork and crisp finishes built for busy kitchens.',
+  'Interior Hallway': 'Hard-wearing finishes that brighten high-traffic entrances and corridors.',
+  'Staircases and Landings': 'Precision cutting-in across spindles, banisters, and tall stairwell walls.',
+  'Exterior House Painting': 'Deep preparation and durable exterior weather-proofing across masonry and trim.',
+  'Front Door Painting': 'Weather-tight satin and gloss finishes for a crisp, welcoming entrance.',
+  'Metal Driveway Gates': 'Rust treatment, metal priming, and hard-wearing protective exterior topcoats.',
+  'Exterior Staircases': 'Thorough surface prep with slip-safe, weather-resistant masonry and ironwork.',
+  'Roof Fascia': 'High-adhesion trim systems built to withstand wind, sun, and rain.',
+  'Roof Soffits': 'Complete overhead preparation for bright, clean, flaking-free soffits.',
+  'Roof Painting': 'Specialist protective coatings for lasting durability and curb appeal.',
+  'Colour stripes feature wall': 'Clean bespoke colour blocking measured and masked to razor sharpness.',
+  'Geometric pattern wall': 'Tailored angular wall design finished with crisp lines and balanced tones.',
+  'Clean lines interior': 'Bespoke linear detailing bringing quiet rhythm and architectural focus.',
+  'Full interior transformation': 'Complete room palette renewal uniting walls, woodwork, and natural light.',
+};
+
+function getProjectSubtitle(serviceTitle, groupTitle) {
+  return (
+    SPACE_DESCRIPTIONS[groupTitle] ||
+    `Careful surface preparation and specialist ${serviceTitle.toLowerCase()} craftsmanship.`
+  );
+}
+
+function BeforeAfterFrame({ beforeItem, afterItem, title, onEnlarge }) {
+  const [pos, setPos] = useState(42);
+  const draggingRef = useRef(false);
+
+  const updatePosFromEvent = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    setPos(Math.max(4, Math.min(96, pct)));
+  };
+
+  return (
+    <div
+      className="work-compare"
+      role="slider"
+      tabIndex={0}
+      aria-label={`${title} before and after comparison slider`}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={Math.round(pos)}
+      onPointerDown={(e) => {
+        if (e.target.closest('.work-compare-enlarge')) return;
+        draggingRef.current = true;
+        e.currentTarget.setPointerCapture?.(e.pointerId);
+        updatePosFromEvent(e);
+      }}
+      onPointerMove={(e) => {
+        if (!draggingRef.current) return;
+        updatePosFromEvent(e);
+      }}
+      onPointerUp={(e) => {
+        draggingRef.current = false;
+        e.currentTarget.releasePointerCapture?.(e.pointerId);
+      }}
+      onPointerCancel={() => {
+        draggingRef.current = false;
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          setPos((prev) => Math.max(4, prev - 6));
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          setPos((prev) => Math.min(96, prev + 6));
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          setPos(4);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          setPos(96);
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          onEnlarge();
+        }
+      }}
+    >
+      <img
+        src={beforeItem.url}
+        alt={`${title} before decorating`}
+        className="work-compare-img"
+        loading="lazy"
+        draggable={false}
+      />
+      <img
+        src={afterItem.url}
+        alt={`${title} after decorating`}
+        className="work-compare-img work-compare-after"
+        style={{ clipPath: `inset(0 0 0 ${pos}%)` }}
+        loading="lazy"
+        draggable={false}
+      />
+
+      <span className="work-badge work-badge-before" style={{ opacity: pos < 12 ? 0 : 1 }}>
+        Before
+      </span>
+      <span className="work-badge work-badge-after" style={{ opacity: pos > 88 ? 0 : 1 }}>
+        After
+      </span>
+
+      <div className="work-compare-line" style={{ left: `${pos}%` }} aria-hidden="true">
+        <span className="work-compare-handle">↔</span>
+      </div>
+
+      <button
+        type="button"
+        className="work-compare-enlarge"
+        aria-label={`View ${title} full size`}
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          onEnlarge();
+        }}
+      >
+        ⤢ Full size
+      </button>
+    </div>
+  );
+}
+
 export function ServiceDetail({ slug: propSlug }) {
   const params = useParams();
   const serviceSlug = propSlug || params?.slug || params?.serviceSlug;
@@ -16,11 +141,6 @@ export function ServiceDetail({ slug: propSlug }) {
   usePageStyle(`/assets/css/${svc.slug}.css`);
   useReveal([svc.slug]);
 
-  // Hero carousel state
-  const [heroIdx, setHeroIdx] = useState(0);
-  const [userStopped, setUserStopped] = useState(false);
-  const timerRef = useRef(null);
-
   // Gallery filter & lightbox state
   const [activeWorkCat, setActiveWorkCat] = useState('All spaces');
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -29,37 +149,28 @@ export function ServiceDetail({ slug: propSlug }) {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [phoneVal, setPhoneVal] = useState('');
 
-  // Hero carousel auto-play
   useEffect(() => {
-    setHeroIdx(0);
-    setUserStopped(false);
     setActiveWorkCat('All spaces');
   }, [svc.slug]);
 
-  useEffect(() => {
-    clearTimeout(timerRef.current);
-    const RM = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
-    if (!userStopped && !RM) {
-      timerRef.current = setTimeout(() => {
-        setHeroIdx((prev) => (prev + 1) % svc.photos.length);
-      }, 4200);
+  // Gallery categories & grouped Before/After project showcases
+  const projectGroups = [];
+  const groupMap = new Map();
+  svc.photos.forEach((photo, index) => {
+    const label = photo[1] || 'Project';
+    let group = groupMap.get(label);
+    if (!group) {
+      group = { title: label, items: [] };
+      groupMap.set(label, group);
+      projectGroups.push(group);
     }
-    return () => clearTimeout(timerRef.current);
-  }, [heroIdx, userStopped, svc.photos.length]);
+    group.items.push({ url: photo[0], label, index });
+  });
 
-  const stepHero = (delta) => {
-    setUserStopped(true);
-    setHeroIdx((prev) => (prev + delta + svc.photos.length) % svc.photos.length);
-  };
-
-  const curHeroPhoto = svc.photos[heroIdx] || svc.photos[0];
-
-  // Gallery categories
-  const workCats = ['All spaces', ...Array.from(new Set(svc.photos.map((p) => p[1])))];
-
-  const filteredPhotos = svc.photos
-    .map((photo, index) => ({ photo, index }))
-    .filter((x) => activeWorkCat === 'All spaces' || x.photo[1] === activeWorkCat);
+  const workCats = ['All spaces', ...projectGroups.map((g) => g.title)];
+  const filteredGroups = projectGroups.filter(
+    (g) => activeWorkCat === 'All spaces' || g.title === activeWorkCat
+  );
 
   // Keyboard navigation for lightbox
   useEffect(() => {
@@ -79,101 +190,37 @@ export function ServiceDetail({ slug: propSlug }) {
 
   // Related other services
   const otherServices = SERVICES.filter((s) => s.slug !== svc.slug).slice(0, 3);
-  const isCenteredHero = svc.slug === 'interior-painting';
+  const titleParts = (svc.title || '').trim().split(/\s+/);
+  const lastTitleWord = titleParts.length > 1 ? titleParts.pop() : '';
+  const leadingTitleWords = titleParts.join(' ');
 
   return (
     <main className="service-detail-page">
-      {isCenteredHero ? (
-        <div className="hero hero-editorial">
-          <div className="w">
-            <div className="hero-editorial-inner">
-              <h1>
-                Rooms that feel
-                <br />
-                <em>brand new.</em>
-              </h1>
-              <p className="lead">{svc.desc}</p>
-              <div className="cta">
-                <a className="btn p" href="#contact">
-                  Get a free quote{' '}
-                  <svg className="i">
-                    <use href="#ar" />
-                  </svg>
-                </a>
-                <a className="btn o" href="tel:07309092376">Call 07309 092376</a>
-              </div>
+      <div className="hero">
+        <div className="w">
+          <div className="crumb">
+            <Link href="/">Home</Link>/<Link href="/services">Services</Link>/<b>{svc.title}</b>
+          </div>
+          <div className="eb">Specialist {svc.title.toLowerCase()}</div>
+          <h1>
+            {leadingTitleWords}
+            {lastTitleWord ? (
+              <>
+                {' '}
+                <em>{lastTitleWord}</em>
+              </>
+            ) : null}
+          </h1>
+          <div className="hh">
+            <p className="lead">{svc.desc}</p>
+            <div className="hs stats rvl">
+              <div><b data-n={svc.included.length}>0</b><span>Key inclusions</span></div>
+              <div><b data-n={svc.photos.length}>0</b><span>Real photos</span></div>
+              <div><b data-n="28">0</b><span>Years of experience</span></div>
             </div>
           </div>
         </div>
-      ) : (
-        <div className="hero">
-          <div className="w">
-            <div>
-              <div className="crumb">
-                <Link href="/">Home</Link>/<Link href="/services">Services</Link>/<b>{svc.title}</b>
-              </div>
-              <div className="eb">Specialist {svc.title.toLowerCase()}</div>
-              <h1>Rooms that feel <em>brand new.</em></h1>
-              <p className="lead">{svc.desc}</p>
-              <div className="cta">
-                <a className="btn p" href="#contact">
-                  Get a free quote{' '}
-                  <svg className="i">
-                    <use href="#ar" />
-                  </svg>
-                </a>
-                <a className="btn o" href="tel:07309092376">Call 07309 092376</a>
-              </div>
-              <div className="pills">
-                <span>
-                  <svg className="i"><use href="#ck" /></svg>
-                  Fully insured
-                </span>
-                <span>
-                  <svg className="i"><use href="#ck" /></svg>
-                  Free colour advice
-                </span>
-                <span>
-                  <svg className="i"><use href="#ck" /></svg>
-                  Clean &amp; tidy
-                </span>
-              </div>
-            </div>
-
-            <div className="vw">
-              <div
-                className="vst"
-                id="vst"
-                tabIndex={0}
-                role="button"
-                aria-label="Open photo full size"
-                style={{ '--u': `url('${curHeroPhoto[0]}')`, cursor: 'pointer' }}
-                onClick={() => setLightboxIdx(heroIdx)}
-              >
-                <span className="vcap" id="vcap">{curHeroPhoto[1]}</span>
-                <img id="vimg" src={curHeroPhoto[0]} alt={`${curHeroPhoto[1]} project photo`} />
-                <span className="vzm">⤢ Full size</span>
-              </div>
-              <div className="vcl">
-                <button id="vp" aria-label="Previous photo" onClick={() => stepHero(-1)}>←</button>
-                <div className="vd" id="vd">
-                  {svc.photos.map((_, k) => (
-                    <i
-                      key={k}
-                      className={k === heroIdx ? 'on' : ''}
-                      onClick={() => {
-                        setUserStopped(true);
-                        setHeroIdx(k);
-                      }}
-                    ></i>
-                  ))}
-                </div>
-                <button id="vn" aria-label="Next photo" onClick={() => stepHero(1)}>→</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      </div>
 
       <div className="mq">
         <div className="tr" id="tr">
@@ -212,7 +259,7 @@ export function ServiceDetail({ slug: propSlug }) {
               <h2 id="work-heading">The difference<br /><em>is in the details.</em></h2>
             </div>
             <div className="work-summary">
-              <p>Real spaces, real transformations. Explore our portfolio of finished projects, from the first coat to the final detail.</p>
+              <p>Real spaces, real transformations. Slide between before and after results, or enlarge any project photo.</p>
               <Link className="work-all" href="/portfolio">Explore our full portfolio <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
@@ -231,29 +278,75 @@ export function ServiceDetail({ slug: propSlug }) {
                 </button>
               ))}
             </div>
-            <span className="work-tip">Select an image for the full view <span aria-hidden="true">↗</span></span>
+            <span className="work-tip">Drag ↔ handle to compare before &amp; after</span>
           </div>
 
-          <div className="work-grid rvl" id="gal" aria-live="polite">
-            {filteredPhotos.map((x) => (
-              <figure
-                key={x.index}
-                className="pc work-card"
-                tabIndex={0}
-                role="button"
-                aria-label={`View ${x.photo[1]} project photo in full size`}
-                onClick={() => setLightboxIdx(x.index)}
-              >
-                <div className="work-photo">
-                  <img src={x.photo[0]} alt={`${x.photo[1]} decorating project`} loading="lazy" />
-                  <span className="work-open" aria-hidden="true">↗</span>
-                </div>
-                <figcaption>
-                  <span>{x.photo[1]}</span>
-                  <small>Full view <span aria-hidden="true">↗</span></small>
-                </figcaption>
-              </figure>
-            ))}
+          <div className="work-cases" id="gal" aria-live="polite">
+            {filteredGroups.map((group, visIdx) => {
+              const isPair = group.items.length >= 2;
+              const primaryItem = group.items[1] || group.items[0];
+              return (
+                <article
+                  key={group.title}
+                  className={`work-case ${visIdx % 2 === 1 ? 'is-reversed' : ''}`}
+                >
+                  <div className="work-case-copy">
+                    <div>
+                      <h3>{group.title}</h3>
+                      <p className="work-case-desc">{getProjectSubtitle(svc.title, group.title)}</p>
+                    </div>
+                    <div className="work-case-actions">
+                      <span className="work-case-count">
+                        {group.items.length} {group.items.length === 1 ? 'photo' : 'photos'}
+                        {isPair ? ' · Before & After' : ''}
+                      </span>
+                      <button
+                        type="button"
+                        className="btn p work-case-btn"
+                        onClick={() => setLightboxIdx(primaryItem.index)}
+                      >
+                        View Full Size{' '}
+                        <svg className="i">
+                          <use href="#ar" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="work-case-media">
+                    {isPair ? (
+                      <BeforeAfterFrame
+                        beforeItem={group.items[0]}
+                        afterItem={group.items[1]}
+                        title={group.title}
+                        onEnlarge={() => setLightboxIdx(group.items[1].index)}
+                      />
+                    ) : (
+                      <figure
+                        className="work-single-frame"
+                        tabIndex={0}
+                        role="button"
+                        aria-label={`View ${group.title} photo in full size`}
+                        onClick={() => setLightboxIdx(group.items[0].index)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            setLightboxIdx(group.items[0].index);
+                          }
+                        }}
+                      >
+                        <img
+                          src={group.items[0].url}
+                          alt={`${group.title} decorating project`}
+                          loading="lazy"
+                        />
+                        <span className="work-compare-enlarge" aria-hidden="true">⤢ Full size</span>
+                      </figure>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
           <div className="work-foot rvl">
@@ -384,6 +477,7 @@ export function ServiceDetail({ slug: propSlug }) {
             <form
               id="f"
               className="rvl"
+              suppressHydrationWarning
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!phoneVal.trim()) {
@@ -416,7 +510,7 @@ export function ServiceDetail({ slug: propSlug }) {
                 <div id="fb" style={{ display: 'grid', gap: '16px' }}>
                   <div>
                     <label htmlFor="s">Service</label>
-                    <select id="s" defaultValue={svc.title}>
+                    <select id="s" defaultValue={svc.title} suppressHydrationWarning>
                       {SERVICES.map((s) => (
                         <option key={s.slug}>{s.title}</option>
                       ))}
@@ -426,28 +520,29 @@ export function ServiceDetail({ slug: propSlug }) {
                   <div className="f2c">
                     <div>
                       <label htmlFor="n">Name</label>
-                      <input id="n" placeholder="Your name" autoComplete="name" />
+                      <input id="n" placeholder="Your name" autoComplete="name" suppressHydrationWarning />
                     </div>
                     <div>
                       <label htmlFor="p">Phone</label>
                       <input
                         id="p"
                         type="tel"
-                        placeholder="07…"
+                        placeholder="e.g. 07700 900123"
                         autoComplete="tel"
                         value={phoneVal}
                         onChange={(e) => setPhoneVal(e.target.value)}
+                        suppressHydrationWarning
                       />
                     </div>
                   </div>
                   <div className="f2c">
                     <div>
                       <label htmlFor="a">Postcode</label>
-                      <input id="a" placeholder="e.g. TW9 2QA" autoComplete="postal-code" />
+                      <input id="a" placeholder="e.g. TW9 2QA" autoComplete="postal-code" suppressHydrationWarning />
                     </div>
                     <div>
                       <label htmlFor="bd">Budget</label>
-                      <select id="bd" defaultValue="">
+                      <select id="bd" defaultValue="" suppressHydrationWarning>
                         <option value="">Select a range</option>
                         <option>Under £500</option>
                         <option>£500 – £1,000</option>
@@ -458,7 +553,7 @@ export function ServiceDetail({ slug: propSlug }) {
                       </select>
                     </div>
                   </div>
-                  <button className="btn p" type="submit" style={{ justifyContent: 'center' }}>
+                  <button className="btn p" type="submit" style={{ justifyContent: 'center' }} suppressHydrationWarning>
                     Get my free quote{' '}
                     <svg className="i">
                       <use href="#ar" />
