@@ -309,14 +309,34 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
       <figure
         key={`${prefix}-${rev.id || rev.n || idx}-${idx}`}
         className="testimonials-marquee-card"
-        style={{ background: bg }}
+        style={{
+          background: bg,
+          width: '340px',
+          minWidth: '340px',
+          maxWidth: '340px',
+          flex: '0 0 340px',
+          minHeight: '310px',
+          height: 'auto',
+          padding: '24px 22px 20px',
+          border: '1px solid rgba(0, 0, 0, 0.08)',
+          borderRadius: '20px',
+          gap: '14px',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          boxSizing: 'border-box',
+          boxShadow: '0 1px 0 rgba(0, 0, 0, .05), 0 8px 18px -12px rgba(0, 0, 0, .18)',
+        }}
         aria-hidden={isDuplicate ? 'true' : undefined}
       >
         <div className="ts">★★★★★</div>
-        <blockquote>“{rev.q}”</blockquote>
-        <figcaption>
+        <blockquote style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.55, color: '#374151' }}>“{rev.q}”</blockquote>
+        <figcaption style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: 'auto' }}>
           <span className="av">{(rev.n || 'C').split(' ').map((x) => x[0]).join('')}</span>
-          <span><b>{rev.n}</b><small>{rev.l}</small></span>
+          <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.3 }}>
+            <b>{rev.n}</b>
+            <small>{rev.l}</small>
+          </span>
         </figcaption>
       </figure>
     );
@@ -326,6 +346,7 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
     <div
       ref={wrapRef}
       className={`testimonials-marquee-wrap ${isGrabbing ? 'is-dragging' : ''}`}
+      style={{ width: '100%', overflow: 'hidden', position: 'relative' }}
       aria-label="What our clients say interactive marquee"
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
@@ -335,7 +356,11 @@ const TestimonialsMarquee = forwardRef(function TestimonialsMarquee({ reviews = 
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <div ref={trackRef} className="testimonials-marquee-track">
+      <div
+        ref={trackRef}
+        className="testimonials-marquee-track"
+        style={{ display: 'flex', width: 'max-content', gap: '18px', alignItems: 'stretch' }}
+      >
         {/* Set 1: Pre-buffer for dragging backwards */}
         {cards.map((rev, i) => renderCard(rev, i, 'pre', true))}
 
