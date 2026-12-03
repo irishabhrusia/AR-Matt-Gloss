@@ -23,7 +23,7 @@ const HOME_SERVICE_CARDS = [
   {
     slug: 'interior-painting',
     title: 'Interior Painting',
-    popular: true,
+    popular: true,  
     bg: '#FFFFFF',
     iconColor: '#B45309',
     desc: 'Transform your indoor spaces with our expert interior painting services. We handle everything from single rooms to entire homes with precision and care.',
