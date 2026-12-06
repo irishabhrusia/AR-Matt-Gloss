@@ -44,8 +44,9 @@ export async function POST(request) {
       { status: 401 }
     );
   } catch (err) {
+    console.error('API POST /api/auth/login error:', err);
     return NextResponse.json(
-      { success: false, error: 'Server authentication error' },
+      { success: false, error: err?.message || 'Server authentication error' },
       { status: 500 }
     );
   }

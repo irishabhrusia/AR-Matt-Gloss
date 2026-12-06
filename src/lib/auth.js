@@ -53,15 +53,19 @@ export async function resolveAdminCredentials() {
     console.error('Error loading AdminConfig from MongoDB:', err.message);
   }
 
-  const stored = getStoredAdminConfig();
-  if (stored && stored.username && stored.passwordHash) {
-    return {
-      username: stored.username,
-      passwordHash: stored.passwordHash,
-      isCustom: true,
-      source: 'local',
-      updatedAt: stored.updatedAt || null,
-    };
+  try {
+    const stored = getStoredAdminConfig();
+    if (stored && stored.username && stored.passwordHash) {
+      return {
+        username: stored.username,
+        passwordHash: stored.passwordHash,
+        isCustom: true,
+        source: 'local',
+        updatedAt: stored.updatedAt || null,
+      };
+    }
+  } catch (err) {
+    console.error('Error loading stored AdminConfig:', err.message);
   }
 
   const fallback = getAdminCredentials();

@@ -1,3 +1,4 @@
+import dns from 'dns';
 import mongoose from 'mongoose';
 
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -21,6 +22,10 @@ export async function connectToDatabase() {
     const opts = {
       bufferCommands: false,
     };
+
+    try {
+      dns.setServers(['8.8.8.8', '1.1.1.1']);
+    } catch {}
 
     cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongooseInstance) => {
       console.log('MongoDB connected successfully');
