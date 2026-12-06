@@ -367,6 +367,16 @@ export function Portfolio() {
                       />
                     </div>
                   </div>
+                  <div>
+                    <label htmlFor="em">Email</label>
+                    <input
+                      id="em"
+                      type="email"
+                      placeholder="you@email.com"
+                      autoComplete="email"
+                      suppressHydrationWarning
+                    />
+                  </div>
                   <div className="f2">
                     <div>
                       <label htmlFor="a">Postcode</label>

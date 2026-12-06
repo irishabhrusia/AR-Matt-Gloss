@@ -930,6 +930,7 @@ export function LimewashSpecialist() {
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     name: n,
+                    email: document.getElementById('em')?.value || '',
                     phone: phoneVal,
                     postcode: a,
                     service: `Limewash Specialist (${spaceSelectVal})`,
@@ -974,6 +975,16 @@ export function LimewashSpecialist() {
                         suppressHydrationWarning
                       />
                     </div>
+                  </div>
+                  <div>
+                    <label htmlFor="em">Email</label>
+                    <input
+                      id="em"
+                      type="email"
+                      placeholder="you@email.com"
+                      autoComplete="email"
+                      suppressHydrationWarning
+                    />
                   </div>
                   <div className="f2">
                     <div>
