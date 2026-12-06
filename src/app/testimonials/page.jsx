@@ -33,7 +33,7 @@ export function Testimonials() {
   const dragStartRef = useRef({ x: 0, y: 0, moved: false, pointerId: null });
 
   useEffect(() => {
-    fetch('/api/reviews')
+    fetch('/api/reviews', { cache: 'no-store' })
       .then((r) => r.json())
       .then((j) => {
         if (j.success && j.reviews?.length) {
