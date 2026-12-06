@@ -178,6 +178,31 @@ export default function AdminDashboard() {
     }
   };
 
+  // Auto-refresh queries in background so new leads appear without manual reload
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const refreshQueries = async () => {
+      if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
+      try {
+        const res = await fetch('/api/queries', { cache: 'no-store' });
+        const data = await res.json();
+        if (data.success) {
+          setQueries(data.queries || []);
+        }
+      } catch (err) {
+        console.error('Error auto-refreshing queries:', err);
+      }
+    };
+
+    const intervalId = setInterval(refreshQueries, 10000);
+    window.addEventListener('focus', refreshQueries);
+    return () => {
+      clearInterval(intervalId);
+      window.removeEventListener('focus', refreshQueries);
+    };
+  }, [isAuthenticated]);
+
   const handleLogout = async () => {
     try {
       await fetch('/api/auth/logout', { method: 'POST' });

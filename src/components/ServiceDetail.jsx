@@ -698,6 +698,7 @@ export function ServiceDetail({ slug: propSlug }) {
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     name: n,
+                    email: document.getElementById('em')?.value || '',
                     phone: phoneVal,
                     postcode: a,
                     service: s,
@@ -737,6 +738,16 @@ export function ServiceDetail({ slug: propSlug }) {
                         suppressHydrationWarning
                       />
                     </div>
+                  </div>
+                  <div>
+                    <label htmlFor="em">Email</label>
+                    <input
+                      id="em"
+                      type="email"
+                      placeholder="you@email.com"
+                      autoComplete="email"
+                      suppressHydrationWarning
+                    />
                   </div>
                   <div className="f2c">
                     <div>

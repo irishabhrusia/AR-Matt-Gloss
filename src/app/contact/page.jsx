@@ -79,6 +79,7 @@ export function Contact() {
     name: '',
     email: '',
     phone: '',
+    postcode: '',
     service: '',
     budget: '',
     details: '',
@@ -135,6 +136,7 @@ export function Contact() {
         name: formData.name,
         email: formData.email,
         phone: formData.phone,
+        postcode: formData.postcode,
         service: formData.service,
         budget: formData.budget,
         details: formData.details,
@@ -146,6 +148,7 @@ export function Contact() {
       `Name: ${formData.name}\n` +
       `Email: ${formData.email}\n` +
       `Phone: ${formData.phone}\n` +
+      `Pincode: ${formData.postcode || 'Not specified'}\n` +
       `Service: ${formData.service}\n` +
       `Budget: ${formData.budget || 'Not specified'}\n\n` +
       `Project details:\n${formData.details}`;
@@ -342,6 +345,19 @@ export function Contact() {
                     </div>
                   </div>
 
+                  <div className="fld">
+                    <label htmlFor="pc">Pincode</label>
+                    <input
+                      id="pc"
+                      type="text"
+                      autoComplete="postal-code"
+                      placeholder="e.g. TW9 2QA"
+                      value={formData.postcode}
+                      onChange={(e) => handleChange('postcode', e.target.value)}
+                      suppressHydrationWarning
+                    />
+                  </div>
+
                   <div className={`fld ${errors.details ? 'bad' : ''}`}>
                     <label htmlFor="d">Project Details <b>*</b></label>
                     <textarea
@@ -371,9 +387,6 @@ export function Contact() {
                   <p>
                     Your email app should open with your message ready to send. If it doesn’t, email us at contact@ar-mattandgloss-decorators.com or call 07309 092376.
                   </p>
-                  <a className="btn o" id="re" href={mailtoUrl}>
-                    Open email again
-                  </a>
                 </div>
               )}
             </form>

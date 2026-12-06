@@ -581,18 +581,96 @@ export function LimewashSpecialist() {
 
       {/* Transformations Gallery */}
       <section className="band" id="transformations">
+        <style>{`
+          #transformations .lw-trans-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 28px;
+          }
+          #transformations .lw-trans-head h2 {
+            margin: 0 0 10px;
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 700;
+            color: var(--ink, #12251F);
+          }
+          #transformations .lw-trans-head .lead {
+            margin: 0 auto;
+            color: var(--mut, #6B7280);
+          }
+          #transformations .chips {
+            justify-content: center;
+            margin-bottom: 36px;
+          }
+          #transformations .lw-showcase-list {
+            display: grid;
+            gap: 48px;
+          }
+          #transformations .lw-showcase-item {
+            text-align: center;
+          }
+          #transformations .lw-showcase-title {
+            margin: 0 0 10px;
+            font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+            font-weight: 700;
+            color: var(--ink, #12251F);
+          }
+          #transformations .lw-showcase-underline {
+            display: inline-block;
+            width: 64px;
+            height: 3px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #e05a36, #f08a4b);
+            margin-bottom: 22px;
+          }
+          #transformations .lw-showcase-card {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            cursor: pointer;
+            background: #f3f4f6;
+          }
+          #transformations .lw-showcase-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.35s ease;
+          }
+          #transformations .lw-showcase-card:hover img {
+            transform: scale(1.02);
+          }
+          #transformations .lw-showcase-zoom {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(20, 21, 24, 0.72);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 10px 20px;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            cursor: pointer;
+            white-space: nowrap;
+          }
+          #transformations .lw-showcase-card:hover .lw-showcase-zoom,
+          #transformations .lw-showcase-card:focus-visible .lw-showcase-zoom {
+            opacity: 1;
+          }
+        `}</style>
         <div className="w">
-          <div className="hd rvl">
-            <div>
-              <div className="eb">{pageData.galleryEyebrow}</div>
-              <h2>{pageData.galleryTitle}</h2>
-            </div>
-            <p className="lead">
-              {pageData.galleryLead}
-            </p>
+          <div className="lw-trans-head rvl in">
+            <h2>{pageData.galleryTitle}</h2>
+            <p className="lead">{pageData.galleryLead}</p>
           </div>
 
-          <div className="chips rvl" id="chips">
+          <div className="chips rvl in" id="chips">
             {activeGalleryCats.map((cat) => {
               const count = activeGalleryProjects.filter((p) => cat === 'All' || p.cat === cat).length;
               return (
@@ -608,267 +686,189 @@ export function LimewashSpecialist() {
             })}
           </div>
 
-          <div className="lw-swap-stage">
-            <div className="lw-swap-panel">
-              <div className="lw-swap-meta">
-                <span className="lw-swap-count">
-                  {String(safeDeckIdx + 1).padStart(2, '0')} / {String(deckCount).padStart(2, '0')}
-                </span>
-                <span className="lw-swap-cat">{curProject.cat}</span>
-              </div>
-              <h3 className="lw-swap-title" id="vt">{curProject.title}</h3>
-              <p className="lw-swap-hint" id="vs">
-                Drag the photo card sideways, click a card behind, or press Swap to view before and after transformations.
-              </p>
-
-              <div className="lw-swap-controls">
-                <button
-                  type="button"
-                  className="lw-swap-btn"
-                  id="pv"
-                  aria-label="Previous"
-                  disabled={deckCount <= 1}
-                  onClick={() => triggerSwap('prev')}
-                >
-                  ←
-                </button>
-                <button
-                  type="button"
-                  className="btn p lw-swap-next"
-                  id="nx"
-                  disabled={deckCount <= 1}
-                  onClick={() => triggerSwap('next')}
-                >
-                  Swap photo →
-                </button>
-                <button
-                  type="button"
-                  className="btn o lw-swap-zoom"
-                  onClick={() => setLightboxIdx(curProject.origIdx)}
-                >
-                  ⤢ Full size
-                </button>
-              </div>
-
-              {deckCount > 1 && (
-                <div className="lw-swap-dots" aria-label="Choose transformation photo">
-                  {filteredItems.map((proj, i) => (
-                    <button
-                      key={`dot-${proj.id}-${i}`}
-                      type="button"
-                      className={i === safeDeckIdx ? 'on' : ''}
-                      aria-label={`View ${proj.title} photo ${i + 1}`}
-                      onClick={() => triggerSwap(i > safeDeckIdx ? 'next' : 'prev', i)}
-                    />
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div
-              className="lw-deck"
-              id="vst"
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="Limewash before and after card stack"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === 'ArrowRight') triggerSwap('next');
-                if (e.key === 'ArrowLeft') triggerSwap('prev');
-              }}
-            >
-              {filteredItems.map((proj, i) => {
-                const slot = (i - safeDeckIdx + deckCount) % deckCount;
-                const isFront = slot === 0;
-                const isExiting = swapState && swapState.outIdx === i;
-                const slotClass =
-                  slot === 0
-                    ? 'is-slot-0'
-                    : slot === 1
-                      ? 'is-slot-1'
-                      : slot === 2
-                        ? 'is-slot-2'
-                        : slot === 3
-                          ? 'is-slot-3'
-                          : 'is-slot-back';
-                const exitClass = isExiting
-                  ? swapState.dir === 'prev'
-                    ? 'is-exiting-prev'
-                    : 'is-exiting-next'
-                  : '';
-
-                const dragStyle =
-                  isFront && dragState.active
-                    ? {
-                        transform: `translate3d(${dragState.dx}px, ${Math.min(Math.max(dragState.dy * 0.25, -36), 36)}px, 0) rotate(${dragState.dx * 0.04}deg)`,
-                        transition: 'none',
-                        cursor: 'grabbing'
-                      }
-                    : undefined;
-
-                const imgUrl = proj.url || `${HOSTINGER_CDN}${proj.id}.jpg`;
-
-                return (
+          <div className="lw-showcase-list">
+            {filteredItems.map((proj, i) => {
+              const imgUrl = proj.url || `${HOSTINGER_CDN}${proj.id}.jpg`;
+              return (
+                <article key={`${proj.keyId || proj.id || i}-${i}`} className="lw-showcase-item">
+                  <h3 className="lw-showcase-title">{proj.title}</h3>
+                  <span className="lw-showcase-underline" aria-hidden="true" />
                   <figure
-                    key={`${proj.keyId || proj.id || i}-${i}`}
-                    className={`lw-card ${slotClass} ${exitClass}`}
-                    style={dragStyle}
-                    aria-hidden={!isFront}
-                    onPointerDown={isFront ? handleCardPointerDown : undefined}
-                    onPointerMove={isFront ? handleCardPointerMove : undefined}
-                    onPointerUp={isFront ? finishCardDrag : undefined}
-                    onPointerCancel={isFront ? cancelCardDrag : undefined}
-                    onClick={!isFront ? () => triggerSwap('next', i) : undefined}
+                    className="lw-showcase-card"
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`View full size ${proj.title}`}
+                    onClick={() => setLightboxIdx(proj.origIdx)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') setLightboxIdx(proj.origIdx);
+                    }}
                   >
-                    <div className="lw-card-frame">
-                      <span className="vcap">{proj.cat}</span>
-                      <img
-                        src={imgUrl}
-                        alt={`${proj.title} before and after limewash painting`}
-                        loading={slot <= 2 ? 'eager' : 'lazy'}
-                        draggable={false}
-                      />
-                      {isFront && (
-                        <div
-                          className="lw-frame-actions"
-                          onPointerDown={(e) => e.stopPropagation()}
-                        >
-                          {deckCount > 1 && (
-                            <button
-                              type="button"
-                              className="vzm vzm-swap"
-                              aria-label="Swap to next limewash photo"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                triggerSwap('next');
-                              }}
-                            >
-                              ⇄ Swap photo
-                            </button>
-                          )}
-                          <button
-                            type="button"
-                            className="vzm"
-                            aria-label={`Open ${proj.title} photo full size`}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setLightboxIdx(proj.origIdx);
-                            }}
-                          >
-                            ⤢ Full size
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                    <div className="lw-card-foot">
-                      <div>
-                        <b>{proj.title}</b>
-                        <small>Before and after limewash</small>
-                      </div>
-                      {isFront && deckCount > 1 && (
-                        <span className="lw-drag-cue" aria-hidden="true">
-                          Swap ⇄
-                        </span>
-                      )}
-                    </div>
+                    <img
+                      src={imgUrl}
+                      alt={`${proj.title} before and after limewash painting`}
+                      loading={i <= 1 ? 'eager' : 'lazy'}
+                    />
+                    <span className="lw-showcase-zoom">⤢ View Full Size</span>
                   </figure>
-                );
-              })}
-            </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* Room Directory */}
       <section className="lw-spaces-new" id="spaces" aria-labelledby="lw-spaces-title">
+        <style>{`
+          #spaces .lw-services-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 28px;
+          }
+          #spaces .lw-services-head h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+            color: var(--ink, #12251F);
+          }
+          #spaces .lw-services-head p {
+            margin: 0 auto;
+            color: var(--mut, #6B7280);
+            font-size: 0.96rem;
+            line-height: 1.6;
+          }
+          #spaces .lw-services-sub {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--ink, #12251F);
+            margin: 0 0 28px;
+          }
+          #spaces .lw-services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+          }
+          #spaces .lw-service-card {
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 26px 24px;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+          }
+          #spaces .lw-service-card:hover {
+            border-color: #e05a36;
+            box-shadow: 0 10px 28px rgba(18, 37, 31, 0.08);
+            transform: translateY(-2px);
+          }
+          #spaces .lw-service-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(224, 90, 54, 0.1);
+            color: #e05a36;
+            display: grid;
+            place-items: center;
+            margin-bottom: 18px;
+            transition: background 0.2s ease, color 0.2s ease;
+          }
+          #spaces .lw-service-card:hover .lw-service-icon {
+            background: linear-gradient(135deg, #e05a36, #f08a4b);
+            color: #ffffff;
+          }
+          #spaces .lw-service-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+          }
+          #spaces .lw-service-card h3 {
+            margin: 0 0 8px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--ink, #12251F);
+          }
+          #spaces .lw-service-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--mut, #6B7280);
+          }
+          #spaces .lw-spaces-smallprint {
+            text-align: center;
+            margin: 32px auto 0;
+            max-width: 720px;
+            color: var(--mut, #6B7280);
+            font-size: 0.92rem;
+          }
+          @media (max-width: 960px) {
+            #spaces .lw-services-grid {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+          }
+          @media (max-width: 600px) {
+            #spaces .lw-services-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+        `}</style>
         <div className="w">
-          <div className="lw-spaces-heading">
-            <div>
-              <div className="lw-eyebrow"><span></span> {pageData.spacesEyebrow}</div>
-              <h2 id="lw-spaces-title">{pageData.spacesTitleLine1}<br /><em>{pageData.spacesTitleEm}</em></h2>
-            </div>
-            <p>{pageData.spacesLead}</p>
+          <div className="lw-services-head">
+            <h2 id="lw-spaces-title">{pageData.spacesEyebrow || 'OUR LIMEWASH PAINTING SERVICES'}</h2>
+            <p>
+              At AR Matt &amp; Gloss Decorators, we provide professional limewash painting services for residential and commercial interiors.
+            </p>
           </div>
 
-          <div className="lw-room-collections">
-            <article className="lw-room-collection">
-              <div className="lw-room-header">
-                <div className="lw-room-symbol" aria-hidden="true">
-                  <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" strokeWidth="1.35">
-                    <path d="M8 35v-9a5 5 0 0 1 5-5h28a5 5 0 0 1 5 5v9M8 35h38v6H8zM13 21v-5h28v5M13 41v5m28-5v5" />
-                    <path d="M19 20v-8m16 8v-8" />
-                  </svg>
-                </div>
-                <span className="lw-room-collection-tag">GATHER &amp; CONNECT</span>
-              </div>
-              <h3>Living spaces<span className="lw-room-dot">.</span></h3>
-              <p>The rooms you live, gather and entertain in.</p>
-              <div className="lw-room-list">
-                <button type="button" className={`lw-room-choice ${selectedRoom === 0 ? 'on' : ''}`} aria-pressed={selectedRoom === 0} onClick={() => pickRoom(0)}>Living rooms <span aria-hidden="true">↗</span></button>
-                <button type="button" className={`lw-room-choice ${selectedRoom === 1 ? 'on' : ''}`} aria-pressed={selectedRoom === 1} onClick={() => pickRoom(1)}>Reception rooms <span aria-hidden="true">↗</span></button>
-                <button type="button" className={`lw-room-choice ${selectedRoom === 3 ? 'on' : ''}`} aria-pressed={selectedRoom === 3} onClick={() => pickRoom(3)}>Dining rooms <span aria-hidden="true">↗</span></button>
-                <button type="button" className={`lw-room-choice ${selectedRoom === 4 ? 'on' : ''}`} aria-pressed={selectedRoom === 4} onClick={() => pickRoom(4)}>Kitchens <span aria-hidden="true">↗</span></button>
-              </div>
-            </article>
+          <div className="lw-services-sub">We can transform:</div>
 
-            <article className="lw-room-collection">
-              <div className="lw-room-header">
-                <div className="lw-room-symbol" aria-hidden="true">
-                  <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" strokeWidth="1.35">
-                    <path d="M10 36V20h34v16H10zM15 20v-6h24v6M10 36v6h34v-6M15 42v4m24-4v4" />
-                    <path d="M19 25h16M19 30h16" />
-                  </svg>
-                </div>
-                <span className="lw-room-collection-tag">REST &amp; UNWIND</span>
-              </div>
-              <h3>Quiet spaces<span className="lw-room-dot">.</span></h3>
-              <p>Soft, soothing finishes for everyday calm.</p>
-              <div className="lw-room-list">
-                <button type="button" className={`lw-room-choice ${selectedRoom === 2 ? 'on' : ''}`} aria-pressed={selectedRoom === 2} onClick={() => pickRoom(2)}>Bedrooms <span aria-hidden="true">↗</span></button>
-                <button type="button" className={`lw-room-choice ${selectedRoom === 6 ? 'on' : ''}`} aria-pressed={selectedRoom === 6} onClick={() => pickRoom(6)}>Bathrooms <span aria-hidden="true">↗</span></button>
-                <button type="button" className={`lw-room-choice ${selectedRoom === 5 ? 'on' : ''}`} aria-pressed={selectedRoom === 5} onClick={() => pickRoom(5)}>Hallways &amp; corridors <span aria-hidden="true">↗</span></button>
-              </div>
-            </article>
-
-            <article className="lw-room-collection">
-              <div className="lw-room-header">
-                <div className="lw-room-symbol" aria-hidden="true">
-                  <svg viewBox="0 0 54 54" fill="none" stroke="currentColor" strokeWidth="1.35">
-                    <path d="M13 10h28v34H13zM20 16v22M28 16v22M35 16v22M12 44h30" />
-                    <path d="M8 13v28M46 13v28" />
-                  </svg>
-                </div>
-                <span className="lw-room-collection-tag">MAKE AN IMPRESSION</span>
-              </div>
-              <h3>Signature spaces<span className="lw-room-dot">.</span></h3>
-              <p>A little more character, right where it counts.</p>
-              <div className="lw-room-list">
-                <button type="button" className={`lw-room-choice ${selectedRoom === 7 ? 'on' : ''}`} aria-pressed={selectedRoom === 7} onClick={() => pickRoom(7)}>Feature walls <span aria-hidden="true">↗</span></button>
-                <button type="button" className={`lw-room-choice ${selectedRoom === 8 ? 'on' : ''}`} aria-pressed={selectedRoom === 8} onClick={() => pickRoom(8)}>Commercial interiors <span aria-hidden="true">↗</span></button>
-              </div>
-            </article>
+          <div className="lw-services-grid">
+            {(activeSpaces.length ? activeSpaces : SPACES).map(([title, desc], idx) => {
+              const icons = [
+                <path key="0" d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />,
+                <path key="1" d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M2 13a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4H2zM5 17v2m14-2v2" />,
+                <path key="2" d="M3 7v11M3 14h18v4M21 14v-3a2 2 0 0 0-2-2h-7v5M7 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z" />,
+                <path key="3" d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7" />,
+                <path key="4" d="M6 10h12v9a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-9zM4 10h16M9 6h6m-3-3v3" />,
+                <path key="5" d="M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M3 21h18M11 12h.01M15 7l4 2v10l-4 2" />,
+                <path key="6" d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3zM6 12V6a2 2 0 0 1 4 0v1M7 19v2m10-2v2" />,
+                <path key="7" d="M12 3l9 4.5-9 4.5-9-4.5L12 3zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5" />,
+                <path key="8" d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M14 9h4a2 2 0 0 1 2 2v10M2 21h20M8 7h2m-2 4h2m-2 4h2m6-2h2m-2 4h2" />,
+              ];
+              return (
+                <button
+                  key={`${title}-${idx}`}
+                  type="button"
+                  className="lw-service-card"
+                  aria-pressed={selectedRoom === idx}
+                  onClick={() => {
+                    pickRoom(idx);
+                    setSpaceSelectVal(title);
+                  }}
+                >
+                  <div className="lw-service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">{icons[idx % icons.length]}</svg>
+                  </div>
+                  <h3>{title}</h3>
+                  <p>{desc}</p>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="lw-space-focus" id="lw-space-focus" aria-live="polite">
-            <div className="lw-space-focus-mark">
-              <span className="lw-space-focus-kicker">IN FOCUS</span>
-              <span className="lw-space-focus-rule"></span>
-              <span className="lw-space-focus-ornament" aria-hidden="true">✳</span>
-            </div>
-            <div className="lw-space-focus-text">
-              <h3 id="lw-space-selected">{(activeSpaces[selectedRoom] || SPACES[selectedRoom])[0]}</h3>
-              <p id="lw-space-description">{(activeSpaces[selectedRoom] || SPACES[selectedRoom])[1]}</p>
-            </div>
-            <a
-              href="#contact"
-              id="lw-space-quote"
-              className="lw-space-focus-link"
-              onClick={() => setSpaceSelectVal((activeSpaces[selectedRoom] || SPACES[selectedRoom])[0])}
-            >
-              Discuss your space <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-          <p className="lw-spaces-smallprint">{pageData.spacesSmallprint}</p>
+          <p className="lw-spaces-smallprint">
+            {pageData.spacesSmallprint || 'Every project is approached individually to achieve a finish that complements the character and lighting of the space.'}
+          </p>
         </div>
       </section>
 

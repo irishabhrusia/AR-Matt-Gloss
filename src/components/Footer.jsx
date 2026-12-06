@@ -116,42 +116,6 @@ export function Footer() {
               {data.calloutHeadline || 'Walls finished with'} <em>{data.calloutEm || 'craftsmanship.'}</em>
             </h3>
           </div>
-
-          <div className="site-footer-subscribe">
-            <label className="site-footer-field-label" htmlFor="footer-email">
-              {data.subscribeLabel || 'Your email for a quote'}
-            </label>
-            <form className="site-footer-form" onSubmit={handleQuickSubmit} noValidate suppressHydrationWarning>
-              <input
-                id="footer-email"
-                type="email"
-                placeholder="you@email.com"
-                autoComplete="email"
-                suppressHydrationWarning
-                value={quickEmail}
-                onChange={(e) => {
-                  setQuickEmail(e.target.value);
-                  if (quickState === 'error') {
-                    setQuickState('idle');
-                    setQuickMsg('');
-                  }
-                }}
-              />
-              <button
-                type="submit"
-                className="site-footer-submit"
-                disabled={quickState === 'submitting'}
-                suppressHydrationWarning
-              >
-                {quickState === 'submitting' ? 'Sending…' : 'Get quote ↗'}
-              </button>
-            </form>
-            {quickMsg && (
-              <p className={`site-footer-feedback ${quickState === 'error' ? 'is-error' : ''}`}>
-                {quickMsg}
-              </p>
-            )}
-          </div>
         </div>
 
         {/* 4 Architectural Footer Columns */}

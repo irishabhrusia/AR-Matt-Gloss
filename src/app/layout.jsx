@@ -15,7 +15,7 @@ const ROUTE_CSS_BOOT_SCRIPT = `(function(){try{var p=(window.location.pathname||
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB" className="ar-css-pending" suppressHydrationWarning>
+    <html lang="en-GB" className="ar-css-pending" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

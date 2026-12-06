@@ -76,6 +76,125 @@ export function Portfolio() {
 
   return (
     <main className="portfolio-page">
+      <style>{`
+        .portfolio-page .cases-dark-wrap {
+          background: transparent;
+          padding: 44px 0 60px;
+          color: var(--ink, #12251F);
+        }
+        .portfolio-page .cases-dark-wrap .cases {
+          display: grid;
+          gap: 52px;
+          padding: 0;
+        }
+        .portfolio-page .case-dark {
+          padding: 0;
+        }
+        .portfolio-page .case-head {
+          text-align: center;
+          margin-bottom: 22px;
+        }
+        .portfolio-page .case-head h2 {
+          color: var(--ink, #12251F);
+          font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+          font-weight: 700;
+          margin: 0 0 10px;
+        }
+        .portfolio-page .case-underline {
+          display: inline-block;
+          width: 64px;
+          height: 3px;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #e05a36, #f08a4b);
+        }
+        .portfolio-page .case-pair {
+          position: relative;
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px;
+          max-width: 1000px;
+          margin: 0 auto;
+          align-items: center;
+        }
+        .portfolio-page .case-dark .fr {
+          position: relative;
+          border-radius: 14px;
+          overflow: hidden;
+          margin: 0;
+          aspect-ratio: 4 / 3;
+          background: #1f2126;
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+        }
+        .portfolio-page .case-dark .fr img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.35s ease;
+        }
+        .portfolio-page .case-dark .fr:hover img {
+          transform: scale(1.03);
+        }
+        .portfolio-page .case-dark .fr .en {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          right: auto;
+          bottom: auto;
+          transform: translate(-50%, -50%);
+          background: rgba(20, 21, 24, 0.72);
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          padding: 10px 18px;
+          border-radius: 999px;
+          font-size: 0.9rem;
+          font-weight: 500;
+          backdrop-filter: blur(6px);
+          opacity: 0;
+          transition: opacity 0.25s ease;
+          pointer-events: none;
+          white-space: nowrap;
+        }
+        .portfolio-page .case-dark .fr:hover .en,
+        .portfolio-page .case-dark .fr:focus-visible .en {
+          opacity: 1;
+          transform: translate(-50%, -50%);
+        }
+        .portfolio-page .case-next {
+          position: absolute;
+          left: 50%;
+          top: 50%;
+          transform: translate(-50%, -50%);
+          z-index: 3;
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: 1px solid rgba(255, 255, 255, 0.2);
+          background: rgba(20, 21, 24, 0.88);
+          color: #ffffff;
+          font-size: 1.35rem;
+          line-height: 1;
+          display: grid;
+          place-items: center;
+          cursor: pointer;
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .portfolio-page .case-next:hover {
+          background: #e05a36;
+          transform: translate(-50%, -50%) scale(1.06);
+        }
+        @media (max-width: 768px) {
+          .portfolio-page .cases-dark-wrap {
+            padding: 36px 0 48px;
+          }
+          .portfolio-page .case-pair {
+            grid-template-columns: 1fr;
+          }
+          .portfolio-page .case-next {
+            display: none;
+          }
+        }
+      `}</style>
       {/* Hero */}
       <div className="hero">
         <div className="w">
@@ -120,64 +239,66 @@ export function Portfolio() {
       </div>
 
       {/* Project cases */}
-      <div className="w">
-        <section className="cases" id="cases" aria-label="Project case studies">
-          {projectsList
-            .map((p, origIdx) => ({ p, origIdx }))
-            .filter(({ p }) => curCategory === 'All' || p.category === curCategory)
-            .map(({ p, origIdx }, visIdx) => (
-              <article
-                key={p._id || p.id || origIdx}
-                className={`case rvl in ${visIdx % 2 ? 'rev' : ''}`}
-                id={`c${origIdx}`}
-                data-g={p.category}
-                data-i={origIdx}
-              >
-                <div className="row">
-                  <div className="info">
-                    <div>
-                      <span className="tag">{p.category}</span>
-                      <h2>{p.title}</h2>
-                      <p>{pageData.cardDescription}</p>
-                    </div>
-                    <a className="btn p" href="#quote">
-                      {pageData.cardCtaText}{' '}
-                      <svg className="i">
-                        <use href="#ar" />
-                      </svg>
-                    </a>
+      <section className="cases-dark-wrap" id="cases" aria-label="Project case studies">
+        <div className="w">
+          <div className="cases">
+            {projectsList
+              .map((p, origIdx) => ({ p, origIdx }))
+              .filter(({ p }) => curCategory === 'All' || p.category === curCategory)
+              .map(({ p, origIdx }) => (
+                <article
+                  key={p._id || p.id || origIdx}
+                  className="case case-dark rvl in"
+                  id={`c${origIdx}`}
+                  data-g={p.category}
+                  data-i={origIdx}
+                >
+                  <div className="case-head">
+                    <h2>{p.title}</h2>
+                    <span className="case-underline" aria-hidden="true" />
                   </div>
 
-                  <figure
-                    className="fr"
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`Enlarge ${p.title} photo 1`}
-                    style={{ '--u': `url('${getImageUrl(p.imgBefore)}')`, cursor: 'pointer' }}
-                    onClick={() => setLightboxIdx(origIdx * 2)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(origIdx * 2); }}
-                  >
-                    <img src={getImageUrl(p.imgBefore)} alt={`${p.title} photo 1`} loading="lazy" />
-                    <span className="en">⤢ Enlarge</span>
-                  </figure>
+                  <div className="case-pair">
+                    <figure
+                      className="fr"
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`View full size ${p.title} photo 1`}
+                      style={{ '--u': `url('${getImageUrl(p.imgBefore)}')`, cursor: 'pointer' }}
+                      onClick={() => setLightboxIdx(origIdx * 2)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(origIdx * 2); }}
+                    >
+                      <img src={getImageUrl(p.imgBefore)} alt={`${p.title} photo 1`} loading="lazy" />
+                      <span className="en">⤢ View Full Size</span>
+                    </figure>
 
-                  <figure
-                    className="fr"
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`Enlarge ${p.title} photo 2`}
-                    style={{ '--u': `url('${getImageUrl(p.imgAfter)}')`, cursor: 'pointer' }}
-                    onClick={() => setLightboxIdx(origIdx * 2 + 1)}
-                    onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(origIdx * 2 + 1); }}
-                  >
-                    <img src={getImageUrl(p.imgAfter)} alt={`${p.title} photo 2`} loading="lazy" />
-                    <span className="en">⤢ Enlarge</span>
-                  </figure>
-                </div>
-              </article>
-            ))}
-        </section>
-      </div>
+                    <button
+                      type="button"
+                      className="case-next"
+                      aria-label={`View ${p.title} completed photo`}
+                      onClick={() => setLightboxIdx(origIdx * 2 + 1)}
+                    >
+                      ›
+                    </button>
+
+                    <figure
+                      className="fr"
+                      tabIndex={0}
+                      role="button"
+                      aria-label={`View full size ${p.title} photo 2`}
+                      style={{ '--u': `url('${getImageUrl(p.imgAfter)}')`, cursor: 'pointer' }}
+                      onClick={() => setLightboxIdx(origIdx * 2 + 1)}
+                      onKeyDown={(e) => { if (e.key === 'Enter') setLightboxIdx(origIdx * 2 + 1); }}
+                    >
+                      <img src={getImageUrl(p.imgAfter)} alt={`${p.title} photo 2`} loading="lazy" />
+                      <span className="en">⤢ View Full Size</span>
+                    </figure>
+                  </div>
+                </article>
+              ))}
+          </div>
+        </div>
+      </section>
 
       {/* Quote section */}
       <section className="portfolio-quote" id="quote">

@@ -1153,6 +1153,7 @@ export function Home() {
                 const s = document.getElementById('s')?.value || 'Interior painting';
                 const n = document.getElementById('n')?.value || '';
                 const a = document.getElementById('a')?.value || '';
+                const em = document.getElementById('em')?.value || '';
                 const bd = document.getElementById('bd')?.value || '';
 
                 fetch('/api/queries', {
@@ -1160,6 +1161,7 @@ export function Home() {
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({
                     name: n,
+                    email: em,
                     phone: phoneVal,
                     postcode: a,
                     service: s,
@@ -1201,6 +1203,16 @@ export function Home() {
                         suppressHydrationWarning
                       />
                     </div>
+                  </div>
+                  <div>
+                    <label htmlFor="em">Email</label>
+                    <input
+                      id="em"
+                      type="email"
+                      placeholder="you@email.com"
+                      autoComplete="email"
+                      suppressHydrationWarning
+                    />
                   </div>
                   <div className="two">
                     <div>

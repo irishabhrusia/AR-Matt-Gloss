@@ -46,8 +46,7 @@ export function Testimonials() {
       .catch((e) => console.error(e));
   }, []);
 
-  const featured = reviewsList[0] || TESTIMONIALS[0];
-  const wallReviews = reviewsList.slice(1);
+  const wallReviews = reviewsList;
   const filteredReviews = wallReviews.filter(
     (r) => curCategory === 'All' || (r.t && r.t.includes(curCategory))
   );
@@ -263,26 +262,6 @@ export function Testimonials() {
         </div>
       </div>
 
-      <section>
-        <div className="w">
-          <div className="ft rvl" id="ft">
-            <div className="qm">“</div>
-            <div>
-              <div className="st">★★★★★</div>
-              <blockquote>{featured.q}</blockquote>
-              <div className="who">
-                <span className="av">{getInitials(featured.n)}</span>
-                <span>
-                  <b>{featured.n}</b>
-                  <small>{featured.l}</small>
-                </span>
-              </div>
-              <span className="tag">Featured review</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section className="band">
         <div className="w">
           <div className="hd rvl">
@@ -314,153 +293,27 @@ export function Testimonials() {
               </button>
             </div>
           ) : (
-            <div className="review-swap-stage" id="wall">
-              <div className="review-swap-panel">
-                <div className="swap-meta">
-                  <span className="swap-count">
-                    {String(safeActiveIdx + 1).padStart(2, '0')} / {String(deckCount).padStart(2, '0')}
-                  </span>
-                  {filteredReviews[safeActiveIdx]?.t?.length > 0 && (
-                    <div className="swap-tags">
-                      {filteredReviews[safeActiveIdx].t.map((tag, ti) => (
-                        <span key={ti}>{tag}</span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                <p className="swap-hint">
-                  Drag the card sideways, click a card behind, or press Swap to flip through reviews.
-                </p>
-
-                <div className="swap-controls">
-                  <button
-                    type="button"
-                    className="swap-btn"
-                    aria-label="Previous review"
-                    disabled={deckCount <= 1}
-                    onClick={() => triggerSwap('prev')}
-                  >
-                    ←
-                  </button>
-                  <button
-                    type="button"
-                    className="btn p swap-next"
-                    disabled={deckCount <= 1}
-                    onClick={() => triggerSwap('next')}
-                  >
-                    Swap review →
-                  </button>
-                </div>
-
-                {deckCount > 1 && (
-                  <>
-                    <div className="swap-dots" aria-label="Choose review">
-                      {filteredReviews.map((rev, idx) => (
-                        <button
-                          key={`dot-${rev.n}-${idx}`}
-                          type="button"
-                          className={idx === safeActiveIdx ? 'on' : ''}
-                          aria-label={`View review by ${rev.n}`}
-                          onClick={() => triggerSwap(idx > safeActiveIdx ? 'next' : 'prev', idx)}
-                        />
-                      ))}
-                    </div>
-
-                    <div className="swap-names">
-                      {filteredReviews.map((rev, idx) => (
-                        <button
-                          key={`pick-${rev.n}-${idx}`}
-                          type="button"
-                          className={idx === safeActiveIdx ? 'on' : ''}
-                          onClick={() => triggerSwap(idx > safeActiveIdx ? 'next' : 'prev', idx)}
-                        >
-                          {rev.n}
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                )}
-              </div>
-
-              <div
-                className="review-deck"
-                role="region"
-                aria-roledescription="carousel"
-                aria-label="Client reviews card deck"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight') triggerSwap('next');
-                  if (e.key === 'ArrowLeft') triggerSwap('prev');
-                }}
-              >
-                {filteredReviews.map((r, i) => {
-                  const slot = (i - safeActiveIdx + deckCount) % deckCount;
-                  const isFront = slot === 0;
-                  const isExiting = swapState && swapState.outIdx === i;
-                  const slotClass =
-                    slot === 0
-                      ? 'is-slot-0'
-                      : slot === 1
-                        ? 'is-slot-1'
-                        : slot === 2
-                          ? 'is-slot-2'
-                          : slot === 3
-                            ? 'is-slot-3'
-                            : 'is-slot-back';
-                  const exitClass = isExiting
-                    ? swapState.dir === 'prev'
-                      ? 'is-exiting-prev'
-                      : 'is-exiting-next'
-                    : '';
-
-                  const dragStyle =
-                    isFront && dragState.active
-                      ? {
-                          transform: `translate3d(${dragState.dx}px, ${Math.min(Math.max(dragState.dy * 0.25, -36), 36)}px, 0) rotate(${dragState.dx * 0.045}deg)`,
-                          transition: 'none',
-                          cursor: 'grabbing'
-                        }
-                      : undefined;
-
-                  return (
-                    <figure
-                      key={`${r.n}-${i}`}
-                      className={`tc-card ${slotClass} ${exitClass}`}
-                      style={dragStyle}
-                      data-t={(r.t || []).join('|')}
-                      aria-hidden={!isFront}
-                      onPointerDown={isFront ? handlePointerDown : undefined}
-                      onPointerMove={isFront ? handlePointerMove : undefined}
-                      onPointerUp={isFront ? finishDrag : undefined}
-                      onPointerCancel={isFront ? cancelDrag : undefined}
-                      onClick={!isFront ? () => triggerSwap('next', i) : undefined}
-                    >
-                      <div className="tc-top">
-                        <div className="st">★★★★★</div>
-                        <span className="qq" aria-hidden="true">““</span>
-                      </div>
-
-                      <blockquote>“{r.q}”</blockquote>
-
-                      <div className="tc-foot">
-                        <div className="who">
-                          <span className="av">{getInitials(r.n)}</span>
-                          <span>
-                            <b>{r.n}</b>
-                            <small>{r.l}</small>
-                          </span>
-                        </div>
-                        {isFront && deckCount > 1 && (
-                          <span className="tc-drag-cue" aria-hidden="true">
-                            Swap ⇄
-                          </span>
-                        )}
-                      </div>
-                    </figure>
-                  );
-                })}
-              </div>
+            <div className="tc-masonry" id="wall">
+              <style>{`
+                .tc-masonry { column-count: 3; column-gap: 22px; }
+                .tc-masonry-card { break-inside: avoid; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 26px 24px; margin: 0 0 22px; box-shadow: 0 4px 18px rgba(18, 37, 31, 0.04); }
+                .tc-masonry-stars { color: #e05a36; font-size: 1.05rem; letter-spacing: 2px; margin-bottom: 14px; }
+                .tc-masonry-quote { margin: 0 0 20px; font-style: italic; font-size: 0.93rem; line-height: 1.65; color: var(--ink, #12251F); }
+                .tc-masonry-author b { display: block; font-size: 0.95rem; font-weight: 700; color: var(--ink, #12251F); }
+                .tc-masonry-author small { display: block; font-size: 0.82rem; color: var(--mut, #6B7280); margin-top: 2px; }
+                @media (max-width: 980px) { .tc-masonry { column-count: 2; } }
+                @media (max-width: 600px) { .tc-masonry { column-count: 1; } }
+              `}</style>
+              {filteredReviews.map((r, i) => (
+                <article key={r._id || r.id || i} className="tc-masonry-card">
+                  <div className="tc-masonry-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                  <p className="tc-masonry-quote">“{r.q}”</p>
+                  <div className="tc-masonry-author">
+                    <b>{r.n}</b>
+                    <small>{r.l}</small>
+                  </div>
+                </article>
+              ))}
             </div>
           )}
         </div>
@@ -517,6 +370,20 @@ export function Testimonials() {
                   document.getElementById('p')?.focus();
                   return;
                 }
+                const formEl = e.currentTarget;
+                fetch('/api/queries', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    name: formEl.querySelector('#n')?.value || '',
+                    email: formEl.querySelector('#em')?.value || '',
+                    phone: phoneVal,
+                    postcode: formEl.querySelector('#a')?.value || '',
+                    service: formEl.querySelector('#s')?.value || '',
+                    budget: formEl.querySelector('#bd')?.value || '',
+                    source: 'Testimonials Page (/testimonials)',
+                  }),
+                }).catch((err) => console.error('Error submitting query:', err));
                 setFormSubmitted(true);
               }}
             >
@@ -551,6 +418,16 @@ export function Testimonials() {
                         suppressHydrationWarning
                       />
                     </div>
+                  </div>
+                  <div>
+                    <label htmlFor="em">Email</label>
+                    <input
+                      id="em"
+                      type="email"
+                      placeholder="you@email.com"
+                      autoComplete="email"
+                      suppressHydrationWarning
+                    />
                   </div>
                   <div className="f2">
                     <div>
