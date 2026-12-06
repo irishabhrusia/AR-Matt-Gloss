@@ -28,7 +28,7 @@ export default function RootLayout({ children }) {
           id="route-css-boot"
           strategy="beforeInteractive"
           dangerouslySetInnerHTML={{ __html: ROUTE_CSS_BOOT_SCRIPT }}
-        />
+        /> 
       </head>
       <body suppressHydrationWarning>
         <ClientLayoutWrapper>
