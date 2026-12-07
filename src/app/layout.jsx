@@ -36,5 +36,5 @@ export default function RootLayout({ children }) {
         </ClientLayoutWrapper>
       </body>
     </html>
-  );
+  ); 
 }
