@@ -7,8 +7,8 @@ export const COOKIE_NAME = 'ar_admin_session';
 
 export function getAdminCredentials() {
   return {
-    username: process.env.ADMIN_USERNAME || 'admin',
-    password: process.env.ADMIN_PASSWORD || 'admin123',
+    username: process.env.ADMIN_USERNAME || 'Admin',
+    password: process.env.ADMIN_PASSWORD || '12345678',
   };
 }
 

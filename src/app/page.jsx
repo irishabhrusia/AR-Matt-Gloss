@@ -1062,6 +1062,7 @@ export function Home() {
                   className="t-nav-btn"
                   aria-label="Previous testimonial"
                   title="Previous"
+                  suppressHydrationWarning
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="15 18 9 12 15 6" />
@@ -1073,6 +1074,7 @@ export function Home() {
                   className="t-nav-btn"
                   aria-label="Next testimonial"
                   title="Next"
+                  suppressHydrationWarning
                 >
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                     <polyline points="9 18 15 12 9 6" />
