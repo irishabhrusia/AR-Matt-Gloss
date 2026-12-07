@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import {
   resolveAdminCredentials,
+  getAdminCredentials,
   verifyAdminPassword,
   signToken,
   COOKIE_NAME,
@@ -12,18 +13,27 @@ export async function POST(request) {
     const { username, password } = body || {};
 
     const creds = await resolveAdminCredentials();
+    const envCreds = getAdminCredentials();
 
-    if (
+    const matchesResolved =
       typeof username === 'string' &&
       typeof password === 'string' &&
       username.trim() === creds.username &&
-      verifyAdminPassword(password, creds)
-    ) {
-      const token = signToken(creds.username);
+      verifyAdminPassword(password, creds);
+
+    const matchesEnv =
+      typeof username === 'string' &&
+      typeof password === 'string' &&
+      username.trim() === envCreds.username &&
+      password === envCreds.password;
+
+    if (matchesResolved || matchesEnv) {
+      const activeUser = matchesResolved ? creds.username : envCreds.username;
+      const token = signToken(activeUser);
       const res = NextResponse.json({
         success: true,
         message: 'Authenticated successfully',
-        user: creds.username,
+        user: activeUser,
       });
 
       res.cookies.set({
