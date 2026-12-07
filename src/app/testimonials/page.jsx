@@ -36,11 +36,9 @@ export function Testimonials() {
     fetch('/api/reviews', { cache: 'no-store' })
       .then((r) => r.json())
       .then((j) => {
-        if (j.success && j.reviews?.length) {
+        if (j.success && Array.isArray(j.reviews)) {
           const activeOnly = j.reviews.filter((r) => r.active !== false);
-          if (activeOnly.length) {
-            setReviewsList(activeOnly);
-          }
+          setReviewsList(activeOnly);
         }
       })
       .catch((e) => console.error(e));
@@ -254,14 +252,6 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="mq">
-        <div className="tr" id="tr">
-          {Array(4).fill(phrasesList).flat().map((ph, i) => (
-            <span key={i}>{ph}</span>
-          ))}
-        </div>
-      </div>
-
       <section className="band">
         <div className="w">
           <div className="hd rvl">
@@ -270,19 +260,6 @@ export function Testimonials() {
               <h2>{pageData.wallTitle}</h2>
             </div>
             <p className="lead">{pageData.wallLead}</p>
-          </div>
-
-          <div className="chips rvl" id="chips">
-            {REVIEW_CATEGORIES.map((cat) => (
-              <button
-                key={cat}
-                className={cat === curCategory ? 'on' : ''}
-                onClick={() => setCurCategory(cat)}
-              >
-                {cat}
-                <small>{getCategoryCount(cat)}</small>
-              </button>
-            ))}
           </div>
 
           {deckCount === 0 ? (
@@ -295,25 +272,32 @@ export function Testimonials() {
           ) : (
             <div className="tc-masonry" id="wall">
               <style>{`
-                .tc-masonry { column-count: 3; column-gap: 22px; }
-                .tc-masonry-card { break-inside: avoid; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 26px 24px; margin: 0 0 22px; box-shadow: 0 4px 18px rgba(18, 37, 31, 0.04); }
+                .tc-masonry { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+                .tc-masonry-card { display: flex; flex-direction: column; height: 100%; background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 26px 24px; margin: 0; box-shadow: 0 4px 18px rgba(18, 37, 31, 0.04); }
                 .tc-masonry-stars { color: #e05a36; font-size: 1.05rem; letter-spacing: 2px; margin-bottom: 14px; }
-                .tc-masonry-quote { margin: 0 0 20px; font-style: italic; font-size: 0.93rem; line-height: 1.65; color: var(--ink, #12251F); }
+                .tc-masonry-quote { margin: 0 0 18px; font-style: italic; font-size: 0.9rem; line-height: 1.62; color: var(--ink, #12251F); flex: 1; }
+                .tc-masonry-author { border-top: 1px solid #e5e7eb; padding-top: 14px; margin-top: auto; }
                 .tc-masonry-author b { display: block; font-size: 0.95rem; font-weight: 700; color: var(--ink, #12251F); }
                 .tc-masonry-author small { display: block; font-size: 0.82rem; color: var(--mut, #6B7280); margin-top: 2px; }
-                @media (max-width: 980px) { .tc-masonry { column-count: 2; } }
-                @media (max-width: 600px) { .tc-masonry { column-count: 1; } }
+                @media (max-width: 980px) { .tc-masonry { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+                @media (max-width: 600px) { .tc-masonry { grid-template-columns: 1fr; } }
               `}</style>
-              {filteredReviews.map((r, i) => (
-                <article key={r._id || r.id || i} className="tc-masonry-card">
-                  <div className="tc-masonry-stars" aria-label="5 out of 5 stars">★★★★★</div>
-                  <p className="tc-masonry-quote">“{r.q}”</p>
-                  <div className="tc-masonry-author">
-                    <b>{r.n}</b>
-                    <small>{r.l}</small>
-                  </div>
-                </article>
-              ))}
+              {filteredReviews.map((r, i) => {
+                const rating = Math.min(5, Math.max(1, Number(r.rating || 5)));
+                return (
+                  <article key={r._id || r.id || i} className="tc-masonry-card">
+                    <div className="tc-masonry-stars" aria-label={`${rating} out of 5 stars`}>
+                      {'★'.repeat(rating)}
+                      <span style={{ color: '#d1d5db' }}>{'★'.repeat(5 - rating)}</span>
+                    </div>
+                    <p className="tc-masonry-quote">“{r.q}”</p>
+                    <div className="tc-masonry-author">
+                      <b>{r.n}</b>
+                      <small>{r.l}</small>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </div>

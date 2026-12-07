@@ -3,6 +3,8 @@ import { connectToDatabase } from '@/lib/mongodb';
 import Review from '@/lib/models/Review';
 import { getReviews, addReview, updateReview, deleteReview, saveReviews } from '@/lib/storage';
 
+export const dynamic = 'force-dynamic';
+
 // GET /api/reviews
 export async function GET() {
   try {

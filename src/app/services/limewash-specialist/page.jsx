@@ -522,47 +522,50 @@ export function LimewashSpecialist() {
         </div>
       </div>
 
-      {/* Editorial Section */}
-      <section className="lw-editorial" id="story" aria-labelledby="lw-editorial-title">
+      {/* Introduction Section */}
+      <section className="lw-editorial" id="story" aria-labelledby="lw-editorial-title" style={{ padding: '56px 0' }}>
         <div className="w">
-          <div className="lw-ed-top">
-            <span className="lw-eyebrow"><span></span> {pageData.editorialEyebrow}</span>
-            <span className="lw-ed-topright">{pageData.editorialTag}</span>
-          </div>
-          <div className="lw-ed-layout">
-            <div className="lw-ed-intro">
-              <h2 id="lw-editorial-title">{pageData.editorialTitleLine1}<br /><em>{pageData.editorialTitleEm}</em></h2>
-              <p>
-                {pageData.editorialLead}
+          <div
+            style={{
+              maxWidth: '780px',
+              margin: '0 auto',
+              background: '#ffffff',
+              border: '1px solid #e5e7eb',
+              borderRadius: '14px',
+              padding: '38px 36px',
+              boxShadow: '0 4px 20px rgba(18, 37, 31, 0.04)',
+            }}
+          >
+            <h2
+              id="lw-editorial-title"
+              style={{
+                margin: '0 0 22px',
+                fontSize: 'clamp(1.35rem, 2.3vw, 1.75rem)',
+                fontWeight: 800,
+                lineHeight: 1.25,
+                letterSpacing: '-0.02em',
+                textTransform: 'uppercase',
+                color: 'var(--ink, #12251F)',
+              }}
+            >
+              INTRODUCTION – PIONEERING
+              <br />
+              LIMEWASH PAINTING IN LONDON
+            </h2>
+
+            <div style={{ display: 'grid', gap: '16px', color: 'var(--mut, #4b5563)', fontSize: '0.96rem', lineHeight: 1.7 }}>
+              <p style={{ margin: 0 }}>
+                At AR Matt &amp; Gloss Decorators, we are passionate about bringing the timeless beauty of limewash painting to modern interiors. As pioneers in limewash painting and decorative finishes in London, we are proud to introduce a specialist approach that combines traditional craftsmanship, contemporary design and exceptional attention to detail.
               </p>
-              <a className="lw-text-link" href="#transformations">
-                See the finished work <span aria-hidden="true">↗</span>
-              </a>
-              <div className="lw-ed-signature">
-                <span className="lw-ed-line" aria-hidden="true"></span>
-                <span>
-                  {String(pageData.editorialSignature || '').split('\n').map((line, li, arr) => (
-                    <span key={li}>{line}{li < arr.length - 1 && <br />}</span>
-                  ))}
-                </span>
-              </div>
-            </div>
-            <div className="lw-ed-accordions" aria-label="Our approach to limewash">
-              <span className="lw-ed-accordions-head">WHAT MAKES THE DIFFERENCE</span>
-              {activeAccordions.map((item, idx) => (
-                <details className="lw-ed-item" key={idx} open={idx === 0}>
-                  <summary>
-                    <span className="lw-ed-itemname">{item.title}</span>
-                    <span className="lw-ed-toggle" aria-hidden="true"></span>
-                  </summary>
-                  <p>{item.desc}</p>
-                </details>
-              ))}
-              <div className="lw-ed-aside">
-                <span className="lw-ed-aside-symbol" aria-hidden="true">✳</span>
-                <p>{pageData.editorialAsideText}</p>
-                <span className="lw-ed-aside-bottom">THE BEAUTY OF LIMEWASH</span>
-              </div>
+              <p style={{ margin: 0 }}>
+                Limewash is more than just a paint finish. It is an art that transforms ordinary walls into beautiful, character-filled surfaces, creating a unique atmosphere through natural tonal variations, subtle movement and distinctive texture.
+              </p>
+              <p style={{ margin: 0 }}>
+                Whether you are looking to create a luxurious living room, an elegant bedroom, a sophisticated reception area or a striking feature wall, our specialist limewash application can help bring your vision to life.
+              </p>
+              <p style={{ margin: 0 }}>
+                Our ambition is simple: to make exceptional limewash finishes accessible to homeowners, designers and businesses throughout London, Greater London and Surrey.
+              </p>
             </div>
           </div>
         </div>
@@ -666,24 +669,8 @@ export function LimewashSpecialist() {
         `}</style>
         <div className="w">
           <div className="lw-trans-head rvl in">
-            <h2>{pageData.galleryTitle}</h2>
-            <p className="lead">{pageData.galleryLead}</p>
-          </div>
-
-          <div className="chips rvl in" id="chips">
-            {activeGalleryCats.map((cat) => {
-              const count = activeGalleryProjects.filter((p) => cat === 'All' || p.cat === cat).length;
-              return (
-                <button
-                  key={cat}
-                  className={cat === curGalleryCat ? 'on' : ''}
-                  onClick={() => setCurGalleryCat(cat)}
-                >
-                  {cat}
-                  <small>{count}</small>
-                </button>
-              );
-            })}
+            <h2>Limewash Transformations</h2>
+            <p className="lead">See the difference a natural limewash finish can make.</p>
           </div>
 
           <div className="lw-showcase-list">
@@ -812,11 +799,6 @@ export function LimewashSpecialist() {
             font-size: 0.92rem;
           }
           @media (max-width: 960px) {
-            #spaces .lw-services-grid {
-              grid-template-columns: repeat(2, minmax(0, 1fr));
-            }
-          }
-          @media (max-width: 600px) {
             #spaces .lw-services-grid {
               grid-template-columns: 1fr;
             }

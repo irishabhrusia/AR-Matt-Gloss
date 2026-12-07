@@ -115,6 +115,7 @@ export default function AdminDashboard() {
   const [editingPortfolio, setEditingPortfolio] = useState(null);
 
   const [showReviewModal, setShowReviewModal] = useState(false);
+  const [reviewRating, setReviewRating] = useState(5);
   const [editingReview, setEditingReview] = useState(null);
 
   // Centered custom notification & confirmation modals (replaces browser alert/confirm)
@@ -1531,7 +1532,7 @@ export default function AdminDashboard() {
             {activeTab === 'reviews' && (
               <button
                 type="button"
-                onClick={() => { setEditingReview(null); setShowReviewModal(true); }}
+                onClick={() => { setEditingReview(null); setReviewRating(5); setShowReviewModal(true); }}
                 className="ar-btn ar-btn-primary"
               >
                 <Plus size={16} />
@@ -1643,7 +1644,7 @@ export default function AdminDashboard() {
               </button>
               <button
                 type="button"
-                onClick={() => { setEditingReview(null); setShowReviewModal(true); }}
+                onClick={() => { setEditingReview(null); setReviewRating(5); setShowReviewModal(true); }}
                 className="ar-quick-action-btn"
               >
                 <Star size={15} style={{ color: '#505050' }} />
@@ -2561,7 +2562,7 @@ export default function AdminDashboard() {
                 </a>
                 <button
                   type="button"
-                  onClick={() => { setEditingReview(null); setShowReviewModal(true); }}
+                  onClick={() => { setEditingReview(null); setReviewRating(5); setShowReviewModal(true); }}
                   style={{ padding: '9px 16px', borderRadius: '8px', background: '#f8fafc', color: '#334155', border: '1px solid #cbd5e1', fontSize: '0.84rem', fontWeight: 700, cursor: 'pointer' }}
                 >
                   + Add Review
@@ -2610,7 +2611,10 @@ export default function AdminDashboard() {
                 >
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                      <span style={{ color: '#8F9C95', fontSize: '1rem', letterSpacing: '2px' }}>★★★★★</span>
+                      <span style={{ color: '#f59e0b', fontSize: '1rem', letterSpacing: '2px' }}>
+                        {'★'.repeat(Math.min(5, Math.max(1, Number(rev.rating || 5))))}
+                        <span style={{ color: '#d1d5db' }}>{'★'.repeat(5 - Math.min(5, Math.max(1, Number(rev.rating || 5))))}</span>
+                      </span>
                       <strong style={{ color: '#505050', fontSize: '1rem' }}>{rev.n}</strong>
                       <span style={{ fontSize: '0.8rem', color: '#787878' }}>📍 {rev.l}</span>
                       <span style={{ background: '#F4F5F4', color: '#505050', fontSize: '0.72rem', padding: '2px 8px', borderRadius: '4px', fontWeight: 700 }}>
@@ -2635,7 +2639,7 @@ export default function AdminDashboard() {
                       {rev.active ? '● Live' : 'Hidden'}
                     </button>
                     <button
-                      onClick={() => { setEditingReview(rev); setShowReviewModal(true); }}
+                      onClick={() => { setEditingReview(rev); setReviewRating(rev.rating || 5); setShowReviewModal(true); }}
                       style={{ padding: '6px 12px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
                     >
                        Edit
@@ -4630,6 +4634,36 @@ export default function AdminDashboard() {
               <div>
                 <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569' }}>Services Done (comma-separated)</label>
                 <input name="t" defaultValue={(editingReview?.t || ['Interior']).join(', ')} style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', border: '1px solid #cbd5e1' }} />
+              </div>
+
+              <div>
+                <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', display: 'block', marginBottom: '6px' }}>Star Rating</label>
+                <input type="hidden" name="rating" value={reviewRating} />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      type="button"
+                      onClick={() => setReviewRating(star)}
+                      aria-label={`Rate ${star} out of 5 stars`}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        padding: '2px',
+                        cursor: 'pointer',
+                        fontSize: '1.65rem',
+                        lineHeight: 1,
+                        color: star <= reviewRating ? '#f59e0b' : '#cbd5e1',
+                        transition: 'transform 0.15s ease, color 0.15s ease',
+                      }}
+                    >
+                      ★
+                    </button>
+                  ))}
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#475569', marginLeft: '6px' }}>
+                    {reviewRating} / 5
+                  </span>
+                </div>
               </div>
 
               <div>

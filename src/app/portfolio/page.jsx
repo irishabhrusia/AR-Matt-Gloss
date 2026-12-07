@@ -19,7 +19,7 @@ export function Portfolio() {
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [phoneVal, setPhoneVal] = useState('');
 
-  useReveal([curCategory]);
+  useReveal([curCategory, projectsList]);
 
   useEffect(() => {
     fetch('/api/portfolio')
@@ -59,11 +59,11 @@ export function Portfolio() {
     if (lightboxIdx === null) return;
     function onKeyDown(e) {
       if (e.key === 'Escape') setLightboxIdx(null);
-      if (e.key === 'ArrowLeft') {
-        setLightboxIdx((prev) => (prev - 1 + allPhotos.length) % allPhotos.length);
-      }
-      if (e.key === 'ArrowRight') {
-        setLightboxIdx((prev) => (prev + 1) % allPhotos.length);
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        setLightboxIdx((prev) => {
+          const pairStart = Math.floor(prev / 2) * 2;
+          return prev === pairStart ? pairStart + 1 : pairStart;
+        });
       }
     }
     window.addEventListener('keydown', onKeyDown);
@@ -215,26 +215,6 @@ export function Portfolio() {
               <div><b data-n={pageData.stat3Value}>0</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Sticky filter bar */}
-      <div className="fb" id="fb">
-        <div className="w">
-          {CATEGORIES.map((g) => (
-            <button
-              key={g}
-              type="button"
-              className={g === curCategory ? 'on' : ''}
-              onClick={() => setCurCategory(g)}
-            >
-              {g}
-              <small>{getFilteredCount(g)}</small>
-            </button>
-          ))}
-          <span className="cnt" id="ct">
-            {activeProjectsCount * 2} photos · {activeProjectsCount} projects
-          </span>
         </div>
       </div>
 
@@ -433,7 +413,10 @@ export function Portfolio() {
           aria-label="Previous"
           onClick={(e) => {
             e.stopPropagation();
-            setLightboxIdx((lightboxIdx - 1 + allPhotos.length) % allPhotos.length);
+            setLightboxIdx((prev) => {
+              const pairStart = Math.floor(prev / 2) * 2;
+              return prev === pairStart ? pairStart + 1 : pairStart;
+            });
           }}
         >
           ‹
@@ -449,7 +432,10 @@ export function Portfolio() {
           aria-label="Next"
           onClick={(e) => {
             e.stopPropagation();
-            setLightboxIdx((lightboxIdx + 1) % allPhotos.length);
+            setLightboxIdx((prev) => {
+              const pairStart = Math.floor(prev / 2) * 2;
+              return prev === pairStart ? pairStart + 1 : pairStart;
+            });
           }}
         >
           ›
