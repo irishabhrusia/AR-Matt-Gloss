@@ -37,7 +37,7 @@ const HOME_SERVICE_CARDS = [
     ],
   },
   {
-    slug: 'exterior-painting',
+    slug: 'exterior-painting', 
     title: 'Exterior Painting',
     popular: false,
     bg: '#FFFFFF',
