@@ -8,7 +8,6 @@ import { usePageStyle } from '@/hooks/usePageStyle';
 import { useReveal } from '@/hooks/useReveal';
 import {
   TESTIMONIALS,
-  TESTIMONIAL_LOCATIONS,
   TESTIMONIAL_PHRASES
 } from '@/data/testimonialsData';
 
@@ -300,25 +299,6 @@ export function Testimonials() {
               })}
             </div>
           )}
-        </div>
-      </section>
-
-      <section className="testimonials-areas">
-        <div className="w">
-          <div className="hd rvl">
-            <div>
-              <div className="eb">{pageData.areasEyebrow}</div>
-              <h2>{pageData.areasTitle}</h2>
-            </div>
-            <p className="lead">
-              {pageData.areasLead}
-            </p>
-          </div>
-          <div className="ar rvl" id="ar">
-            {TESTIMONIAL_LOCATIONS.map((loc, i) => (
-              <span key={i}>{loc}</span>
-            ))}
-          </div>
         </div>
       </section>
 

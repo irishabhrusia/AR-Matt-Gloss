@@ -322,12 +322,6 @@ export function LimewashSpecialist() {
   const activeAccordions = Array.isArray(pageData.editorialAccordions) && pageData.editorialAccordions.length > 0
     ? pageData.editorialAccordions
     : DEFAULT_LIMEWASH_PAGE.editorialAccordions;
-  const activeValues = Array.isArray(pageData.valuesStrip) && pageData.valuesStrip.length > 0
-    ? pageData.valuesStrip
-    : DEFAULT_LIMEWASH_PAGE.valuesStrip;
-  const activeProcessSteps = Array.isArray(pageData.processSteps) && pageData.processSteps.length > 0
-    ? pageData.processSteps
-    : DEFAULT_LIMEWASH_PAGE.processSteps;
   const activeGalleryProjects = (
     Array.isArray(pageData.galleryProjects) && pageData.galleryProjects.length > 0
       ? pageData.galleryProjects
@@ -568,17 +562,6 @@ export function LimewashSpecialist() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="lw-values-strip" aria-label="Our limewash approach">
-        <div className="w">
-          {activeValues.map((val, vi) => (
-            <span key={vi} style={{ display: 'contents' }}>
-              <span>{val}</span>
-              {vi < activeValues.length - 1 && <i aria-hidden="true"></i>}
-            </span>
-          ))}
         </div>
       </section>
 
@@ -851,27 +834,6 @@ export function LimewashSpecialist() {
           <p className="lw-spaces-smallprint">
             {pageData.spacesSmallprint || 'Every project is approached individually to achieve a finish that complements the character and lighting of the space.'}
           </p>
-        </div>
-      </section>
-
-      {/* Our process */}
-      <section className="lw-process">
-        <div className="w">
-          <div className="hd rvl">
-            <div>
-              <div className="eb">{pageData.processEyebrow}</div>
-              <h2>{pageData.processTitle}</h2>
-            </div>
-            <p className="lead">{pageData.processLead}</p>
-          </div>
-          <div className="steps rvl">
-            {activeProcessSteps.map((st, idx) => (
-              <div className="st" key={idx}>
-                <h3>{st.title}</h3>
-                <p>{st.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
