@@ -136,12 +136,18 @@ export async function updateAdminCredentials({ currentPassword, newUsername, new
         doc.passwordHash = nextPasswordHash;
         await doc.save();
       }
-      // Keep local mirror synced as well
-      saveStoredAdminConfig({
-        username: cleanUsername,
-        passwordHash: nextPasswordHash,
-        updatedAt: doc.updatedAt || updatedAt,
-      });
+      // Keep local mirror synced as well (ignore read-only filesystem errors on serverless)
+      try {
+        saveStoredAdminConfig({
+          username: cleanUsername,
+          passwordHash: nextPasswordHash,
+          updatedAt: doc.updatedAt || updatedAt,
+        });
+      } catch (mirrorErr) {
+        if (mirrorErr?.code !== 'EROFS' && mirrorErr?.code !== 'EACCES') {
+          console.error('Error syncing local AdminConfig mirror:', mirrorErr.message);
+        }
+      }
       return {
         username: cleanUsername,
         isCustom: true,
@@ -153,11 +159,22 @@ export async function updateAdminCredentials({ currentPassword, newUsername, new
     console.error('Error saving AdminConfig to MongoDB:', err.message);
   }
 
-  saveStoredAdminConfig({
-    username: cleanUsername,
-    passwordHash: nextPasswordHash,
-    updatedAt,
-  });
+  try {
+    saveStoredAdminConfig({
+      username: cleanUsername,
+      passwordHash: nextPasswordHash,
+      updatedAt,
+    });
+  } catch (err) {
+    if (err?.code === 'EROFS' || err?.code === 'EACCES') {
+      const fsErr = new Error(
+        'Cannot save credentials to local file on a read-only filesystem. Please ensure MongoDB is connected.'
+      );
+      fsErr.statusCode = 503;
+      throw fsErr;
+    }
+    throw err;
+  }
 
   return {
     username: cleanUsername,
