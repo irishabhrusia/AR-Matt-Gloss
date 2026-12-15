@@ -351,17 +351,95 @@ export function ServiceDetailPageEditor({ slug, settings, setSettings, onSave })
             const label = Array.isArray(ph) ? ph[1] : (ph.label || '');
             return (
               <div key={idx} style={{ background: '#F9F9F9', padding: '12px', borderRadius: '10px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
                   <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b' }}>PHOTO {idx + 1}</span>
-                  {photos.length > 1 && (
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                    {photos.length > 1 && (
+                      <select
+                        aria-label={`Move photo ${idx + 1} to position`}
+                        value={idx + 1}
+                        onChange={(e) => {
+                          const targetIdx = Number(e.target.value) - 1;
+                          if (Number.isNaN(targetIdx) || targetIdx < 0 || targetIdx >= photos.length || targetIdx === idx) return;
+                          const next = [...photos];
+                          const [moved] = next.splice(idx, 1);
+                          next.splice(targetIdx, 0, moved);
+                          updateField('photos', next);
+                        }}
+                        style={{
+                          padding: '3px 6px',
+                          borderRadius: '6px',
+                          border: '1px solid #cbd5e1',
+                          background: '#ffffff',
+                          color: '#334155',
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {photos.map((_, posIdx) => (
+                          <option key={posIdx} value={posIdx + 1}>
+                            #{posIdx + 1}
+                          </option>
+                        ))}
+                      </select>
+                    )}
                     <button
                       type="button"
-                      style={removeBtnStyle}
-                      onClick={() => updateField('photos', photos.filter((_, i) => i !== idx))}
+                      disabled={idx === 0}
+                      title="Move up"
+                      onClick={() => {
+                        if (idx === 0) return;
+                        const next = [...photos];
+                        [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                        updateField('photos', next);
+                      }}
+                      style={{
+                        padding: '3px 7px',
+                        borderRadius: '6px',
+                        border: '1px solid #cbd5e1',
+                        background: idx === 0 ? '#f1f5f9' : '#ffffff',
+                        color: idx === 0 ? '#94a3b8' : '#334155',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        cursor: idx === 0 ? 'not-allowed' : 'pointer',
+                      }}
                     >
-                      Remove
+                      ↑
                     </button>
-                  )}
+                    <button
+                      type="button"
+                      disabled={idx === photos.length - 1}
+                      title="Move down"
+                      onClick={() => {
+                        if (idx === photos.length - 1) return;
+                        const next = [...photos];
+                        [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                        updateField('photos', next);
+                      }}
+                      style={{
+                        padding: '3px 7px',
+                        borderRadius: '6px',
+                        border: '1px solid #cbd5e1',
+                        background: idx === photos.length - 1 ? '#f1f5f9' : '#ffffff',
+                        color: idx === photos.length - 1 ? '#94a3b8' : '#334155',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        cursor: idx === photos.length - 1 ? 'not-allowed' : 'pointer',
+                      }}
+                    >
+                      ↓
+                    </button>
+                    {photos.length > 1 && (
+                      <button
+                        type="button"
+                        style={removeBtnStyle}
+                        onClick={() => updateField('photos', photos.filter((_, i) => i !== idx))}
+                      >
+                        Remove
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <Field
                   label="Room / Section Label"
@@ -615,17 +693,95 @@ export function LimewashPageEditor({ settings, setSettings, onSave }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
           {galleryProjects.map((gp, idx) => (
             <div key={idx} style={{ background: '#F9F9F9', padding: '12px', borderRadius: '10px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#64748b' }}>PHOTO {idx + 1}</span>
-                {galleryProjects.length > 1 && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  {galleryProjects.length > 1 && (
+                    <select
+                      aria-label={`Move photo ${idx + 1} to position`}
+                      value={idx + 1}
+                      onChange={(e) => {
+                        const targetIdx = Number(e.target.value) - 1;
+                        if (Number.isNaN(targetIdx) || targetIdx < 0 || targetIdx >= galleryProjects.length || targetIdx === idx) return;
+                        const next = [...galleryProjects];
+                        const [moved] = next.splice(idx, 1);
+                        next.splice(targetIdx, 0, moved);
+                        updateField('galleryProjects', next);
+                      }}
+                      style={{
+                        padding: '3px 6px',
+                        borderRadius: '6px',
+                        border: '1px solid #cbd5e1',
+                        background: '#ffffff',
+                        color: '#334155',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {galleryProjects.map((_, posIdx) => (
+                        <option key={posIdx} value={posIdx + 1}>
+                          #{posIdx + 1}
+                        </option>
+                      ))}
+                    </select>
+                  )}
                   <button
                     type="button"
-                    style={removeBtnStyle}
-                    onClick={() => updateField('galleryProjects', galleryProjects.filter((_, i) => i !== idx))}
+                    disabled={idx === 0}
+                    title="Move up"
+                    onClick={() => {
+                      if (idx === 0) return;
+                      const next = [...galleryProjects];
+                      [next[idx - 1], next[idx]] = [next[idx], next[idx - 1]];
+                      updateField('galleryProjects', next);
+                    }}
+                    style={{
+                      padding: '3px 7px',
+                      borderRadius: '6px',
+                      border: '1px solid #cbd5e1',
+                      background: idx === 0 ? '#f1f5f9' : '#ffffff',
+                      color: idx === 0 ? '#94a3b8' : '#334155',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      cursor: idx === 0 ? 'not-allowed' : 'pointer',
+                    }}
                   >
-                    Remove
+                    ↑
                   </button>
-                )}
+                  <button
+                    type="button"
+                    disabled={idx === galleryProjects.length - 1}
+                    title="Move down"
+                    onClick={() => {
+                      if (idx === galleryProjects.length - 1) return;
+                      const next = [...galleryProjects];
+                      [next[idx], next[idx + 1]] = [next[idx + 1], next[idx]];
+                      updateField('galleryProjects', next);
+                    }}
+                    style={{
+                      padding: '3px 7px',
+                      borderRadius: '6px',
+                      border: '1px solid #cbd5e1',
+                      background: idx === galleryProjects.length - 1 ? '#f1f5f9' : '#ffffff',
+                      color: idx === galleryProjects.length - 1 ? '#94a3b8' : '#334155',
+                      fontSize: '0.72rem',
+                      fontWeight: 700,
+                      cursor: idx === galleryProjects.length - 1 ? 'not-allowed' : 'pointer',
+                    }}
+                  >
+                    ↓
+                  </button>
+                  {galleryProjects.length > 1 && (
+                    <button
+                      type="button"
+                      style={removeBtnStyle}
+                      onClick={() => updateField('galleryProjects', galleryProjects.filter((_, i) => i !== idx))}
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <Field

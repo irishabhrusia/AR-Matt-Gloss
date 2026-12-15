@@ -2434,6 +2434,20 @@ export default function AdminDashboard() {
               </div>
             </div>
 
+            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
+              <PortfolioPageEditor
+                settings={settings}
+                setSettings={setSettings}
+                onSave={handleSaveSettings}
+              />
+              {renderLiveBrowserPreview({
+                path: '/portfolio',
+                previewTitle: 'Portfolio Page Live Preview',
+                actionLabel: 'Save Portfolio Copy',
+                onAction: () => handleSaveSettings('Portfolio Page'),
+              })}
+            </div>
+
             {/* Filter pills */}
             <div style={{ display: 'flex', gap: '10px' }}>
               {['All', 'Interior', 'Exterior'].map((cat) => (
@@ -2499,7 +2513,29 @@ export default function AdminDashboard() {
                         >
                           {prj.active ? '● Live' : 'Hidden'}
                         </button>
-                        <div style={{ display: 'flex', gap: '6px' }}>
+                        <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                          {portfolio.length > 1 && (
+                            <select
+                              aria-label={`Move ${prj.title} to position`}
+                              value={portfolio.findIndex((item) => (item.id || item._id) === (prj.id || prj._id)) + 1}
+                              onChange={(e) => {
+                                const currentIdx = portfolio.findIndex((item) => (item.id || item._id) === (prj.id || prj._id));
+                                const targetIdx = Number(e.target.value) - 1;
+                                if (currentIdx === -1 || Number.isNaN(targetIdx) || targetIdx < 0 || targetIdx >= portfolio.length || targetIdx === currentIdx) return;
+                                const next = [...portfolio];
+                                const [moved] = next.splice(currentIdx, 1);
+                                next.splice(targetIdx, 0, moved);
+                                setPortfolio(next);
+                              }}
+                              style={{ padding: '4px 6px', borderRadius: '6px', background: '#ffffff', border: '1px solid #cbd5e1', fontSize: '0.74rem', fontWeight: 700, cursor: 'pointer' }}
+                            >
+                              {portfolio.map((_, posIdx) => (
+                                <option key={posIdx} value={posIdx + 1}>
+                                  #{posIdx + 1}
+                                </option>
+                              ))}
+                            </select>
+                          )}
                           <button
                             onClick={() => { setEditingPortfolio(prj); setShowPortfolioModal(true); }}
                             style={{ padding: '5px 10px', borderRadius: '6px', background: '#f8fafc', border: '1px solid #cbd5e1', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer' }}
@@ -2517,20 +2553,6 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                 ))}
-            </div>
-
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
-              <PortfolioPageEditor
-                settings={settings}
-                setSettings={setSettings}
-                onSave={handleSaveSettings}
-              />
-              {renderLiveBrowserPreview({
-                path: '/portfolio',
-                previewTitle: 'Portfolio Page Live Preview',
-                actionLabel: 'Save Portfolio Copy',
-                onAction: () => handleSaveSettings('Portfolio Page'),
-              })}
             </div>
 
           </div>

@@ -119,13 +119,15 @@ function BeforeAfterAutoSlider({ items, title, onEnlargeIdx }) {
                 flexShrink: 0,
               }}
             >
-              <img
-                src={item.url}
-                alt={`${title} ${semanticIdx === 0 ? 'before' : 'after'} decorating`}
-                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                loading="eager"
-                draggable={false}
-              />
+              {item.url ? (
+                <img
+                  src={item.url}
+                  alt={`${title} ${semanticIdx === 0 ? 'before' : 'after'} decorating`}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  loading="eager"
+                  draggable={false}
+                />
+              ) : null}
             </div>
           );
         })}
