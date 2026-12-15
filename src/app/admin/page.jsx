@@ -404,8 +404,15 @@ export default function AdminDashboard() {
     }
   };
 
+  const [publishConfirm, setPublishConfirm] = useState(null);
+
   // Save Settings handler
-  const handleSaveSettings = async (sectionName = 'Settings') => {
+  const handleSaveSettings = (sectionName = 'Settings') => {
+    setPublishConfirm({ sectionName });
+  };
+
+  const executeSaveSettings = async (sectionName = 'Settings') => {
+    setPublishConfirm(null);
     try {
       const res = await fetch('/api/settings', {
         method: 'PUT',
@@ -4855,6 +4862,76 @@ export default function AdminDashboard() {
                 }}
               >
                 Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {publishConfirm && (
+        <div
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.55)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 9999,
+            padding: '16px',
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: '16px',
+              padding: '24px 28px',
+              maxWidth: '420px',
+              width: '100%',
+              boxShadow: '0 24px 48px rgba(0, 0, 0, 0.2)',
+              border: '1px solid #e2e8f0',
+              textAlign: 'center',
+            }}
+          >
+            <h3 style={{ margin: '0 0 8px', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a' }}>
+              Confirm Live Update
+            </h3>
+            <p style={{ margin: '0 0 22px', fontSize: '0.92rem', color: '#475569', lineHeight: 1.5 }}>
+              Do you really want to publish <strong>{publishConfirm.sectionName}</strong> changes to the live website?
+            </p>
+            <div style={{ display: 'flex', gap: '10px', justifyContent: 'center' }}>
+              <button
+                type="button"
+                onClick={() => setPublishConfirm(null)}
+                style={{
+                  padding: '10px 20px',
+                  borderRadius: '10px',
+                  background: '#f1f5f9',
+                  color: '#334155',
+                  fontWeight: 700,
+                  fontSize: '0.88rem',
+                  border: '1px solid #cbd5e1',
+                  cursor: 'pointer',
+                }}
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => executeSaveSettings(publishConfirm.sectionName)}
+                style={{
+                  padding: '10px 22px',
+                  borderRadius: '10px',
+                  background: '#12251F',
+                  color: '#ffffff',
+                  fontWeight: 700,
+                  fontSize: '0.88rem',
+                  border: 'none',
+                  cursor: 'pointer',
+                }}
+              >
+                Yes, Publish
               </button>
             </div>
           </div>

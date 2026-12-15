@@ -164,6 +164,7 @@ function BeforeAfterAutoSlider({ items, title, onEnlargeIdx }) {
             <button
               key={label}
               type="button"
+              suppressHydrationWarning
               onClick={() => handleSelectSlide(idx)}
               aria-label={`Show ${title} ${label}`}
               aria-pressed={isCurrent}
@@ -187,6 +188,7 @@ function BeforeAfterAutoSlider({ items, title, onEnlargeIdx }) {
 
       <button
         type="button"
+        suppressHydrationWarning
         className="work-compare-enlarge"
         aria-label={`View ${title} full size`}
         onClick={() => onEnlargeIdx(safeIdx)}
@@ -282,6 +284,7 @@ function BeforeAfterFrame({ beforeItem, afterItem, title, onEnlarge }) {
 
       <button
         type="button"
+        suppressHydrationWarning
         className="work-compare-enlarge"
         aria-label={`View ${title} full size`}
         onPointerDown={(e) => e.stopPropagation()}
@@ -414,9 +417,9 @@ export function ServiceDetail({ slug: propSlug }) {
           <div className="hh">
             <p className="lead">{pageData.lead}</p>
             <div className="hs stats rvl">
-              <div><b data-n={activeIncluded.length}>0</b><span>{pageData.stat1Label}</span></div>
-              <div><b data-n={activePhotos.length}>0</b><span>{pageData.stat2Label}</span></div>
-              <div><b data-n={pageData.stat3Value}>0</b><span>{pageData.stat3Label}</span></div>
+              <div><b data-n={activeIncluded.length}>{activeIncluded.length}</b><span>{pageData.stat1Label}</span></div>
+              <div><b data-n={activePhotos.length}>{activePhotos.length}</b><span>{pageData.stat2Label}</span></div>
+              <div><b data-n={pageData.stat3Value}>{pageData.stat3Value}</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
         </div>
@@ -472,6 +475,7 @@ export function ServiceDetail({ slug: propSlug }) {
                 <button
                   key={c}
                   type="button"
+                  suppressHydrationWarning
                   className={c === activeWorkCat ? 'active' : ''}
                   aria-pressed={c === activeWorkCat}
                   onClick={() => setActiveWorkCat(c)}
@@ -507,6 +511,7 @@ export function ServiceDetail({ slug: propSlug }) {
                       </span>
                       <button
                         type="button"
+                        suppressHydrationWarning
                         className="btn p work-case-btn"
                         onClick={() => openLightbox(group.items, group.items.length > 1 ? 1 : 0, group.title)}
                       >

@@ -174,6 +174,118 @@ export function Footer() {
           </div>
         </div>
 
+        {/* London Locations */}
+        <div
+          className="site-footer-locations"
+          style={{
+            marginTop: '2.5rem',
+            paddingTop: '1.75rem',
+            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+          }}
+        >
+          <h4
+            style={{
+              fontSize: '0.75rem',
+              textTransform: 'uppercase',
+              letterSpacing: '0.12em',
+              marginBottom: '1rem',
+              opacity: 0.7,
+            }}
+          >
+            London Locations
+          </h4>
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: '0.35rem 1.5rem',
+              fontSize: '0.82rem',
+              lineHeight: 1.6,
+              opacity: 0.78,
+            }}
+          >
+            {[
+              'Kensington',
+              'Chelsea',
+              'Slone Square',
+              'Notting Hill',
+              'Holland Park',
+              'Earls Court',
+              'Belgravia',
+              'Westminster',
+              'Oxford Street',
+              'Bond Street',
+              'Soho',
+              'Fitzrovia',
+              'Covent Garden',
+              'Green Park',
+              'Marble Arch',
+              'Pimlico',
+              'Bayswater',
+              'Marylebone',
+              'Baker Street',
+              'Paddington',
+              'Holbron',
+              'City Of London',
+              'Canary Wharf',
+              'Maida Vale',
+              'St John’s Wood',
+              'Camden Town',
+              'Belsize Park',
+              'Hampstead',
+              'Fulham',
+              'Hammersmith',
+              'Barons Court',
+              'Sheherd’s Bush',
+              'Ravenscourt',
+              'Chiswick',
+              'Stamford Brook',
+              'Turnham Green',
+              'Acton',
+              'Ealing',
+              'Battersea',
+              'Clapham',
+              'Wandsworth',
+              'Richmond',
+              'Kew',
+              'Sheen',
+              'Barnes',
+              'Putney',
+              'Petersham',
+              'Mortlake',
+              'St Margarets',
+              'Kingston',
+              'Teddington',
+              'Hampton',
+              'Twickenham',
+              'Wimbledon',
+              'Golders Green',
+              'Archway',
+              'Finsbury',
+              'Islington',
+              'Kilbrun',
+              'Willesden',
+              'Cricklewood',
+              'Hendon',
+              'Finchley',
+              'Muswell Hill',
+              'Southgate',
+              'Wembley',
+            ].map((loc, idx) => (
+              <Link
+                key={idx}
+                href="/contact"
+                style={{
+                  color: 'inherit',
+                  textDecoration: 'none',
+                }}
+              >
+                {loc}
+              </Link>
+            ))}
+          </div>
+        </div>
+
         {/* Full-Width Architectural Brand Watermark */}
         <div className="site-footer-watermark" aria-hidden="true">
           {data.watermarkText || 'AR MATT & GLOSS'}

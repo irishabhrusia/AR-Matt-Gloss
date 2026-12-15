@@ -47,6 +47,16 @@ const nextConfig = {
         destination: '/services/:slug',
         permanent: true,
       },
+      {
+        source: '/limewash-specialist',
+        destination: '/services/limewash-specialist',
+        permanent: true,
+      },
+      {
+        source: '/limewash-specialist.html',
+        destination: '/services/limewash-specialist',
+        permanent: true,
+      },
     ];
   },
 };
