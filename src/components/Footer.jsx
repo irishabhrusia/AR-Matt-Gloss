@@ -185,11 +185,16 @@ export function Footer() {
         >
           <h4
             style={{
-              fontSize: '0.75rem',
+              fontSize: '1.05rem',
+              fontWeight: 900,
+              color: '#c5a880',
               textTransform: 'uppercase',
-              letterSpacing: '0.12em',
-              marginBottom: '1rem',
-              opacity: 0.7,
+              letterSpacing: '0.14em',
+              marginBottom: '1.1rem',
+              paddingBottom: '4px',
+              borderBottom: '2px solid #c5a880',
+              display: 'inline-block',
+              opacity: 1,
             }}
           >
             London Locations

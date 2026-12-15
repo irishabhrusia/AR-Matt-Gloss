@@ -6,217 +6,46 @@
       {
         "hex": "#FFC62E",
         "name": "Sunshine",
-        "active": true
+        "active": true,
+        "_id": "6b03e866052ec8eeee98a3ea"
       },
       {
         "hex": "#E8663D",
         "name": "Terracotta",
-        "active": true
+        "active": true,
+        "_id": "6b03e866052ec8eeee98a3eb"
       },
       {
         "hex": "#2F6B57",
         "name": "Forest",
-        "active": true
+        "active": true,
+        "_id": "6b03e866052ec8eeee98a3ec"
       },
       {
         "hex": "#6C9BD1",
         "name": "Sky blue",
-        "active": true
+        "active": true,
+        "_id": "6b03e866052ec8eeee98a3ed"
       },
       {
         "hex": "#F2A7B8",
         "name": "Blush",
-        "active": true
+        "active": true,
+        "_id": "6b03e866052ec8eeee98a3ee"
       },
       {
         "hex": "#12B5B0",
         "name": "Teal",
-        "active": true
+        "active": true,
+        "_id": "6b03e866052ec8eeee98a3ef"
       },
       {
         "hex": "#8B4DFF",
         "name": "Violet",
-        "active": true
-      },
-      {
-        "hex": "#8F9C95",
-        "name": "Light Grey",
-        "active": true
+        "active": true,
+        "_id": "6b03e866052ec8eeee98a3f0"
       }
     ]
-  },
-  "hero": {
-    "headline": "Make your walls unforgettable.",
-    "subheading": "Grab the roller. Paint this wall.",
-    "description": "28+ years. 1,247 happy clients. 4.9/5. Professional interior & exterior painting, limewash and spray finishes across London and Surrey. Fully insured, spotlessly tidy.",
-    "primaryCtaText": "Get a free quote",
-    "primaryCtaLink": "#contact",
-    "secondaryCtaText": "Browse portfolio",
-    "secondaryCtaLink": "/portfolio",
-    "phoneBadge": "07309 092376",
-    "statsYears": "28+",
-    "statsClients": "1,247",
-    "statsRating": "4.9/5"
-  },
-  "home": {
-    "marquee": [
-      "Interior",
-      "Exterior",
-      "Limewash",
-      "Wallpaper",
-      "Feature walls",
-      "Spray painting"
-    ],
-    "servicesIntro": {
-      "eyebrow": "Services · What we do best",
-      "headline": "Decorating, done properly.",
-      "subtitle": "Every home has a story. Choose what you’d like to transform and explore the finishes we do best."
-    },
-    "portfolioIntro": {
-      "eyebrow": "Recent projects",
-      "headline": "The finish is everything.",
-      "lead": "A curated look at completed projects. Browse the finished results here, or visit our portfolio for the full before-and-after stories.",
-      "ctaText": "View the full portfolio",
-      "ctaLink": "/portfolio"
-    },
-    "limewash": {
-      "image": "https://images.pexels.com/photos/27522843/pexels-photo-27522843/free-photo-of-studio-with-limewash-textured-walls-and-wood-armchair.jpeg?auto=compress&cs=tinysrgb&w=1350",
-      "caption": "Limewash inspiration · texture and tone",
-      "matTag1": "THE NATURAL FINISH",
-      "matTag2": "SOFT DEPTH / QUIET CHARACTER",
-      "eyebrow": "The beauty of limewash",
-      "headline": "Walls with a little soul.",
-      "lead": "Not every wall needs to shout. Hand-applied limewash brings soft movement, gentle colour variation and a finish that feels beautifully individual.",
-      "feature1Title": "Soft movement",
-      "feature1Desc": "Subtle, naturally varied tones",
-      "feature2Title": "Rich in character",
-      "feature2Desc": "A finish that changes with the light",
-      "feature3Title": "Made for your space",
-      "feature3Desc": "Personalised colours and application",
-      "ctaText": "Discover limewash finishes",
-      "ctaLink": "/services/limewash-specialist",
-      "microCopy": "Curious about the finish? Explore colours, textures and real transformations."
-    },
-    "why": {
-      "eyebrow": "Why AR Matt & Gloss",
-      "headline": "Quality you can see.",
-      "box1Title": "Work we do",
-      "box1Items": [
-        "Interior painting (walls, ceilings, woodwork)",
-        "Exterior painting (houses, sheds, fences, roof tiles)",
-        "Limewash, wallpaper, feature walls",
-        "Surface preparation & repair"
-      ],
-      "box2Title": "Attitude to work",
-      "box2Items": [
-        "Professional and certified painters",
-        "High-quality materials and finishes",
-        "Fully insured and licensed",
-        "Clean and tidy. Satisfaction guaranteed"
-      ],
-      "statsYears": "28+",
-      "statsClients": "1247",
-      "statsProjects": "1500+",
-      "statsSupport": "24/7"
-    },
-    "process": {
-      "step1Title": "Request a quote",
-      "step1Desc": "Under a minute. No obligation.",
-      "step2Title": "Free consultation",
-      "step2Desc": "Colour advice and a clear price.",
-      "step3Title": "Expert execution",
-      "step3Desc": "Careful prep, precise finish, spotless site.",
-      "step4Title": "Final walk-through",
-      "step4Desc": "We finish when you’re happy."
-    },
-    "testimonialsIntro": {
-      "eyebrow": "What people say",
-      "headline": "Real results. Real homes.",
-      "lead": "Nothing tells the story better than homeowners who’ve lived with our work."
-    },
-    "contactIntro": {
-      "eyebrow": "Quick quote",
-      "headline": "Tell us about your walls.",
-      "lead": "Send a few details and we’ll reply with clear guidance and next steps. Prefer to talk? Call Marcus on 07309 092376."
-    },
-    "faqsTitle": "FAQs",
-    "faqs": [
-      {
-        "q": "Which areas do you cover?",
-        "a": "Greater London, West London and Surrey, plus up to 30 miles outside the M25."
-      },
-      {
-        "q": "Are you insured and licensed?",
-        "a": "Yes, fully insured and licensed, with a satisfaction guarantee on every job."
-      },
-      {
-        "q": "Do you offer colour advice?",
-        "a": "Yes. Free colour consultations come with every quote."
-      }
-    ]
-  },
-  "about": {
-    "tagline": "WHO WE ARE",
-    "headline": "Quality you can see.",
-    "subtitle": "Passionate painters and decorating specialists dedicated to bringing craftsmanship, care, and clean luxury to every home.",
-    "bgImage": "https://images.pexels.com/photos/27522843/pexels-photo-27522843/free-photo-of-studio-with-limewash-textured-walls-and-wood-armchair.jpeg?auto=compress&cs=tinysrgb&w=1350",
-    "storyTitle": "Our Story & Heritage",
-    "storyText": "Over nearly three decades, AR Matt & Gloss Decorators has grown from a dedicated local family business into London and Surrey’s premier independent decorating company. We combine time-honoured brush skills with the finest modern mineral and spray finishes.",
-    "stats": [
-      {
-        "number": "28",
-        "suffix": "+",
-        "label": "Years of experience"
-      },
-      {
-        "number": "1247",
-        "suffix": "",
-        "label": "Happy clients"
-      },
-      {
-        "number": "1500",
-        "suffix": "+",
-        "label": "Projects completed"
-      },
-      {
-        "number": "24/7",
-        "suffix": "",
-        "label": "Customer support"
-      }
-    ],
-    "values": [
-      {
-        "title": "Spotless Cleanliness",
-        "desc": "Full furniture & floor protection. Tidy every night.",
-        "icon": "🧹"
-      },
-      {
-        "title": "Licensed & Insured",
-        "desc": "Comprehensive £5M liability cover for total peace of mind.",
-        "icon": "🛡️"
-      },
-      {
-        "title": "Artisan Preparation",
-        "desc": "90% of a lasting finish is in meticulous surface prep.",
-        "icon": "🎨"
-      },
-      {
-        "title": "Guaranteed Results",
-        "desc": "We only finish when you are 100% delighted.",
-        "icon": "⭐"
-      }
-    ]
-  },
-  "announcement": {
-    "enabled": false,
-    "text": "✨ Free In-Home Colour Consultation with every Spring booking!",
-    "link": "/contact"
-  },
-  "whatsapp": {
-    "enabled": true,
-    "phone": "447309092376",
-    "message": "Hello AR Matt & Gloss! I would like to enquire about painting and decorating services.",
-    "label": "Chat with Decorators"
   },
   "company": {
     "name": "AR Matt & Gloss Decorators",
@@ -228,17 +57,247 @@
     "coverage": "Richmond, Surrey, Central London, and 30 miles around M25"
   },
   "footer": {
+    "calloutKicker": "Free consultation",
+    "calloutHeadline": "Walls finished with",
+    "calloutEm": "craftsmanship.",
+    "subscribeLabel": "Your email for a quote",
     "aboutText": "Professional painters and decorators across Surrey, London and Greater London. We undertake jobs within Greater London areas and up to 30 miles outside M25.",
-    "logoUrl": "https://horizons-cdn.hostinger.com/f595585e-4a4f-4dfc-a114-05631f9697b2/1275896739a421cf642ea5e88346c08b.png",
+    "logoUrl": "",
+    "servicesHeading": "Services",
+    "servicesLinks": [
+      {
+        "label": "Interior Painting",
+        "href": "/services/interior-painting",
+        "_id": "6b03e866052ec8eeee98a3f1"
+      },
+      {
+        "label": "Exterior Painting",
+        "href": "/services/exterior-painting",
+        "_id": "6b03e866052ec8eeee98a3f2"
+      },
+      {
+        "label": "Limewash Specialist",
+        "href": "/services/limewash-specialist",
+        "_id": "6b03e866052ec8eeee98a3f3"
+      },
+      {
+        "label": "Decorative Finishes",
+        "href": "/services/decorative-finishes",
+        "_id": "6b03e866052ec8eeee98a3f4"
+      },
+      {
+        "label": "Spray Refinishing",
+        "href": "/services/cabinet-refinishing",
+        "_id": "6b03e866052ec8eeee98a3f5"
+      },
+      {
+        "label": "Commercial Painting",
+        "href": "/services/commercial-painting",
+        "_id": "6b03e866052ec8eeee98a3f6"
+      }
+    ],
     "contactHeading": "Contact us",
     "phone1": "07309 092376",
-    "phone2": "02034 880652",
+    "phone2": "0987654321",
     "email": "contact@ar-mattandgloss-decorators.com",
     "address": "23 Church Road, Richmond, Surrey TW9 2QA",
     "hoursHeading": "Business hours",
     "hoursWeekday": "Monday to Friday: 8am – 5pm",
     "hoursSaturday": "Saturday: 8am – 5pm",
     "hoursSunday": "Sunday: on request",
-    "copyright": "© 2026 AR Matt & Gloss Decorators"
+    "watermarkText": "AR MATT & GLOSS",
+    "copyright": "© 2026 AR Matt & Gloss Decorators",
+    "bottomLocation": "SURREY · LONDON · GREATER LONDON"
+  },
+  "createdAt": "2026-11-23T07:16:54.067Z",
+  "updatedAt": "2026-12-15T11:23:37.168Z",
+  "__v": 1,
+  "about": {
+    "tagline": "WHO WE ARE",
+    "headline": "Quality you can see.",
+    "subtitle": "Passionate painters and decorating specialists dedicated to bringing craftsmanship, care, and clean luxury to every home.",
+    "bgImage": "https://images.pexels.com/photos/27522843/pexels-photo-27522843/free-photo-of-studio-with-limewash-textured-walls-and-wood-armchair.jpeg?auto=compress&cs=tinysrgb&w=1350",
+    "storyTitle": "Our Story & Heritage",
+    "storyText": "Over nearly three decades, AR Matt & Gloss Decorators has grown from a dedicated local family business into London and Surrey’s premier independent decorating company. We combine time-honoured brush skills with the finest modern mineral and spray finishes.",
+    "stats": [
+      {
+        "number": "28",
+        "suffix": "+",
+        "label": "Years of experience",
+        "_id": "6b0829383017e3fc8884fcdd"
+      },
+      {
+        "number": "1247",
+        "suffix": "",
+        "label": "Happy clients",
+        "_id": "6b0829383017e3fc8884fcde"
+      },
+      {
+        "number": "1500",
+        "suffix": "+",
+        "label": "Projects completed",
+        "_id": "6b0829383017e3fc8884fcdf"
+      },
+      {
+        "number": "24/7",
+        "suffix": "",
+        "label": "Customer support",
+        "_id": "6b0829383017e3fc8884fce0"
+      }
+    ],
+    "values": [
+      {
+        "title": "Spotless Cleanliness",
+        "desc": "Full furniture & floor protection. Tidy every night.",
+        "icon": "🧹",
+        "_id": "6b0829383017e3fc8884fce1"
+      },
+      {
+        "title": "Licensed & Insured",
+        "desc": "Comprehensive £5M liability cover for total peace of mind.",
+        "icon": "🛡️",
+        "_id": "6b0829383017e3fc8884fce2"
+      },
+      {
+        "title": "Artisan Preparation",
+        "desc": "90% of a lasting finish is in meticulous surface prep.",
+        "icon": "🎨",
+        "_id": "6b0829383017e3fc8884fce3"
+      },
+      {
+        "title": "Guaranteed Results",
+        "desc": "We only finish when you are 100% delighted.",
+        "icon": "⭐",
+        "_id": "6b0829383017e3fc8884fce4"
+      }
+    ]
+  },
+  "announcement": {
+    "enabled": false,
+    "text": "✨ Free In-Home Colour Consultation with every Spring booking!",
+    "link": "/contact"
+  },
+  "cloudinary": {
+    "cloudName": "",
+    "apiKey": "",
+    "apiSecret": ""
+  },
+  "hero": {
+    "headline": "",
+    "subheading": "Grab the roller. Paint this wall.",
+    "description": "28+ years. 1,247 happy clients. 4.9/5. Professional interior & exterior painting, limewash and spray finishes across London and Surrey. Fully insured, spotlessly tidy.",
+    "primaryCtaText": "Get a free quote",
+    "primaryCtaLink": "#contact",
+    "secondaryCtaText": "Browse portfolio",
+    "secondaryCtaLink": "/portfolio",
+    "phoneBadge": "07309 092376",
+    "statsYears": "28+",
+    "statsClients": "1,247",
+    "statsRating": "4.9/5"
+  },
+  "whatsapp": {
+    "enabled": true,
+    "phone": "447309092376",
+    "message": "Hello AR Matt & Gloss! I would like to enquire about painting and decorating services.",
+    "label": "Chat with Decorators"
+  },
+  "home": {
+    "marquee": [
+      "Interior",
+      "Exterior",
+      "Limewash",
+      "Wallpaper",
+      "Feature walls",
+      "Spray painting"
+    ],
+    "why": {
+      "statsYears": ""
+    },
+    "process": {
+      "step1Title": ""
+    },
+    "testimonialsIntro": {
+      "eyebrow": "",
+      "headline": "",
+      "lead": ""
+    },
+    "contactIntro": {
+      "eyebrow": "",
+      "headline": "Let’s make it unforgettable."
+    },
+    "servicesIntro": {
+      "eyebrow": "",
+      "headline": ""
+    },
+    "limewash": {
+      "eyebrow": "",
+      "matTag1": "",
+      "image": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797311308/ar_matt_gloss/hziccu1q24rc4zj3eyj5.avif"
+    }
+  },
+  "serviceDetails": {
+    "interior-painting": {
+      "title": "Interior Painting"
+    },
+    "cabinet-refinishing": {
+      "photos": [
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797333806/ar_matt_gloss/xmzmwya39zhnsrxmma0x.jpg",
+          "label": "Kitchen"
+        },
+        {
+          "url": "",
+          "label": "Kitchen"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797318448/ar_matt_gloss/ygym7phfasxb51bmlpm7.jpg",
+          "label": "Kitchen Front Door "
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797318452/ar_matt_gloss/uaykafczkcxw8fxqyydh.jpg",
+          "label": "Kitchen Front Door "
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797318694/ar_matt_gloss/iuethgvfyd342w6yby0w.jpg",
+          "label": "Wooden Worktop"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797318698/ar_matt_gloss/iks81fbktxmrv2ccfoob.jpg",
+          "label": "Wooden Worktop"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797319314/ar_matt_gloss/mprkwwuaeemdbnv6e7v8.jpg",
+          "label": "Metal Work"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797319452/ar_matt_gloss/xarksmmoyr8iuq8agrp6.jpg",
+          "label": "Metal Work"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797324696/ar_matt_gloss/fck3gc7oofjn3fpydz3r.jpg",
+          "label": "Door"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797324701/ar_matt_gloss/ywtwh9dh8ujytlijr656.jpg",
+          "label": "Door"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797324744/ar_matt_gloss/tvupd0ujd9axrstf5pqq.jpg",
+          "label": "Worktop"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797324759/ar_matt_gloss/hf5unmwxw0p892muoft8.jpg",
+          "label": "Worktop"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797324768/ar_matt_gloss/l7zrdobozlhbfqobvzop.jpg",
+          "label": "Metal Work Process"
+        },
+        {
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797324773/ar_matt_gloss/yw72evfwxgp8l8mvtms6.jpg",
+          "label": "Metal Work Process"
+        }
+      ]
+    }
   }
 }
