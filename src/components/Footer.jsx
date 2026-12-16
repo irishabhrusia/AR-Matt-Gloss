@@ -32,6 +32,20 @@ const DEFAULT_FOOTER = {
   watermarkText: 'AR MATT & GLOSS',
   copyright: '© 2026 AR Matt & Gloss Decorators',
   bottomLocation: 'SURREY · LONDON · GREATER LONDON',
+  locationsHeading: 'London Locations',
+  locations: [
+    'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+    'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
+    'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
+    'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+    'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
+    'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+    'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
+    'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
+    'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
+    'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+    'Muswell Hill', 'Southgate', 'Wembley',
+  ],
 };
 
 export function Footer() {
@@ -197,7 +211,7 @@ export function Footer() {
               opacity: 1,
             }}
           >
-            London Locations
+            {data.locationsHeading || 'London Locations'}
           </h4>
           <div
             style={{
@@ -209,74 +223,10 @@ export function Footer() {
               opacity: 0.78,
             }}
           >
-            {[
-              'Kensington',
-              'Chelsea',
-              'Slone Square',
-              'Notting Hill',
-              'Holland Park',
-              'Earls Court',
-              'Belgravia',
-              'Westminster',
-              'Oxford Street',
-              'Bond Street',
-              'Soho',
-              'Fitzrovia',
-              'Covent Garden',
-              'Green Park',
-              'Marble Arch',
-              'Pimlico',
-              'Bayswater',
-              'Marylebone',
-              'Baker Street',
-              'Paddington',
-              'Holbron',
-              'City Of London',
-              'Canary Wharf',
-              'Maida Vale',
-              'St John’s Wood',
-              'Camden Town',
-              'Belsize Park',
-              'Hampstead',
-              'Fulham',
-              'Hammersmith',
-              'Barons Court',
-              'Sheherd’s Bush',
-              'Ravenscourt',
-              'Chiswick',
-              'Stamford Brook',
-              'Turnham Green',
-              'Acton',
-              'Ealing',
-              'Battersea',
-              'Clapham',
-              'Wandsworth',
-              'Richmond',
-              'Kew',
-              'Sheen',
-              'Barnes',
-              'Putney',
-              'Petersham',
-              'Mortlake',
-              'St Margarets',
-              'Kingston',
-              'Teddington',
-              'Hampton',
-              'Twickenham',
-              'Wimbledon',
-              'Golders Green',
-              'Archway',
-              'Finsbury',
-              'Islington',
-              'Kilbrun',
-              'Willesden',
-              'Cricklewood',
-              'Hendon',
-              'Finchley',
-              'Muswell Hill',
-              'Southgate',
-              'Wembley',
-            ].map((loc, idx) => (
+            {(Array.isArray(data.locations) && data.locations.length > 0
+              ? data.locations
+              : DEFAULT_FOOTER.locations
+            ).map((loc, idx) => (
               <Link
                 key={idx}
                 href="/contact"

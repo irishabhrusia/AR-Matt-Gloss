@@ -320,6 +320,22 @@ export function ServiceDetailPageEditor({ slug, settings, setSettings, onSave })
             </div>
           ))}
         </div>
+
+        <Field
+          label="Introduction Heading"
+          value={data.introHeading ?? 'INTRODUCTION – PIONEERING LIMEWASH PAINTING IN LONDON'}
+          onChange={(v) => updateField('introHeading', v)}
+        />
+        <Field
+          label="Introduction Paragraphs (one paragraph per line)"
+          value={
+            Array.isArray(data.introParagraphs)
+              ? data.introParagraphs.join('\n')
+              : 'At AR Matt & Gloss Decorators, we are passionate about bringing the timeless beauty of limewash painting to modern interiors. As pioneers in limewash painting and decorative finishes in London, we are proud to introduce a specialist approach that combines traditional craftsmanship, contemporary design and exceptional attention to detail.\nLimewash is more than just a paint finish. It is an art that transforms ordinary walls into beautiful, character-filled surfaces, creating a unique atmosphere through natural tonal variations, subtle movement and distinctive texture.\nWhether you are looking to create a luxurious living room, an elegant bedroom, a sophisticated reception area or a striking feature wall, our specialist limewash application can help bring your vision to life.\nOur ambition is simple: to make exceptional limewash finishes accessible to homeowners, designers and businesses throughout London, Greater London and Surrey.'
+          }
+          onChange={(v) => updateField('introParagraphs', v.split('\n').filter((p) => p.trim().length > 0))}
+          multiline
+        />
       </div>
 
       <div style={cardStyle}>
@@ -488,6 +504,22 @@ export function ServiceDetailPageEditor({ slug, settings, setSettings, onSave })
             </div>
           ))}
         </div>
+
+        <Field
+          label="Introduction Heading"
+          value={data.introHeading ?? 'INTRODUCTION – PIONEERING LIMEWASH PAINTING IN LONDON'}
+          onChange={(v) => updateField('introHeading', v)}
+        />
+        <Field
+          label="Introduction Paragraphs (one paragraph per line)"
+          value={
+            Array.isArray(data.introParagraphs)
+              ? data.introParagraphs.join('\n')
+              : 'At AR Matt & Gloss Decorators, we are passionate about bringing the timeless beauty of limewash painting to modern interiors. As pioneers in limewash painting and decorative finishes in London, we are proud to introduce a specialist approach that combines traditional craftsmanship, contemporary design and exceptional attention to detail.\nLimewash is more than just a paint finish. It is an art that transforms ordinary walls into beautiful, character-filled surfaces, creating a unique atmosphere through natural tonal variations, subtle movement and distinctive texture.\nWhether you are looking to create a luxurious living room, an elegant bedroom, a sophisticated reception area or a striking feature wall, our specialist limewash application can help bring your vision to life.\nOur ambition is simple: to make exceptional limewash finishes accessible to homeowners, designers and businesses throughout London, Greater London and Surrey.'
+          }
+          onChange={(v) => updateField('introParagraphs', v.split('\n').filter((p) => p.trim().length > 0))}
+          multiline
+        />
       </div>
 
       <div style={cardStyle}>
@@ -635,38 +667,23 @@ export function LimewashPageEditor({ settings, setSettings, onSave }) {
       </div>
 
       <div style={cardStyle}>
-        <h4 style={cardHeaderStyle}>3. EDITORIAL STORY &amp; ACCORDIONS</h4>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-          <Field label="Editorial Eyebrow" value={data.editorialEyebrow} onChange={(v) => updateField('editorialEyebrow', v)} />
-          <Field label="Editorial Right Tag" value={data.editorialTag} onChange={(v) => updateField('editorialTag', v)} />
-          <Field label="Editorial Headline Line 1" value={data.editorialTitleLine1} onChange={(v) => updateField('editorialTitleLine1', v)} />
-          <Field label="Editorial Headline Italic" value={data.editorialTitleEm} onChange={(v) => updateField('editorialTitleEm', v)} />
-        </div>
-        <Field label="Editorial Lead Copy" value={data.editorialLead} onChange={(v) => updateField('editorialLead', v)} multiline />
-        <Field label="Editorial Signature (use new lines)" value={data.editorialSignature} onChange={(v) => updateField('editorialSignature', v)} multiline />
-        <Field label="Aside Quote Text" value={data.editorialAsideText} onChange={(v) => updateField('editorialAsideText', v)} />
+        <h4 style={cardHeaderStyle}>3. INTRODUCTION – PIONEERING LIMEWASH PAINTING IN LONDON</h4>
+
         <Field
-          label="Values Strip (3 comma-separated phrases)"
-          value={valuesStrip.join(', ')}
-          onChange={(v) => updateField('valuesStrip', v.split(',').map((s) => s.trim()).filter(Boolean))}
+          label="Introduction Heading"
+          value={data.introHeading ?? 'INTRODUCTION – PIONEERING LIMEWASH PAINTING IN LONDON'}
+          onChange={(v) => updateField('introHeading', v)}
         />
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
-          {accordions.map((acc, idx) => (
-            <div key={idx} style={{ background: '#F9F9F9', padding: '12px', borderRadius: '10px', border: '1px solid #E5E7EB', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <Field
-                label={`Accordion ${idx + 1} Title`}
-                value={acc.title}
-                onChange={(v) => updateField('editorialAccordions', accordions.map((it, i) => (i === idx ? { ...it, title: v } : it)))}
-              />
-              <Field
-                label={`Accordion ${idx + 1} Copy`}
-                value={acc.desc}
-                onChange={(v) => updateField('editorialAccordions', accordions.map((it, i) => (i === idx ? { ...it, desc: v } : it)))}
-                multiline
-              />
-            </div>
-          ))}
-        </div>
+        <Field
+          label="Introduction Paragraphs (one paragraph per line)"
+          value={
+            Array.isArray(data.introParagraphs)
+              ? data.introParagraphs.join('\n')
+              : 'At AR Matt & Gloss Decorators, we are passionate about bringing the timeless beauty of limewash painting to modern interiors. As pioneers in limewash painting and decorative finishes in London, we are proud to introduce a specialist approach that combines traditional craftsmanship, contemporary design and exceptional attention to detail.\nLimewash is more than just a paint finish. It is an art that transforms ordinary walls into beautiful, character-filled surfaces, creating a unique atmosphere through natural tonal variations, subtle movement and distinctive texture.\nWhether you are looking to create a luxurious living room, an elegant bedroom, a sophisticated reception area or a striking feature wall, our specialist limewash application can help bring your vision to life.\nOur ambition is simple: to make exceptional limewash finishes accessible to homeowners, designers and businesses throughout London, Greater London and Surrey.'
+          }
+          onChange={(v) => updateField('introParagraphs', v.split('\n').filter((p) => p.trim().length > 0))}
+          multiline
+        />
       </div>
 
       <div style={cardStyle}>

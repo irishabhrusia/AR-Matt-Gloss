@@ -542,24 +542,29 @@ export function LimewashSpecialist() {
                 color: 'var(--ink, #12251F)',
               }}
             >
-              INTRODUCTION – PIONEERING
-              <br />
-              LIMEWASH PAINTING IN LONDON
+              {pageData.introHeading || (
+                <>
+                  INTRODUCTION – PIONEERING
+                  <br />
+                  LIMEWASH PAINTING IN LONDON
+                </>
+              )}
             </h2>
 
             <div style={{ display: 'grid', gap: '16px', color: 'var(--mut, #4b5563)', fontSize: '0.96rem', lineHeight: 1.7 }}>
-              <p style={{ margin: 0 }}>
-                At AR Matt &amp; Gloss Decorators, we are passionate about bringing the timeless beauty of limewash painting to modern interiors. As pioneers in limewash painting and decorative finishes in London, we are proud to introduce a specialist approach that combines traditional craftsmanship, contemporary design and exceptional attention to detail.
-              </p>
-              <p style={{ margin: 0 }}>
-                Limewash is more than just a paint finish. It is an art that transforms ordinary walls into beautiful, character-filled surfaces, creating a unique atmosphere through natural tonal variations, subtle movement and distinctive texture.
-              </p>
-              <p style={{ margin: 0 }}>
-                Whether you are looking to create a luxurious living room, an elegant bedroom, a sophisticated reception area or a striking feature wall, our specialist limewash application can help bring your vision to life.
-              </p>
-              <p style={{ margin: 0 }}>
-                Our ambition is simple: to make exceptional limewash finishes accessible to homeowners, designers and businesses throughout London, Greater London and Surrey.
-              </p>
+              {(Array.isArray(pageData.introParagraphs) && pageData.introParagraphs.length > 0
+                ? pageData.introParagraphs
+                : [
+                    'At AR Matt & Gloss Decorators, we are passionate about bringing the timeless beauty of limewash painting to modern interiors. As pioneers in limewash painting and decorative finishes in London, we are proud to introduce a specialist approach that combines traditional craftsmanship, contemporary design and exceptional attention to detail.',
+                    'Limewash is more than just a paint finish. It is an art that transforms ordinary walls into beautiful, character-filled surfaces, creating a unique atmosphere through natural tonal variations, subtle movement and distinctive texture.',
+                    'Whether you are looking to create a luxurious living room, an elegant bedroom, a sophisticated reception area or a striking feature wall, our specialist limewash application can help bring your vision to life.',
+                    'Our ambition is simple: to make exceptional limewash finishes accessible to homeowners, designers and businesses throughout London, Greater London and Surrey.',
+                  ]
+              ).map((para, idx) => (
+                <p key={idx} style={{ margin: 0 }}>
+                  {para}
+                </p>
+              ))}
             </div>
           </div>
         </div>
@@ -652,8 +657,8 @@ export function LimewashSpecialist() {
         `}</style>
         <div className="w">
           <div className="lw-trans-head rvl in">
-            <h2>Limewash Transformations</h2>
-            <p className="lead">See the difference a natural limewash finish can make.</p>
+            <h2>{pageData.galleryEyebrow || 'Limewash Transformations'}</h2>
+            <p className="lead">{pageData.galleryTitle || 'See the difference a natural limewash finish can make.'}</p>
           </div>
 
           <div className="lw-showcase-list">

@@ -112,9 +112,9 @@ export function Services() {
               {pageData.lead}
             </p>
             <div className="hs stats rvl">
-              <div><b data-n={servicesList.length}>0</b><span>{pageData.stat1Label}</span></div>
-              <div><b data-n={(Array.isArray(pageData.brandsList) && pageData.brandsList.length) || BRANDS.length}>0</b><span>{pageData.stat2Label}</span></div>
-              <div><b data-n={pageData.stat3Value}>0</b><span>{pageData.stat3Label}</span></div>
+              <div><b key={servicesList.length}>{servicesList.length}</b><span>{pageData.stat1Label}</span></div>
+              <div><b key={(Array.isArray(pageData.brandsList) && pageData.brandsList.length) || BRANDS.length}>{(Array.isArray(pageData.brandsList) && pageData.brandsList.length) || BRANDS.length}</b><span>{pageData.stat2Label}</span></div>
+              <div><b key={pageData.stat3Value}>{pageData.stat3Value}</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
           <div className="jump" id="jump">

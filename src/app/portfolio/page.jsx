@@ -210,9 +210,9 @@ export function Portfolio() {
               {pageData.lead}
             </p>
             <div className="hs stats rvl">
-              <div><b data-n={pageData.stat1Value}>0</b><span>{pageData.stat1Label}</span></div>
-              <div><b data-n={pageData.stat2Value}>0</b><span>{pageData.stat2Label}</span></div>
-              <div><b data-n={pageData.stat3Value}>0</b><span>{pageData.stat3Label}</span></div>
+              <div><b key={pageData.stat1Value}>{pageData.stat1Value}</b><span>{pageData.stat1Label}</span></div>
+              <div><b key={pageData.stat2Value}>{pageData.stat2Value}</b><span>{pageData.stat2Label}</span></div>
+              <div><b key={pageData.stat3Value}>{pageData.stat3Value}</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
         </div>

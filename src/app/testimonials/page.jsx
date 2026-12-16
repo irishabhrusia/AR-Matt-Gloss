@@ -217,7 +217,7 @@ export function Testimonials() {
                 </svg>
               </div>
               <div>
-                <b data-n={pageData.stat2Value}>0</b>
+                <b key={pageData.stat2Value}>{pageData.stat2Value}</b>
                 <span>{pageData.stat2Label}</span>
               </div>
             </div>
@@ -243,7 +243,7 @@ export function Testimonials() {
                 </svg>
               </div>
               <div>
-                <b data-n={pageData.stat3Value} data-s="%">0</b>
+                <b key={pageData.stat3Value}>{pageData.stat3Value}%</b>
                 <span>{pageData.stat3Label}</span>
               </div>
             </div>

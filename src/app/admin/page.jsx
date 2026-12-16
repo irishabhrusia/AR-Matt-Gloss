@@ -3549,7 +3549,37 @@ export default function AdminDashboard() {
                             <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#475569' }}>
                               FAQ Question #{idx + 1}
                             </span>
-                            <div style={{ display: 'flex', gap: '6px' }}>
+                            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                              {(settings?.home?.faqs?.length || 0) > 1 && (
+                                <select
+                                  aria-label={`Move FAQ ${idx + 1} to position`}
+                                  value={idx + 1}
+                                  onChange={(e) => {
+                                    const targetIdx = Number(e.target.value) - 1;
+                                    const list = [...(settings?.home?.faqs || [])];
+                                    if (Number.isNaN(targetIdx) || targetIdx < 0 || targetIdx >= list.length || targetIdx === idx) return;
+                                    const [moved] = list.splice(idx, 1);
+                                    list.splice(targetIdx, 0, moved);
+                                    updateSettingField('home', 'faqs', list);
+                                  }}
+                                  style={{
+                                    padding: '2px 6px',
+                                    borderRadius: '4px',
+                                    border: '1px solid #cbd5e1',
+                                    background: '#ffffff',
+                                    color: '#334155',
+                                    fontSize: '0.72rem',
+                                    fontWeight: 700,
+                                    cursor: 'pointer',
+                                  }}
+                                >
+                                  {settings.home.faqs.map((_, posIdx) => (
+                                    <option key={posIdx} value={posIdx + 1}>
+                                      #{posIdx + 1}
+                                    </option>
+                                  ))}
+                                </select>
+                              )}
                               <button
                                 type="button"
                                 disabled={idx === 0}
@@ -3922,6 +3952,154 @@ export default function AdminDashboard() {
                       style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#F9F9F9', border: '1px solid #D1D5DB', fontSize: '0.82rem' }}
                     />
                   </div>
+                  <div>
+                    <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#787878' }}>Locations Heading</label>
+                    <input
+                      type="text"
+                      value={settings?.footer?.locationsHeading ?? 'London Locations'}
+                      onChange={(e) => updateSettingField('footer', 'locationsHeading', e.target.value)}
+                      placeholder="London Locations"
+                      style={{ width: '100%', marginTop: '4px', padding: '8px 10px', borderRadius: '6px', background: '#F9F9F9', border: '1px solid #D1D5DB', fontSize: '0.82rem' }}
+                    />
+                  </div>
+                  <div>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
+                      <label style={{ fontSize: '0.74rem', fontWeight: 700, color: '#787878' }}>
+                        London Locations
+                      </label>
+                      <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#15803d', background: '#dcfce7', padding: '2px 8px', borderRadius: '10px' }}>
+                        {Array.isArray(settings?.footer?.locations) ? settings.footer.locations.length : 66} locations
+                      </span>
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '6px', marginBottom: '10px' }}>
+                      <input
+                        type="text"
+                        id="new-footer-location-input"
+                        placeholder="Add new location (e.g. Soho)..."
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            const val = e.currentTarget.value.trim();
+                            if (!val) return;
+                            const current = Array.isArray(settings?.footer?.locations) && settings.footer.locations.length > 0
+                              ? settings.footer.locations
+                              : [
+                                  'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                                  'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
+                                  'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
+                                  'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                                  'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
+                                  'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                                  'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
+                                  'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
+                                  'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
+                                  'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                                  'Muswell Hill', 'Southgate', 'Wembley',
+                                ];
+                            updateSettingField('footer', 'locations', [...current, val]);
+                            e.currentTarget.value = '';
+                          }
+                        }}
+                        style={{ flex: 1, padding: '8px 10px', borderRadius: '8px', background: '#F9F9F9', border: '1px solid #D1D5DB', fontSize: '0.82rem' }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const input = document.getElementById('new-footer-location-input');
+                          const val = input?.value?.trim();
+                          if (!val) return;
+                          const current = Array.isArray(settings?.footer?.locations) && settings.footer.locations.length > 0
+                            ? settings.footer.locations
+                            : [
+                                'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                                'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
+                                'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
+                                'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                                'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
+                                'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                                'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
+                                'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
+                                'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
+                                'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                                'Muswell Hill', 'Southgate', 'Wembley',
+                              ];
+                          updateSettingField('footer', 'locations', [...current, val]);
+                          input.value = '';
+                        }}
+                        style={{ padding: '8px 14px', borderRadius: '8px', background: '#12251F', color: '#ffffff', border: 'none', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        + Add
+                      </button>
+                    </div>
+
+                    <div
+                      style={{
+                        maxHeight: '220px',
+                        overflowY: 'auto',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '6px',
+                        padding: '10px',
+                        borderRadius: '8px',
+                        background: '#F9F9F9',
+                        border: '1px solid #E5E7EB',
+                      }}
+                    >
+                      {(Array.isArray(settings?.footer?.locations)
+                        ? settings.footer.locations
+                        : [
+                            'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                            'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
+                            'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
+                            'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                            'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
+                            'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                            'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
+                            'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
+                            'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
+                            'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                            'Muswell Hill', 'Southgate', 'Wembley',
+                          ]
+                      ).map((loc, idx, arr) => (
+                        <span
+                          key={idx}
+                          style={{
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '6px',
+                            padding: '4px 10px',
+                            borderRadius: '20px',
+                            background: '#ffffff',
+                            border: '1px solid #cbd5e1',
+                            fontSize: '0.76rem',
+                            fontWeight: 600,
+                            color: '#334155',
+                          }}
+                        >
+                          <span style={{ color: '#94a3b8', fontSize: '0.68rem' }}>{idx + 1}.</span>
+                          {loc}
+                          <button
+                            type="button"
+                            title={`Remove ${loc}`}
+                            onClick={() => updateSettingField('footer', 'locations', arr.filter((_, i) => i !== idx))}
+                            style={{
+                              background: 'none',
+                              border: 'none',
+                              color: '#ef4444',
+                              fontWeight: 800,
+                              fontSize: '0.82rem',
+                              cursor: 'pointer',
+                              padding: 0,
+                              lineHeight: 1,
+                            }}
+                          >
+                            ×
+                          </button>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
               </div>
@@ -3987,6 +4165,55 @@ export default function AdminDashboard() {
                         <div>{settings?.footer?.hoursSaturday}</div>
                         <div>{settings?.footer?.hoursSunday || 'Sunday: on request'}</div>
                       </div>
+                    </div>
+                  </div>
+
+                  {/* London Locations Live Preview */}
+                  <div style={{ marginTop: '14px', paddingTop: '12px', borderTop: '1px solid #E5E7EB' }}>
+                    <h5
+                      style={{
+                        margin: '0 0 8px',
+                        color: '#c5a880',
+                        fontSize: '0.68rem',
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.12em',
+                        fontWeight: 900,
+                        borderBottom: '2px solid #c5a880',
+                        display: 'inline-block',
+                        paddingBottom: '2px',
+                      }}
+                    >
+                      {settings?.footer?.locationsHeading || 'London Locations'}
+                    </h5>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+                        gap: '3px 8px',
+                        fontSize: '0.62rem',
+                        color: '#505050',
+                      }}
+                    >
+                      {(Array.isArray(settings?.footer?.locations) && settings.footer.locations.length > 0
+                        ? settings.footer.locations
+                        : [
+                            'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                            'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
+                            'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
+                            'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                            'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
+                            'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                            'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
+                            'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
+                            'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
+                            'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                            'Muswell Hill', 'Southgate', 'Wembley',
+                          ]
+                      ).map((loc, idx) => (
+                          <span key={idx} style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            {loc}
+                          </span>
+                        ))}
                     </div>
                   </div>
 

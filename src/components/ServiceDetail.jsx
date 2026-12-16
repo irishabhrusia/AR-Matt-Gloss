@@ -419,9 +419,9 @@ export function ServiceDetail({ slug: propSlug }) {
           <div className="hh">
             <p className="lead">{pageData.lead}</p>
             <div className="hs stats rvl">
-              <div><b data-n={activeIncluded.length}>{activeIncluded.length}</b><span>{pageData.stat1Label}</span></div>
-              <div><b data-n={activePhotos.length}>{activePhotos.length}</b><span>{pageData.stat2Label}</span></div>
-              <div><b data-n={pageData.stat3Value}>{pageData.stat3Value}</b><span>{pageData.stat3Label}</span></div>
+              <div><b key={activeIncluded.length}>{activeIncluded.length}</b><span>{pageData.stat1Label}</span></div>
+              <div><b key={activePhotos.length}>{activePhotos.length}</b><span>{pageData.stat2Label}</span></div>
+              <div><b key={pageData.stat3Value}>{pageData.stat3Value}</b><span>{pageData.stat3Label}</span></div>
             </div>
           </div>
         </div>

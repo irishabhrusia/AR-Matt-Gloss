@@ -146,6 +146,8 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
             Get free quote
           </Link>
           <button
+            type="button"
+            suppressHydrationWarning
             className={`burger ${menuOpen ? 'o' : ''}`}
             id="bg"
             aria-label="Menu"

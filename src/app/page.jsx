@@ -1008,15 +1008,15 @@ export function Home() {
           </div>
           <div className="stats rvl">
             <div style={{ background: '#FFFFFF', color: '#505050' }}>
-              <b style={{ color: '#505050', fontWeight: 700 }} data-n={homeData.why?.statsYears ? homeData.why.statsYears.replace(/\D/g, '') || '28' : '28'} data-s="+">{homeData.why?.statsYears || '28+'}</b>
+              <b key={homeData.why?.statsYears || '28+'} style={{ color: '#505050', fontWeight: 700 }}>{homeData.why?.statsYears || '28+'}</b>
               <span style={{ color: '#787878', fontWeight: 400, opacity: 1 }}>Years of experience</span>
             </div>
             <div style={{ background: '#FFFFFF', color: '#505050' }}>
-              <b style={{ color: '#505050', fontWeight: 700 }} data-n={homeData.why?.statsClients ? homeData.why.statsClients.replace(/\D/g, '') || '1247' : '1247'}>{homeData.why?.statsClients || '1,247'}</b>
+              <b key={homeData.why?.statsClients || '1,247'} style={{ color: '#505050', fontWeight: 700 }}>{homeData.why?.statsClients || '1,247'}</b>
               <span style={{ color: '#787878', fontWeight: 400, opacity: 1 }}>Happy clients</span>
             </div>
             <div style={{ background: '#FFFFFF', color: '#505050' }}>
-              <b style={{ color: '#505050', fontWeight: 700 }} data-n={homeData.why?.statsProjects ? homeData.why.statsProjects.replace(/\D/g, '') || '1500' : '1500'} data-s="+">{homeData.why?.statsProjects || '1500+'}</b>
+              <b key={homeData.why?.statsProjects || '1500+'} style={{ color: '#505050', fontWeight: 700 }}>{homeData.why?.statsProjects || '1500+'}</b>
               <span style={{ color: '#787878', fontWeight: 400, opacity: 1 }}>Projects completed</span>
             </div>
             <div style={{ background: '#FFFFFF', color: '#505050' }}>
