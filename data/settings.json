@@ -109,9 +109,6 @@
     "copyright": "© 2026 AR Matt & Gloss Decorators",
     "bottomLocation": "SURREY · LONDON · GREATER LONDON"
   },
-  "createdAt": "2026-11-23T07:16:54.067Z",
-  "updatedAt": "2026-12-15T11:23:37.168Z",
-  "__v": 1,
   "about": {
     "tagline": "WHO WE ARE",
     "headline": "Quality you can see.",
@@ -242,11 +239,11 @@
     "cabinet-refinishing": {
       "photos": [
         {
-          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797333806/ar_matt_gloss/xmzmwya39zhnsrxmma0x.jpg",
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797488398/ar_matt_gloss/hc5uvul96dwhso7lmzxr.jpg",
           "label": "Kitchen"
         },
         {
-          "url": "",
+          "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797488433/ar_matt_gloss/ezyocfkvprgqfkzhvrbg.jpg",
           "label": "Kitchen"
         },
         {
@@ -299,5 +296,26 @@
         }
       ]
     }
+  },
+  "limewashPage": {
+    "editorialAccordions": [
+      {
+        "title": "A feel for your space",
+        "desc": "We consider the natural light, surrounding materials and the atmosphere you want to create before recommending a finish."
+      },
+      {
+        "title": "Preparation that matters",
+        "desc": "The right surface preparation is essential to an even, lasting decorative finish. We take care of the details before the first brushstroke."
+      },
+      {
+        "title": "Applied with intention",
+        "desc": "Our hand-applied technique creates the layered movement and understated texture that give limewash its distinctive character."
+      },
+      {
+        "title": "Made to feel like yours",
+        "desc": "Every room is different. We work with you to choose a colour and finish that complements the architecture and your personal style."
+      }
+    ],
+    "galleryEyebrow": "Limewash transformations "
   }
 }

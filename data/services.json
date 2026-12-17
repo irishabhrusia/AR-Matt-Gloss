@@ -1,6 +1,5 @@
 [
   {
-    "id": "SVC-1",
     "slug": "interior-painting",
     "title": "Interior Painting",
     "sub": "Walls, ceilings & woodwork",
@@ -14,12 +13,12 @@
       "Colour advice included",
       "Careful preparation"
     ],
+    "discoverImages": [],
     "startingPrice": "£450",
     "active": true,
     "order": 1
   },
   {
-    "id": "SVC-2",
     "slug": "exterior-painting",
     "title": "Exterior Painting",
     "sub": "Beautiful, lasting exteriors",
@@ -33,12 +32,12 @@
       "Sash window restoration",
       "Scaffolding optional"
     ],
+    "discoverImages": [],
     "startingPrice": "£950",
     "active": true,
     "order": 2
   },
   {
-    "id": "SVC-3",
     "slug": "limewash-specialist",
     "title": "Limewash Specialist",
     "sub": "Breathable, natural lime finish",
@@ -52,12 +51,12 @@
       "Zero VOC & breathable",
       "Cloud effect layering"
     ],
+    "discoverImages": [],
     "startingPrice": "£750",
     "active": true,
     "order": 3
   },
   {
-    "id": "SVC-4",
     "slug": "decorative-finishes",
     "title": "Decorative Finishes",
     "sub": "Venetian plaster & faux effects",
@@ -71,12 +70,12 @@
       "Microcement & concrete look",
       "Metallic glazes"
     ],
+    "discoverImages": [],
     "startingPrice": "£850",
     "active": true,
     "order": 4
   },
   {
-    "id": "SVC-5",
     "slug": "cabinet-refinishing",
     "title": "Spray Refinishing",
     "sub": "Kitchen units, doors & furniture",
@@ -90,12 +89,12 @@
       "Catalysed polyurethane lacquer",
       "fraction of replacement cost"
     ],
+    "discoverImages": [],
     "startingPrice": "£1,200",
     "active": true,
     "order": 5
   },
   {
-    "id": "SVC-6",
     "slug": "commercial-painting",
     "title": "Commercial Painting",
     "sub": "Offices, boutiques & retail",
@@ -109,6 +108,7 @@
       "Health & Safety compliant",
       "Durable scrubbable finishes"
     ],
+    "discoverImages": [],
     "startingPrice": "£1,500",
     "active": true,
     "order": 6

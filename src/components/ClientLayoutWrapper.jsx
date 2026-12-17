@@ -32,7 +32,6 @@ export default function ClientLayoutWrapper({ children }) {
 
   const handleNavigate = useCallback(() => {
     setMenuOpen(false);
-    setDropdownClosed(true);
     if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }
@@ -40,6 +39,7 @@ export default function ClientLayoutWrapper({ children }) {
 
   useEffect(() => {
     setMenuOpen(false);
+    setDropdownClosed(false);
     if (typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
       document.activeElement.blur();
     }

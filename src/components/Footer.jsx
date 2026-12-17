@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import BrandLogo from './BrandLogo';
 
 const DEFAULT_FOOTER = {
@@ -34,21 +35,22 @@ const DEFAULT_FOOTER = {
   bottomLocation: 'SURREY · LONDON · GREATER LONDON',
   locationsHeading: 'London Locations',
   locations: [
-    'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+    'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
     'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
     'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
     'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
-    'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
-    'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
-    'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
-    'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
-    'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
-    'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
-    'Muswell Hill', 'Southgate', 'Wembley',
+    'St John’s Wood', 'Camden Town', 'Belsize Park',
+    'Fulham', 'Hammersmith', 'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick',
+    'Stamford Brook', 'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth',
+    'Richmond', 'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake',
+    'St Margarets', 'Kingston', 'Teddington', 'Hampton', 'Twickenham', 'Wimbledon',
+    'Golders Green', 'Archway', 'Finsbury', 'Islington', 'Kilbrun', 'Willesden',
+    'Cricklewood', 'Hendon', 'Finchley', 'Muswell Hill', 'Southgate', 'Wembley', 'Hampstead',
   ],
 };
 
 export function Footer() {
+  const pathname = usePathname() || '/';
   const [data, setData] = useState(DEFAULT_FOOTER);
   const [quickEmail, setQuickEmail] = useState('');
   const [quickState, setQuickState] = useState('idle'); // 'idle' | 'submitting' | 'sent' | 'error'
@@ -213,16 +215,7 @@ export function Footer() {
           >
             {data.locationsHeading || 'London Locations'}
           </h4>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-              gap: '0.35rem 1.5rem',
-              fontSize: '0.82rem',
-              lineHeight: 1.6,
-              opacity: 0.78,
-            }}
-          >
+          <div className="site-footer-locations-grid">
             {(Array.isArray(data.locations) && data.locations.length > 0
               ? data.locations
               : DEFAULT_FOOTER.locations
@@ -230,6 +223,11 @@ export function Footer() {
               <Link
                 key={idx}
                 href="/contact"
+                onClick={() => {
+                  if (pathname === '/contact' || pathname === '/contact.html') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
                 style={{
                   color: 'inherit',
                   textDecoration: 'none',

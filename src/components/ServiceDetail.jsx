@@ -69,21 +69,6 @@ function BeforeAfterAutoSlider({ items, title, onEnlargeIdx }) {
   const safeIdx = count > 0 ? slidePos % count : 0;
   const activeLabel = safeIdx === 0 ? 'Before' : 'After';
 
-  const handleSelectSlide = (idx) => {
-    if (idx === safeIdx) {
-      setResetKey((k) => k + 1);
-      return;
-    }
-    setAnimate(true);
-    // Keep forward right-to-left flow: clicking Before from After slides into the clone
-    if (safeIdx === count - 1 && idx === 0) {
-      setSlidePos(count);
-    } else {
-      setSlidePos(idx);
-    }
-    setResetKey((k) => k + 1);
-  };
-
   return (
     <div
       className="work-compare"
@@ -144,49 +129,6 @@ function BeforeAfterAutoSlider({ items, title, onEnlargeIdx }) {
       >
         {activeLabel}
       </span>
-
-      <div
-        style={{
-          position: 'absolute',
-          left: '14px',
-          bottom: '14px',
-          zIndex: 5,
-          display: 'inline-flex',
-          gap: '4px',
-          padding: '4px',
-          borderRadius: '8px',
-          background: 'rgba(18, 37, 31, 0.72)',
-          backdropFilter: 'blur(6px)',
-        }}
-      >
-        {items.map((_, idx) => {
-          const isCurrent = idx === safeIdx;
-          const label = idx === 0 ? 'Before' : idx === 1 ? 'After' : `Photo ${idx + 1}`;
-          return (
-            <button
-              key={label}
-              type="button"
-              suppressHydrationWarning
-              onClick={() => handleSelectSlide(idx)}
-              aria-label={`Show ${title} ${label}`}
-              aria-pressed={isCurrent}
-              style={{
-                padding: '4px 10px',
-                borderRadius: '6px',
-                border: 'none',
-                background: isCurrent ? '#FFFFFF' : 'transparent',
-                color: isCurrent ? '#12251F' : 'rgba(255, 255, 255, 0.88)',
-                fontSize: '0.72rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-                transition: 'background-color 0.2s ease, color 0.2s ease',
-              }}
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
 
       <button
         type="button"
