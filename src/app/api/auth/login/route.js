@@ -24,8 +24,10 @@ export async function POST(request) {
     const matchesEnv =
       typeof username === 'string' &&
       typeof password === 'string' &&
+      typeof envCreds.password === 'string' &&
+      envCreds.password.trim().length > 0 &&
       username.trim().toLowerCase() === (envCreds.username || '').trim().toLowerCase() &&
-      password.trim() === (envCreds.password || '').trim();
+      password.trim() === envCreds.password.trim();
 
     if (matchesResolved || matchesEnv) {
       const activeUser = matchesResolved ? creds.username : envCreds.username;

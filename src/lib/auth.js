@@ -2,13 +2,13 @@ import crypto from 'crypto';
 import { connectToDatabase } from '@/lib/mongodb';
 import AdminConfig from '@/lib/models/AdminConfig';
 import { getStoredAdminConfig, saveStoredAdminConfig } from '@/lib/storage';
-
+ 
 export const COOKIE_NAME = 'ar_admin_session';
 
 export function getAdminCredentials() {
   return {
     username: process.env.ADMIN_USERNAME || 'Admin',
-    password: process.env.ADMIN_PASSWORD || '12345678',
+    password: process.env.ADMIN_PASSWORD,
   };
 }
 
@@ -116,7 +116,7 @@ export async function updateAdminCredentials({ currentPassword, newUsername, new
     }
     nextPasswordHash = hashPassword(newPassword);
   } else if (!nextPasswordHash) {
-    // Migrate default env password into salted hash when updating username alone
+    // Migrate the env password into a salted hash when updating username alone
     nextPasswordHash = hashPassword(currentPassword);
   }
 

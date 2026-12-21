@@ -5,6 +5,7 @@ build/
 dist/
 coverage/
 
+.env.local
 .env*
 !.env.example
 data/admin-auth.json
