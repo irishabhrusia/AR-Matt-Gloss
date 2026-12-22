@@ -12,7 +12,7 @@ const SERVICES = [
   'Exterior Painting',
   'Limewash Specialist',
   'Decorative Finishes',
-  'Spray Refinishing',
+  'Spray Painting',
   'Commercial Painting',
   'Other / not sure',
 ];

@@ -189,7 +189,7 @@ export const SERVICES = [
   },
   {
     slug: 'cabinet-refinishing',
-    title: 'Spray Refinishing',
+    title: 'Spray Painting',
     sub: 'A fresh look for cabinetry',
     desc: 'Transform your kitchen or bathroom with crisp, expertly sprayed cabinet finishes.',
     kicker: 'FRESH LOOK. SAME KITCHEN.',

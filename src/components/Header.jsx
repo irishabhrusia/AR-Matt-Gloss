@@ -114,7 +114,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                   href="/services/cabinet-refinishing"
                   onClick={handleDropdownSelect}
                 >
-                  Spray Refinishing<span>→</span>
+                  Spray Painting<span>→</span>
                 </Link>
                 <Link
                   className={path.includes('commercial-painting') ? 'cur' : ''}

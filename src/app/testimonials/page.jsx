@@ -360,7 +360,7 @@ export function Testimonials() {
                       <option>Exterior Painting</option>
                       <option>Limewash Specialist</option>
                       <option>Decorative Finishes</option>
-                      <option>Spray Refinishing</option>
+                      <option>Spray Painting</option>
                       <option>Commercial Painting</option>
                       <option>Other / not sure</option>
                     </select>

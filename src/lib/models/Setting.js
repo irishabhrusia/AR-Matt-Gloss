@@ -127,7 +127,7 @@ const SettingSchema = new mongoose.Schema(
           { label: 'Exterior Painting', href: '/services/exterior-painting' },
           { label: 'Limewash Specialist', href: '/services/limewash-specialist' },
           { label: 'Decorative Finishes', href: '/services/decorative-finishes' },
-          { label: 'Spray Refinishing', href: '/services/cabinet-refinishing' },
+          { label: 'Spray Painting', href: '/services/cabinet-refinishing' },
           { label: 'Commercial Painting', href: '/services/commercial-painting' },
         ],
       },

@@ -573,7 +573,7 @@ export default function AdminDashboard() {
     { label: 'Exterior Painting', href: '/services/exterior-painting' },
     { label: 'Limewash Specialist', href: '/services/limewash-specialist' },
     { label: 'Decorative Finishes', href: '/services/decorative-finishes' },
-    { label: 'Spray Refinishing', href: '/services/cabinet-refinishing' },
+    { label: 'Spray Painting', href: '/services/cabinet-refinishing' },
     { label: 'Commercial Painting', href: '/services/commercial-painting' },
   ];
 
@@ -954,7 +954,7 @@ export default function AdminDashboard() {
     { slug: 'exterior-painting', label: 'Exterior Painting', href: '/services/exterior-painting' },
     { slug: 'limewash-specialist', label: 'Limewash Specialist', href: '/services/limewash-specialist' },
     { slug: 'decorative-finishes', label: 'Decorative Finishes', href: '/services/decorative-finishes' },
-    { slug: 'cabinet-refinishing', label: 'Spray Refinishing', href: '/services/cabinet-refinishing' },
+    { slug: 'cabinet-refinishing', label: 'Spray Painting', href: '/services/cabinet-refinishing' },
     { slug: 'commercial-painting', label: 'Commercial Painting', href: '/services/commercial-painting' },
   ];
 
@@ -2058,7 +2058,7 @@ export default function AdminDashboard() {
                 <option value="Exterior">Exterior Painting</option>
                 <option value="Limewash">Limewash Specialist</option>
                 <option value="Decorative">Decorative Finishes</option>
-                <option value="Cabinet">Cabinet Refinishing</option>
+                <option value="Cabinet">Spray Painting</option>
                 <option value="Commercial">Commercial Painting</option>
               </select>
             </div>

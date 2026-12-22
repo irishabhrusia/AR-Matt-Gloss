@@ -159,7 +159,7 @@ export function MobileMenu({ isOpen, onClose }) {
             href="/services/cabinet-refinishing"
             onClick={onClose}
           >
-            Spray Refinishing <span>→</span>
+            Spray Painting <span>→</span>
           </Link>
           <Link
             className={`sm ${path === '/services/commercial-painting' ? 'active' : ''}`}

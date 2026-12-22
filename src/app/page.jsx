@@ -86,7 +86,7 @@ const HOME_SERVICE_CARDS = [
   },
   {
     slug: 'cabinet-refinishing',
-    title: 'Cabinet Refinishing',
+    title: 'Spray Painting',
     popular: false,
     bg: '#FFFFFF',
     iconColor: '#C2410C',
