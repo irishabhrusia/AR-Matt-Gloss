@@ -15,10 +15,21 @@ export async function POST(request) {
     const creds = await resolveAdminCredentials();
     const envCreds = getAdminCredentials();
 
+    if (!creds.passwordHash && !creds.password && !(typeof envCreds.password === 'string' && envCreds.password.trim().length > 0)) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: 'Admin credentials are not configured on the server. Set ADMIN_USERNAME and ADMIN_PASSWORD in Vercel Environment Variables.',
+        },
+        { status: 500 }
+      );
+    }
+
     const matchesResolved =
       typeof username === 'string' &&
       typeof password === 'string' &&
-      username.trim() === creds.username &&
+      typeof creds.username === 'string' &&
+      username.trim().toLowerCase() === creds.username.trim().toLowerCase() &&
       verifyAdminPassword(password, creds);
 
     const matchesEnv =
