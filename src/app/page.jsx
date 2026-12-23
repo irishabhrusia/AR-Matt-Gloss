@@ -43,7 +43,7 @@ const HOME_SERVICE_CARDS = [
     bg: '#FFFFFF',
     iconColor: '#0369A1',
     desc: 'Protect and beautify your property with professional exterior painting. Weather-resistant finishes that stand the test of time.',
-    icon: 'roller',
+    icon: 'roller', 
     bullets: [
       'Weather-resistant coatings',
       'Surface preparation and repair',
