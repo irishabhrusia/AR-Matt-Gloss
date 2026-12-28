@@ -38,7 +38,7 @@ export async function resolveAdminCredentials() {
   try {
     const db = await connectToDatabase();
     if (db) {
-      const doc = await AdminConfig.findOne().lean();
+      const doc = await AdminConfig.findOne().sort({ updatedAt: -1 }).lean();
       if (doc && doc.username && doc.passwordHash) {
         return {
           username: doc.username,
@@ -125,7 +125,7 @@ export async function updateAdminCredentials({ currentPassword, newUsername, new
   try {
     const db = await connectToDatabase();
     if (db) {
-      let doc = await AdminConfig.findOne();
+      let doc = await AdminConfig.findOne().sort({ updatedAt: -1 });
       if (!doc) {
         doc = await AdminConfig.create({
           username: cleanUsername,
@@ -157,6 +157,11 @@ export async function updateAdminCredentials({ currentPassword, newUsername, new
     }
   } catch (err) {
     console.error('Error saving AdminConfig to MongoDB:', err.message);
+    if (process.env.MONGODB_URI) {
+      const dbErr = new Error('Failed to save updated credentials to MongoDB. Please try again.');
+      dbErr.statusCode = 503;
+      throw dbErr;
+    }
   }
 
   try {

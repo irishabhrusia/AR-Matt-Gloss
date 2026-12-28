@@ -33,6 +33,7 @@ export async function POST(request) {
       verifyAdminPassword(password, creds);
 
     const matchesEnv =
+      !creds.isCustom &&
       typeof username === 'string' &&
       typeof password === 'string' &&
       typeof envCreds.password === 'string' &&
