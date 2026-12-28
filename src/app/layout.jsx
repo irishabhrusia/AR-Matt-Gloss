@@ -3,9 +3,32 @@ import { headers } from 'next/headers';
 import ClientLayoutWrapper from '@/components/ClientLayoutWrapper';
 import { getStylesheetForPath } from '@/lib/routeCss';
 
+const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://ar-mattandgloss-decorators.com'
+).replace(/\/+$/, '');
+
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'AR Matt & Gloss Decorators | Make your walls unforgettable',
   description: 'Professional interior & exterior painting, limewash and spray finishes across London and Surrey. Fully insured, spotlessly tidy.',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    title: 'AR Matt & Gloss Decorators | Make your walls unforgettable',
+    description: 'Professional interior & exterior painting, limewash and spray finishes across London and Surrey. Fully insured, spotlessly tidy.',
+    url: SITE_URL,
+    siteName: 'AR Matt & Gloss Decorators',
+    locale: 'en_GB',
+    type: 'website',
+  },
   icons: {
     icon: '/assets/graphics/favicon.svg',
   },
