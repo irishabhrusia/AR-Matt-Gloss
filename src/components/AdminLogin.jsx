@@ -15,11 +15,7 @@ export default function AdminLogin({ onLoginSuccess }) {
 
   useEffect(() => {
     try {
-      const savedUser = localStorage.getItem('ar_admin_remembered_user');
-      if (savedUser) {
-        setUsername(savedUser);
-        setRememberMe(true);
-      }
+      localStorage.removeItem('ar_admin_remembered_user');
     } catch {
       // Ignore storage access errors
     }
@@ -49,11 +45,7 @@ export default function AdminLogin({ onLoginSuccess }) {
       const data = await res.json();
       if (data.success) {
         try {
-          if (rememberMe) {
-            localStorage.setItem('ar_admin_remembered_user', username.trim());
-          } else {
-            localStorage.removeItem('ar_admin_remembered_user');
-          }
+          localStorage.removeItem('ar_admin_remembered_user');
         } catch {
           // Ignore storage access errors
         }
@@ -299,7 +291,7 @@ export default function AdminLogin({ onLoginSuccess }) {
         )}
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} suppressHydrationWarning style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
+        <form onSubmit={handleSubmit} autoComplete="off" suppressHydrationWarning style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <div style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
             <User
               size={16}
@@ -312,7 +304,8 @@ export default function AdminLogin({ onLoginSuccess }) {
             />
             <input
               type="text"
-              autoComplete="username"
+              name="admin_user"
+              autoComplete="off"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Username"
