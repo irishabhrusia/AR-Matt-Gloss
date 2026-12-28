@@ -100,8 +100,21 @@ export default function AdminLogin({ onLoginSuccess }) {
           20%, 60% { transform: translateX(-8px); }
           40%, 80% { transform: translateX(8px); }
         }
+        @keyframes loginSpin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
         .login-shake {
           animation: loginCardShake 0.4s ease-in-out;
+        }
+        .login-spinner {
+          width: 16px;
+          height: 16px;
+          border: 2px solid rgba(255, 255, 255, 0.35);
+          border-top-color: #FFFFFF;
+          border-radius: 50%;
+          animation: loginSpin 0.7s linear infinite;
+          flex-shrink: 0;
         }
         .ar-login-input {
           width: 100%;
@@ -442,12 +455,20 @@ export default function AdminLogin({ onLoginSuccess }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
+              gap: '10px',
               transition: 'transform 0.15s ease, filter 0.15s ease',
               opacity: loading ? 0.78 : 1,
               fontFamily: 'inherit',
             }}
           >
-            {loading ? 'Authenticating...' : 'Sign in to dashboard'}
+            {loading ? (
+              <>
+                <span className="login-spinner" aria-hidden="true" />
+                <span>Authenticating...</span>
+              </>
+            ) : (
+              'Sign in to dashboard'
+            )}
           </button>
         </form>
 
