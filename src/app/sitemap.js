@@ -26,7 +26,7 @@ export default function sitemap() {
   const lastModified = new Date();
 
   const staticRoutes = [
-    { path: '', changeFrequency: 'weekly', priority: 1.0 },
+    { path: '/', changeFrequency: 'weekly', priority: 1.0 },
     { path: '/services', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/portfolio', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/testimonials', changeFrequency: 'monthly', priority: 0.7 },

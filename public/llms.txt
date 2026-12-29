@@ -1,0 +1,32 @@
+# AR Matt & Gloss Decorators
+
+> Professional interior & exterior painting, limewash, decorative finishes, spray painting, and commercial decorating across London, Greater London, and Surrey. Fully insured, licensed, and spotlessly tidy.
+
+## About
+- Experience: 28+ years
+- Clients served: 1,247+
+- Rating: 4.9/5
+- Service area: Surrey, London, Greater London, and up to 30 miles outside the M25
+- Address: 23 Church Road, Richmond, Surrey TW9 2QA
+- Phone: 07309 092376 / 02034 880652
+- Email: contact@ar-mattandgloss-decorators.com
+- Hours: Monday–Saturday 8am–5pm (Sunday on request)
+
+## Main Pages
+- [Home](https://ar-mattandgloss-decorators.com/): Overview of services, recent work, limewash inspiration, reviews, FAQs, and quick quote request.
+- [Services](https://ar-mattandgloss-decorators.com/services): Full list of residential and commercial decorating services.
+- [Portfolio](https://ar-mattandgloss-decorators.com/portfolio): Completed before-and-after project gallery.
+- [Testimonials](https://ar-mattandgloss-decorators.com/testimonials): Verified client reviews across London and Surrey.
+- [Contact](https://ar-mattandgloss-decorators.com/contact): Free consultation and no-obligation quotation request.
+
+## Services
+- [Interior Painting](https://ar-mattandgloss-decorators.com/services/interior-painting): Walls, ceilings, woodwork, furniture protection, and colour consultation.
+- [Exterior Painting](https://ar-mattandgloss-decorators.com/services/exterior-painting): Weather-resistant coatings, power washing, surface repair, front doors, fascias, and soffits.
+- [Limewash Specialist](https://ar-mattandgloss-decorators.com/services/limewash-specialist): Hand-applied breathable mineral limewash finishes with natural depth and tonal movement.
+- [Decorative Finishes](https://ar-mattandgloss-decorators.com/services/decorative-finishes): Feature walls, textured finishes, faux painting, and bespoke decorative techniques.
+- [Spray Painting & Cabinet Refinishing](https://ar-mattandgloss-decorators.com/services/cabinet-refinishing): Kitchen and bathroom cabinet refinishing with smooth, durable spray finishes.
+- [Commercial Painting](https://ar-mattandgloss-decorators.com/services/commercial-painting): Offices, retail, and commercial spaces with flexible scheduling and minimal disruption.
+
+## Sitemap & Crawling
+- [Sitemap](https://ar-mattandgloss-decorators.com/sitemap.xml)
+- [Robots](https://ar-mattandgloss-decorators.com/robots.txt)

@@ -13,7 +13,7 @@ export async function generateMetadata() {
   const pathname =
     rawPathname === '/' ? '/' : rawPathname.replace(/\/+$/, '');
   const isAdmin = pathname.startsWith('/admin');
-  const pageUrl = `${SITE_URL}${pathname === '/' ? '' : pathname}`;
+  const pageUrl = `${SITE_URL}${pathname}`;
 
   return {
     metadataBase: new URL(SITE_URL),

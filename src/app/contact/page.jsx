@@ -437,6 +437,24 @@ export function Contact() {
               Tell us the rooms or areas, the finish you have in mind and your timing. Photos can be sent by email after your first message.
             </p>
           </details>
+          <details>
+            <summary>Do you offer colour consultations before starting?</summary>
+            <p>
+              Yes. Every painting and decorating project includes practical advice on shades, finishes, and durable materials suited to the light and use of each room, whether you are refreshing a single hallway or redecorating an entire family home.
+            </p>
+          </details>
+          <details>
+            <summary>How do you protect furniture and floors during the work?</summary>
+            <p>
+              Before any preparation or painting begins, we carefully cover floors, staircases, worktops, and furniture. At the end of every working day we tidy our tools and leave your home clean, safe, and easy to live in.
+            </p>
+          </details>
+          <details>
+            <summary>Which London and Surrey areas do you visit for quotes?</summary>
+            <p>
+              We cover Richmond, Kew, Sheen, Barnes, Putney, Chelsea, Kensington, Fulham, Chiswick, Wimbledon, Kingston, Twickenham, Paddington, Hampstead, and surrounding areas across Greater London and up to 30 miles outside the M25.
+            </p>
+          </details>
         </div>
       </section>
     </main>

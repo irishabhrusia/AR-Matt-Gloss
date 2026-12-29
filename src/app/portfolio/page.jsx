@@ -280,6 +280,23 @@ export function Portfolio() {
         </div>
       </section>
 
+      {/* Portfolio overview for SEO & client context */}
+      <section style={{ padding: '16px 0 48px' }}>
+        <div className="w" style={{ maxWidth: '880px' }}>
+          <div className="eb">Craftsmanship on every project</div>
+          <h2 style={{ marginBottom: '12px' }}>How we deliver lasting finishes across London and Surrey.</h2>
+          <p className="lead" style={{ marginBottom: '16px' }}>
+            Every project in our portfolio reflects more than 28 years of hands-on painting and decorating experience across period homes, modern apartments, and commercial properties in Greater London and Surrey. From thorough surface preparation, sanding, and priming to crisp cutting-in and durable topcoats, we focus on the details that keep walls, woodwork, and exteriors looking fresh for years.
+          </p>
+          <p style={{ margin: '0 0 12px', color: 'var(--mut)', lineHeight: 1.7 }}>
+            Our interior projects cover living rooms, bedrooms, kitchens, hallways, staircases, and bespoke woodwork finished with trusted brands such as Dulux, Farrow &amp; Ball, Little Greene, Crown, and Johnstone’s. For exterior work, we prepare masonry, front doors, timber fascias, soffits, and metalwork with weather-resistant coatings suited to the British climate.
+          </p>
+          <p style={{ margin: 0, color: 'var(--mut)', lineHeight: 1.7 }}>
+            Looking for a specific finish such as breathable mineral limewash, hand-painted feature walls, or smooth kitchen cabinet spray painting? Browse our full list of <Link href="/services" style={{ color: 'inherit', textDecoration: 'underline' }}>decorating services</Link> or read feedback from homeowners on our <Link href="/testimonials" style={{ color: 'inherit', textDecoration: 'underline' }}>testimonials page</Link>.
+          </p>
+        </div>
+      </section>
+
       {/* Quote section */}
       <section className="portfolio-quote" id="quote">
         <div className="w">
