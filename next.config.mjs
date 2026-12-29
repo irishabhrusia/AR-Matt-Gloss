@@ -65,6 +65,21 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/services/cabinet-refinishing',
+        destination: '/services/spray-painting',
+        permanent: true,
+      },
+      {
+        source: '/services/cabinet-refinishing.html',
+        destination: '/services/spray-painting',
+        permanent: true,
+      },
+      {
+        source: '/services/spray-refinishing',
+        destination: '/services/spray-painting',
+        permanent: true,
+      },
+      {
         source: '/services/:slug.html',
         destination: '/services/:slug',
         permanent: true,

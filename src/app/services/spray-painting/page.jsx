@@ -2,6 +2,5 @@
 import { ServiceDetail } from '@/components/ServiceDetail';
 
 export default function Page() {
-  return <ServiceDetail slug="cabinet-refinishing" />;
+  return <ServiceDetail slug="spray-painting" />;
 }
-  

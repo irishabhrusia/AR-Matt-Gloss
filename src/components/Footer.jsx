@@ -18,7 +18,7 @@ const DEFAULT_FOOTER = {
     { label: 'Exterior Painting', href: '/services/exterior-painting' },
     { label: 'Limewash Specialist', href: '/services/limewash-specialist' },
     { label: 'Decorative Finishes', href: '/services/decorative-finishes' },
-    { label: 'Spray Painting', href: '/services/cabinet-refinishing' },
+    { label: 'Spray Painting', href: '/services/spray-painting' },
     { label: 'Commercial Painting', href: '/services/commercial-painting' },
   ],
   contactHeading: 'Contact us',

@@ -155,8 +155,8 @@ export function MobileMenu({ isOpen, onClose }) {
             Decorative Finishes <span>→</span>
           </Link>
           <Link
-            className={`sm ${path === '/services/cabinet-refinishing' || path === '/services/spray-refinishing' ? 'active' : ''}`}
-            href="/services/cabinet-refinishing"
+            className={`sm ${path === '/services/spray-painting' || path === '/services/cabinet-refinishing' || path === '/services/spray-refinishing' ? 'active' : ''}`}
+            href="/services/spray-painting"
             onClick={onClose}
           >
             Spray Painting <span>→</span>

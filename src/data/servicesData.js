@@ -188,7 +188,7 @@ export const SERVICES = [
     serviceOverviewLabel: 'Geometric pattern wall'
   },
   {
-    slug: 'cabinet-refinishing',
+    slug: 'spray-painting',
     title: 'Spray Painting',
     sub: 'A fresh look for cabinetry',
     desc: 'Transform your kitchen or bathroom with crisp, expertly sprayed cabinet finishes.',

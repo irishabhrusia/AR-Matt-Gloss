@@ -15,8 +15,8 @@ export function getStylesheetForPath(pathname) {
   if (clean.includes('/services/exterior-painting')) return '/assets/css/exterior-painting.css';
   if (clean.includes('/services/limewash-specialist')) return '/assets/css/limewash-specialist.css';
   if (clean.includes('/services/decorative-finishes')) return '/assets/css/decorative-finishes.css';
-  if (clean.includes('/services/cabinet-refinishing') || clean.includes('/services/spray-refinishing')) {
-    return '/assets/css/cabinet-refinishing.css';
+  if (clean.includes('/services/spray-painting') || clean.includes('/services/cabinet-refinishing') || clean.includes('/services/spray-refinishing')) {
+    return '/assets/css/spray-painting.css';
   }
   if (clean.includes('/services/commercial-painting')) return '/assets/css/commercial-painting.css';
 

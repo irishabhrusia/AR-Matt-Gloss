@@ -46,7 +46,7 @@ export function getDefaultServiceDetail(slug) {
     workEyebrow: 'Our work',
     workTitleLine1: 'The difference',
     workTitleEm: 'is in the details.',
-    workSummary: svc.slug === 'cabinet-refinishing'
+    workSummary: svc.slug === 'spray-painting'
       ? 'Real spaces, real transformations. Before and after photos glide automatically every 3 seconds, or enlarge any project photo.'
       : 'Real spaces, real transformations. Slide between before and after results, or enlarge any project photo.',
     workFootNote: 'Thoughtful preparation. A beautiful finish.',

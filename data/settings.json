@@ -87,7 +87,7 @@
       },
       {
         "label": "Spray Painting",
-        "href": "/services/cabinet-refinishing",
+        "href": "/services/spray-painting",
         "_id": "6b03e866052ec8eeee98a3f5"
       },
       {
@@ -236,7 +236,7 @@
     "interior-painting": {
       "title": "Interior Painting"
     },
-    "cabinet-refinishing": {
+    "spray-painting": {
       "photos": [
         {
           "url": "https://res.cloudinary.com/dwsue9s4u/image/upload/v1797488398/ar_matt_gloss/hc5uvul96dwhso7lmzxr.jpg",

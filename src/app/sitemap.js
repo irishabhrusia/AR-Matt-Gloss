@@ -14,12 +14,24 @@ function formatIsoDate(value) {
   return parsed.toISOString().split('T')[0];
 }
 
+const LEGACY_SLUG_MAP = {
+  'cabinet-refinishing': 'spray-painting',
+  'spray-refinishing': 'spray-painting',
+};
+
+function normalizeSlug(raw) {
+  const slug = String(raw || '').trim();
+  if (!slug) return '';
+  return LEGACY_SLUG_MAP[slug] || slug;
+}
+
 function getLocalServicesMap() {
   const map = new Map();
 
   for (const service of SERVICES) {
-    if (service?.slug) {
-      map.set(String(service.slug).trim(), STATIC_LAST_MODIFIED);
+    const slug = normalizeSlug(service?.slug);
+    if (slug) {
+      map.set(slug, STATIC_LAST_MODIFIED);
     }
   }
 
@@ -32,7 +44,7 @@ function getLocalServicesMap() {
 
     for (const item of parsed) {
       if (item && item.slug && item.active !== false) {
-        const slug = String(item.slug).trim();
+        const slug = normalizeSlug(item.slug);
         if (slug) {
           map.set(slug, formatIsoDate(item.updatedAt));
         }
@@ -69,11 +81,9 @@ async function getServiceEntriesMap() {
     const docs = await Promise.race([queryWithTimeout, timeout]);
 
     for (const doc of docs) {
-      if (doc?.slug) {
-        const slug = String(doc.slug).trim();
-        if (slug) {
-          servicesMap.set(slug, formatIsoDate(doc.updatedAt));
-        }
+      const slug = normalizeSlug(doc?.slug);
+      if (slug) {
+        servicesMap.set(slug, formatIsoDate(doc.updatedAt));
       }
     }
   } catch {

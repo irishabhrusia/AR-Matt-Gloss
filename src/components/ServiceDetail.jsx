@@ -248,7 +248,7 @@ export function ServiceDetail({ slug: propSlug }) {
   const serviceSlug = propSlug || params?.slug || params?.serviceSlug;
   const cleanSlug = (serviceSlug || 'interior-painting').replace('.html', '');
 
-  const svc = SERVICES.find((s) => s.slug === cleanSlug || (cleanSlug === 'spray-refinishing' && s.slug === 'cabinet-refinishing')) || SERVICES[0];
+  const svc = SERVICES.find((s) => s.slug === cleanSlug || ((cleanSlug === 'spray-refinishing' || cleanSlug === 'cabinet-refinishing') && s.slug === 'spray-painting')) || SERVICES[0];
 
   usePageStyle(`/assets/css/${svc.slug}.css`);
   useReveal([svc.slug]);
@@ -277,7 +277,7 @@ export function ServiceDetail({ slug: propSlug }) {
   // Related other services
   const { pageData, company } = usePageSettings('serviceDetails', getDefaultServiceDetail(svc.slug), svc.slug);
   const useAutoSlider = [
-    'cabinet-refinishing',
+    'spray-painting',
     'interior-painting',
     'exterior-painting',
     'decorative-finishes',

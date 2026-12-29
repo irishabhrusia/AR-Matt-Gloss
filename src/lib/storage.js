@@ -157,7 +157,7 @@ const SEED_SETTINGS = {
       { label: 'Exterior Painting', href: '/services/exterior-painting' },
       { label: 'Limewash Specialist', href: '/services/limewash-specialist' },
       { label: 'Decorative Finishes', href: '/services/decorative-finishes' },
-      { label: 'Spray Painting', href: '/services/cabinet-refinishing' },
+      { label: 'Spray Painting', href: '/services/spray-painting' },
       { label: 'Commercial Painting', href: '/services/commercial-painting' },
     ],
     contactHeading: 'Contact us',
@@ -256,7 +256,7 @@ const SEED_SERVICES = [
   },
   {
     id: 'SVC-5',
-    slug: 'cabinet-refinishing',
+    slug: 'spray-painting',
     title: 'Spray Painting',
     sub: 'Kitchen units, doors & furniture',
     desc: 'Factory-smooth spray booth finish on existing kitchen cupboards, wardrobes, and bespoke joinery for a brand new kitchen look.',

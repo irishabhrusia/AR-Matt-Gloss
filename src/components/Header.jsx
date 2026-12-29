@@ -110,8 +110,8 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                   Decorative Finishes<span>→</span>
                 </Link>
                 <Link
-                  className={path.includes('cabinet-refinishing') || path.includes('spray-refinishing') ? 'cur' : ''}
-                  href="/services/cabinet-refinishing"
+                  className={path.includes('spray-painting') || path.includes('cabinet-refinishing') || path.includes('spray-refinishing') ? 'cur' : ''}
+                  href="/services/spray-painting"
                   onClick={handleDropdownSelect}
                 >
                   Spray Painting<span>→</span>
