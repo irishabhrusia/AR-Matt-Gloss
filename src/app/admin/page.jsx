@@ -3985,16 +3985,16 @@ export default function AdminDashboard() {
                             const current = Array.isArray(settings?.footer?.locations) && settings.footer.locations.length > 0
                               ? settings.footer.locations
                               : [
-                                  'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                                  'Kensington', 'Chelsea', 'Sloane Square', 'Notting Hill', 'Holland Park', 'Earls Court',
                                   'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
                                   'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
-                                  'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                                  'Baker Street', 'Paddington', 'Holborn', 'City Of London', 'Canary Wharf', 'Maida Vale',
                                   'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
-                                  'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                                  'Barons Court', 'Shepherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
                                   'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
                                   'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
                                   'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
-                                  'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                                  'Finsbury', 'Islington', 'Kilburn', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
                                   'Muswell Hill', 'Southgate', 'Wembley',
                                 ];
                             updateSettingField('footer', 'locations', [...current, val]);
@@ -4012,16 +4012,16 @@ export default function AdminDashboard() {
                           const current = Array.isArray(settings?.footer?.locations) && settings.footer.locations.length > 0
                             ? settings.footer.locations
                             : [
-                                'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                                'Kensington', 'Chelsea', 'Sloane Square', 'Notting Hill', 'Holland Park', 'Earls Court',
                                 'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
                                 'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
-                                'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                                'Baker Street', 'Paddington', 'Holborn', 'City Of London', 'Canary Wharf', 'Maida Vale',
                                 'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
-                                'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                                'Barons Court', 'Shepherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
                                 'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
                                 'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
                                 'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
-                                'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                                'Finsbury', 'Islington', 'Kilburn', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
                                 'Muswell Hill', 'Southgate', 'Wembley',
                               ];
                           updateSettingField('footer', 'locations', [...current, val]);
@@ -4049,16 +4049,16 @@ export default function AdminDashboard() {
                       {(Array.isArray(settings?.footer?.locations)
                         ? settings.footer.locations
                         : [
-                            'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                            'Kensington', 'Chelsea', 'Sloane Square', 'Notting Hill', 'Holland Park', 'Earls Court',
                             'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
                             'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
-                            'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                            'Baker Street', 'Paddington', 'Holborn', 'City Of London', 'Canary Wharf', 'Maida Vale',
                             'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
-                            'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                            'Barons Court', 'Shepherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
                             'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
                             'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
                             'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
-                            'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                            'Finsbury', 'Islington', 'Kilburn', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
                             'Muswell Hill', 'Southgate', 'Wembley',
                           ]
                       ).map((loc, idx, arr) => (
@@ -4197,16 +4197,16 @@ export default function AdminDashboard() {
                       {(Array.isArray(settings?.footer?.locations) && settings.footer.locations.length > 0
                         ? settings.footer.locations
                         : [
-                            'Kensington', 'Chelsea', 'Slone Square', 'Notting Hill', 'Holland Park', 'Earls Court',
+                            'Kensington', 'Chelsea', 'Sloane Square', 'Notting Hill', 'Holland Park', 'Earls Court',
                             'Belgravia', 'Westminster', 'Oxford Street', 'Bond Street', 'Soho', 'Fitzrovia',
                             'Covent Garden', 'Green Park', 'Marble Arch', 'Pimlico', 'Bayswater', 'Marylebone',
-                            'Baker Street', 'Paddington', 'Holbron', 'City Of London', 'Canary Wharf', 'Maida Vale',
+                            'Baker Street', 'Paddington', 'Holborn', 'City Of London', 'Canary Wharf', 'Maida Vale',
                             'St John’s Wood', 'Camden Town', 'Belsize Park', 'Hampstead', 'Fulham', 'Hammersmith',
-                            'Barons Court', 'Sheherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
+                            'Barons Court', 'Shepherd’s Bush', 'Ravenscourt', 'Chiswick', 'Stamford Brook',
                             'Turnham Green', 'Acton', 'Ealing', 'Battersea', 'Clapham', 'Wandsworth', 'Richmond',
                             'Kew', 'Sheen', 'Barnes', 'Putney', 'Petersham', 'Mortlake', 'St Margarets', 'Kingston',
                             'Teddington', 'Hampton', 'Twickenham', 'Wimbledon', 'Golders Green', 'Archway',
-                            'Finsbury', 'Islington', 'Kilbrun', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
+                            'Finsbury', 'Islington', 'Kilburn', 'Willesden', 'Cricklewood', 'Hendon', 'Finchley',
                             'Muswell Hill', 'Southgate', 'Wembley',
                           ]
                       ).map((loc, idx) => (
