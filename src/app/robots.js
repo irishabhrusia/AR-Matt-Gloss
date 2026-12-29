@@ -1,6 +1,4 @@
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://ar-mattandgloss-decorators.com'
-).replace(/\/+$/, '');
+const SITE_URL = 'https://ar-mattandgloss-decorators.com';
 
 export default function robots() {
   return {

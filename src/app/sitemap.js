@@ -1,30 +1,89 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SERVICES } from '@/data/servicesData';
+import { connectToDatabase } from '@/lib/mongodb';
+import Service from '@/lib/models/Service';
 
-const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://ar-mattandgloss-decorators.com'
-).replace(/\/+$/, '');
+const SITE_URL = 'https://ar-mattandgloss-decorators.com';
+const STATIC_LAST_MODIFIED = '2026-12-29';
 
-function getExtraServiceSlugs() {
-  try {
-    const filePath = path.join(process.cwd(), 'data', 'services.json');
-    if (!fs.existsSync(filePath)) return [];
-    const raw = fs.readFileSync(filePath, 'utf8');
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed)) return [];
-    return parsed
-      .filter((item) => item && item.slug && item.active !== false)
-      .map((item) => String(item.slug).trim())
-      .filter(Boolean);
-  } catch {
-    return [];
-  }
+function formatIsoDate(value) {
+  if (!value) return STATIC_LAST_MODIFIED;
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return STATIC_LAST_MODIFIED;
+  return parsed.toISOString().split('T')[0];
 }
 
-export default function sitemap() {
-  const lastModified = new Date();
+function getLocalServicesMap() {
+  const map = new Map();
 
+  for (const service of SERVICES) {
+    if (service?.slug) {
+      map.set(String(service.slug).trim(), STATIC_LAST_MODIFIED);
+    }
+  }
+
+  try {
+    const filePath = path.join(process.cwd(), 'data', 'services.json');
+    if (!fs.existsSync(filePath)) return map;
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return map;
+
+    for (const item of parsed) {
+      if (item && item.slug && item.active !== false) {
+        const slug = String(item.slug).trim();
+        if (slug) {
+          map.set(slug, formatIsoDate(item.updatedAt));
+        }
+      }
+    }
+  } catch {
+    // Keep static fallback entries if local JSON cannot be read
+  }
+
+  return map;
+}
+
+async function getServiceEntriesMap() {
+  const servicesMap = getLocalServicesMap();
+
+  if (!process.env.MONGODB_URI) {
+    return servicesMap;
+  }
+
+  try {
+    const queryWithTimeout = (async () => {
+      const conn = await connectToDatabase();
+      if (!conn) return [];
+      return Service.find({ active: { $ne: false } })
+        .select('slug updatedAt')
+        .maxTimeMS(3000)
+        .lean();
+    })();
+
+    const timeout = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Sitemap MongoDB lookup timed out')), 3000)
+    );
+
+    const docs = await Promise.race([queryWithTimeout, timeout]);
+
+    for (const doc of docs) {
+      if (doc?.slug) {
+        const slug = String(doc.slug).trim();
+        if (slug) {
+          servicesMap.set(slug, formatIsoDate(doc.updatedAt));
+        }
+      }
+    }
+  } catch {
+    // Fall back to static/local service dates if MongoDB is unreachable
+  }
+
+  return servicesMap;
+}
+
+export default async function sitemap() {
   const staticRoutes = [
     { path: '/', changeFrequency: 'weekly', priority: 1.0 },
     { path: '/services', changeFrequency: 'weekly', priority: 0.9 },
@@ -33,12 +92,9 @@ export default function sitemap() {
     { path: '/contact', changeFrequency: 'monthly', priority: 0.8 },
   ];
 
-  const serviceSlugs = new Set([
-    ...SERVICES.map((s) => s.slug).filter(Boolean),
-    ...getExtraServiceSlugs(),
-  ]);
+  const servicesMap = await getServiceEntriesMap();
 
-  const serviceRoutes = Array.from(serviceSlugs).map((slug) => ({
+  const serviceRoutes = Array.from(servicesMap.entries()).map(([slug, lastModified]) => ({
     url: `${SITE_URL}/services/${slug}`,
     lastModified,
     changeFrequency: 'monthly',
@@ -48,7 +104,7 @@ export default function sitemap() {
   return [
     ...staticRoutes.map((route) => ({
       url: `${SITE_URL}${route.path}`,
-      lastModified,
+      lastModified: STATIC_LAST_MODIFIED,
       changeFrequency: route.changeFrequency,
       priority: route.priority,
     })),
