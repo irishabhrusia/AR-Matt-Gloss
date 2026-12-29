@@ -7,32 +7,48 @@ const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://ar-mattandgloss-decorators.com'
 ).replace(/\/+$/, '');
 
-export const metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: 'AR Matt & Gloss Decorators | Make your walls unforgettable',
-  description: 'Professional interior & exterior painting, limewash and spray finishes across London and Surrey. Fully insured, spotlessly tidy.',
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-  openGraph: {
+export async function generateMetadata() {
+  const headersList = await headers();
+  const rawPathname = headersList.get('x-pathname') || '/';
+  const pathname =
+    rawPathname === '/' ? '/' : rawPathname.replace(/\/+$/, '');
+  const isAdmin = pathname.startsWith('/admin');
+  const pageUrl = `${SITE_URL}${pathname === '/' ? '' : pathname}`;
+
+  return {
+    metadataBase: new URL(SITE_URL),
     title: 'AR Matt & Gloss Decorators | Make your walls unforgettable',
     description: 'Professional interior & exterior painting, limewash and spray finishes across London and Surrey. Fully insured, spotlessly tidy.',
-    url: SITE_URL,
-    siteName: 'AR Matt & Gloss Decorators',
-    locale: 'en_GB',
-    type: 'website',
-  },
-  icons: {
-    icon: '/assets/graphics/favicon.svg',
-  },
-};
+    ...(isAdmin
+      ? {}
+      : {
+          alternates: {
+            canonical: pageUrl,
+          },
+        }),
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+      },
+    },
+    openGraph: {
+      title: 'AR Matt & Gloss Decorators | Make your walls unforgettable',
+      description: 'Professional interior & exterior painting, limewash and spray finishes across London and Surrey. Fully insured, spotlessly tidy.',
+      url: pageUrl,
+      siteName: 'AR Matt & Gloss Decorators',
+      locale: 'en_GB',
+      type: 'website',
+    },
+    icons: {
+      icon: '/assets/graphics/favicon.svg',
+    },
+  };
+}
 
 export default async function RootLayout({ children }) {
   const headersList = await headers();
