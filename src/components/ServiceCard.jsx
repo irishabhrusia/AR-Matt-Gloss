@@ -6,6 +6,7 @@ export default function ServiceCard({ svc, isDuplicate = false }) {
   return (
     <Link
       href={svc.slug === 'limewash-specialist' ? '/services/limewash-specialist' : `/services/${svc.slug}`}
+      title={svc.title}
       className={`home-service-card services-marquee-card ${svc.popular ? 'is-popular' : ''}`}
       style={{ background: svc.bg || '#FFFFFF', cursor: 'pointer' }}
       aria-hidden={isDuplicate ? 'true' : undefined}

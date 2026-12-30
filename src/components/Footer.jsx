@@ -137,10 +137,11 @@ export function Footer() {
         {/* 4 Architectural Footer Columns */}
         <div className="site-footer-cols">
           <div>
-            <Link className="logo site-footer-logo" href="/">
+            <Link className="logo site-footer-logo" href="/" title="AR Matt & Gloss Decorators - Home">
               <img
                 src="/assets/images/header-logo.jpg"
                 alt="AR Matt & Gloss Decorators"
+                title="AR Matt & Gloss Decorators"
                 style={{ mixBlendMode: 'multiply' }}
                 onError={(e) => {
                   e.target.onerror = null;
@@ -155,7 +156,7 @@ export function Footer() {
           <div>
             <h4>{data.servicesHeading || 'Services'}</h4>
             {(data.servicesLinks || DEFAULT_FOOTER.servicesLinks).map((link, idx) => (
-              <Link key={idx} href={link.href}>
+              <Link key={idx} href={link.href} title={link.label}>
                 {link.label}
               </Link>
             ))}
@@ -163,10 +164,10 @@ export function Footer() {
 
           <div>
             <h4>{data.contactHeading || 'Contact us'}</h4>
-            {data.phone1 && <a href={`tel:${data.phone1.replace(/\s+/g, '')}`}>{data.phone1}</a>}
-            {data.phone2 && <a href={`tel:${data.phone2.replace(/\s+/g, '')}`}>{data.phone2}</a>}
+            {data.phone1 && <a href={`tel:${data.phone1.replace(/\s+/g, '')}`} title={`Call ${data.phone1}`}>{data.phone1}</a>}
+            {data.phone2 && <a href={`tel:${data.phone2.replace(/\s+/g, '')}`} title={`Call ${data.phone2}`}>{data.phone2}</a>}
             {data.email && (
-              <a href={`mailto:${data.email}`} style={{ wordBreak: 'break-word' }}>
+              <a href={`mailto:${data.email}`} title={`Email ${data.email}`} style={{ wordBreak: 'break-word' }}>
                 {data.email}
               </a>
             )}
@@ -175,6 +176,7 @@ export function Footer() {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.address)}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                title={`View ${data.address} on Google Maps`}
                 aria-label={`${data.address} (opens Google Maps)`}
               >
                 {data.address}
@@ -223,6 +225,7 @@ export function Footer() {
               <Link
                 key={idx}
                 href="/contact"
+                title={`Painters & Decorators in ${loc}`}
                 onClick={() => {
                   if (pathname === '/contact' || pathname === '/contact.html') {
                     window.scrollTo({ top: 0, behavior: 'smooth' });

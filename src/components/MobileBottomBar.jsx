@@ -10,8 +10,8 @@ export function MobileBottomBar() {
 
   return (
     <div className="mb" suppressHydrationWarning>
-      <a className="btn" href={`tel:${String(phone).replace(/\s+/g, '')}`}>Call now</a>
-      <Link className="btn p" href="/contact">Free quote</Link>
+      <a className="btn" href={`tel:${String(phone).replace(/\s+/g, '')}`} title={`Call us on ${phone}`}>Call now</a>
+      <Link className="btn p" href="/contact" title="Get a free quote">Free quote</Link>
     </div>
   );
 }

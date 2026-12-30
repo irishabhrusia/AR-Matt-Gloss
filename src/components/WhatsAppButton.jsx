@@ -48,6 +48,7 @@ export function WhatsAppButton() {
         href={waUrl}
         target="_blank"
         rel="noopener noreferrer"
+        title="Chat with AR Matt & Gloss on WhatsApp"
         aria-label="Chat with AR Matt & Gloss on WhatsApp"
         className="wa-action-btn"
         onMouseEnter={() => setIsHovered(true)}

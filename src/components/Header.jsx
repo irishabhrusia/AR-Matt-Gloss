@@ -58,10 +58,11 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
         }}
       >
       <div className="w">
-        <Link className="logo" href="/" onClick={handleHomeClick}>
+        <Link className="logo" href="/" title="AR Matt & Gloss Decorators - Home" onClick={handleHomeClick}>
           <img
             src="/assets/images/header-logo.jpg"
             alt="AR Matt & Gloss Decorators"
+            title="AR Matt & Gloss Decorators"
             style={{ mixBlendMode: 'multiply' }}
             onError={(e) => {
               e.target.onerror = null;
@@ -71,12 +72,12 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
           <BrandLogo />
         </Link>
         <nav>
-          <Link className={isHome ? 'on' : ''} href="/" onClick={handleHomeClick}>Home</Link>
+          <Link className={isHome ? 'on' : ''} href="/" title="Home" onClick={handleHomeClick}>Home</Link>
           <div
             className={`dd ${dropdownClosed ? 'dd-closed' : ''}`}
             onMouseLeave={() => onResetDropdown?.()}
           >
-            <Link className={isServices ? 'on' : ''} href="/services" onClick={handleDropdownSelect}>
+            <Link className={isServices ? 'on' : ''} href="/services" title="Our Painting & Decorating Services" onClick={handleDropdownSelect}>
               Services <span className="dd-chevron" aria-hidden="true">▾</span>
             </Link>
             <div className="ddm">
@@ -84,6 +85,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                 <Link
                   className={path.includes('interior-painting') ? 'cur' : ''}
                   href="/services/interior-painting"
+                  title="Interior Painting Services"
                   onClick={handleDropdownSelect}
                 >
                   Interior Painting<span>→</span>
@@ -91,6 +93,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                 <Link
                   className={path.includes('exterior-painting') ? 'cur' : ''}
                   href="/services/exterior-painting"
+                  title="Exterior Painting Services"
                   onClick={handleDropdownSelect}
                 >
                   Exterior Painting<span>→</span>
@@ -98,6 +101,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                 <Link
                   className={path.includes('limewash-specialist') ? 'cur' : ''}
                   href="/services/limewash-specialist"
+                  title="Limewash Specialist Services"
                   onClick={handleDropdownSelect}
                 >
                   Limewash Specialist<span>→</span>
@@ -105,6 +109,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                 <Link
                   className={path.includes('decorative-finishes') ? 'cur' : ''}
                   href="/services/decorative-finishes"
+                  title="Decorative Finishes Services"
                   onClick={handleDropdownSelect}
                 >
                   Decorative Finishes<span>→</span>
@@ -112,6 +117,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                 <Link
                   className={path.includes('spray-painting') || path.includes('cabinet-refinishing') || path.includes('spray-refinishing') ? 'cur' : ''}
                   href="/services/spray-painting"
+                  title="Spray Painting Services"
                   onClick={handleDropdownSelect}
                 >
                   Spray Painting<span>→</span>
@@ -119,6 +125,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
                 <Link
                   className={path.includes('commercial-painting') ? 'cur' : ''}
                   href="/services/commercial-painting"
+                  title="Commercial Painting Services"
                   onClick={handleDropdownSelect}
                 >
                   Commercial Painting<span>→</span>
@@ -126,13 +133,13 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
               </div>
             </div>
           </div>
-          <Link className={isPortfolio ? 'on' : ''} href="/portfolio">Portfolio</Link>
-          <Link className={isLimewash ? 'on' : ''} href="/services/limewash-specialist">Limewash</Link>
-          <Link className={isTestimonials ? 'on' : ''} href="/testimonials">Testimonials</Link>
-          <Link className={isContact ? 'on' : ''} href="/contact">Contact</Link>
+          <Link className={isPortfolio ? 'on' : ''} href="/portfolio" title="View Our Portfolio">Portfolio</Link>
+          <Link className={isLimewash ? 'on' : ''} href="/services/limewash-specialist" title="Limewash Specialist">Limewash</Link>
+          <Link className={isTestimonials ? 'on' : ''} href="/testimonials" title="Client Testimonials">Testimonials</Link>
+          <Link className={isContact ? 'on' : ''} href="/contact" title="Contact Us">Contact</Link>
         </nav>
         <div className="hc">
-          <a className="tel" href={`tel:${phone.replace(/\s+/g, '')}`}>
+          <a className="tel" href={`tel:${phone.replace(/\s+/g, '')}`} title={`Call us on ${phone}`}>
             <svg className="i">
               <use href="#ph" />
             </svg>
@@ -141,6 +148,7 @@ export function Header({ menuOpen, setMenuOpen, dropdownClosed, onCloseDropdown,
           <Link
             className="btn p btn-quote"
             href="/contact"
+            title="Get a free quote"
             style={{ background: '#8F9C95', borderColor: '#8F9C95', color: '#FFFFFF' }}
           >
             Get free quote

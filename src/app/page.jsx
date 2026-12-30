@@ -913,7 +913,7 @@ export function Home() {
         <div className="w">
           <div className="home-services-footer rvl">
             <span>Good walls. Good feelings. Great spaces.</span>
-            <Link href="/services" className="home-services-all-link">
+            <Link href="/services" title="See all our services" className="home-services-all-link">
               See all our services <span aria-hidden="true">↗</span>
             </Link>
           </div>
@@ -935,6 +935,7 @@ export function Home() {
               <img
                 src={getImageUrl(homeData.limewash?.image || 'https://images.pexels.com/photos/27522843/pexels-photo-27522843/free-photo-of-studio-with-limewash-textured-walls-and-wood-armchair.jpeg?auto=compress&cs=tinysrgb&w=1350')}
                 alt="Soft neutral walls with natural surface texture in an inspirational interior"
+                title="Limewash textured walls interior finish"
                 onError={(e) => { e.target.style.display = 'none'; }}
                 loading="lazy"
                 decoding="async"
@@ -958,7 +959,7 @@ export function Home() {
               <div><b>{homeData.limewash?.feature2Title || 'Rich in character'}</b><span>{homeData.limewash?.feature2Desc || 'A finish that changes with the light'}</span></div>
               <div><b>{homeData.limewash?.feature3Title || 'Made for your space'}</b><span>{homeData.limewash?.feature3Desc || 'Personalised colours and application'}</span></div>
             </div>
-            <Link className="btn p" href={homeData.limewash?.ctaLink || '/services/limewash-specialist'}>
+            <Link className="btn p" href={homeData.limewash?.ctaLink || '/services/limewash-specialist'} title={homeData.limewash?.ctaText || 'Discover limewash finishes'}>
               {homeData.limewash?.ctaText || 'Discover limewash finishes'}{' '}
               <svg className="i" aria-hidden="true">
                 <use href="#ar" />
@@ -1087,7 +1088,7 @@ export function Home() {
           {/* Continuous Auto-Scrolling Testimonials Marquee with Pause-on-Hover */}
           <TestimonialsMarquee ref={testimonialsMarqueeRef} reviews={displayReviews} />
           <div style={{ textAlign: 'center', marginTop: '22px' }}>
-            <Link className="btn p" href="/testimonials">
+            <Link className="btn p" href="/testimonials" title="Read all testimonials">
               Read all testimonials{' '}
               <svg className="i">
                 <use href="#ar" />
@@ -1096,7 +1097,7 @@ export function Home() {
           </div>
           <p className="tnote">
             Testimonials reproduced in shortened form from the{' '}
-            <a href="https://ar-mattandgloss-decorators.com/testimonials" target="_blank" rel="noopener">
+            <a href="https://ar-mattandgloss-decorators.com/testimonials" title="View testimonials on existing AR Matt & Gloss website" target="_blank" rel="noopener">
               existing company website ↗
             </a>.
           </p>
@@ -1118,6 +1119,7 @@ export function Home() {
                   <svg className="i"><use href="#ph" /></svg>
                   <a
                     href={`tel:${(homeData.contactIntro?.phone || '07309092376').split('/')[0].replace(/\s+/g, '')}`}
+                    title={`Call us on ${(homeData.contactIntro?.phone || '07309 092376').split('/')[0].trim()}`}
                     style={{ color: 'inherit', textDecoration: 'none' }}
                     suppressHydrationWarning
                   >
@@ -1128,6 +1130,7 @@ export function Home() {
                   <svg className="i"><use href="#ml" /></svg>
                   <a
                     href={`mailto:${homeData.contactIntro?.email || 'contact@ar-mattandgloss-decorators.com'}`}
+                    title={`Email ${homeData.contactIntro?.email || 'contact@ar-mattandgloss-decorators.com'}`}
                     style={{ color: 'inherit', textDecoration: 'none' }}
                     suppressHydrationWarning
                   >
