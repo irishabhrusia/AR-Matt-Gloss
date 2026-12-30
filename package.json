@@ -11,8 +11,8 @@
   "dependencies": {
     "cloudinary": "^2.11.0",
     "lucide-react": "^1.82.0",
-    "mongoose": "^9.12.3",
-    "next": "^16.4.6",
+    "mongoose": "^9.13.5",
+    "next": "^16.5.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
