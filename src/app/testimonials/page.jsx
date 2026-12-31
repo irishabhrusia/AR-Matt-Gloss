@@ -312,13 +312,13 @@ export function Testimonials() {
                 {pageData.quoteLead}
               </p>
               <div className="ct">
-                <div>
+                <div suppressHydrationWarning>
                   <svg className="i"><use href="#ph" /></svg>{company.phone1} / {company.phone2}
                 </div>
-                <div>
+                <div suppressHydrationWarning>
                   <svg className="i"><use href="#ml" /></svg>{company.email}
                 </div>
-                <div>
+                <div suppressHydrationWarning>
                   <svg className="i"><use href="#mp" /></svg>{company.address}
                 </div>
               </div>

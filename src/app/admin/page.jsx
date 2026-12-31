@@ -969,7 +969,7 @@ export default function AdminDashboard() {
   ];
 
   const renderLiveBrowserPreview = ({ path = '/', previewTitle = 'Live Website Preview', actionLabel, onAction }) => (
-    <div style={{ position: 'sticky', top: '84px', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 }}>
+    <div className="ar-preview-sticky" style={{ position: 'sticky', top: '84px', display: 'flex', flexDirection: 'column', gap: '12px', minWidth: 0 }}>
       {/* Mockup Toolbar Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -980,7 +980,7 @@ export default function AdminDashboard() {
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', background: '#e2e8f0', padding: '2px', borderRadius: '8px' }}>
             <button
               type="button"
@@ -1085,8 +1085,8 @@ export default function AdminDashboard() {
             <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#f59e0b', display: 'inline-block' }}></span>
             <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10b981', display: 'inline-block' }}></span>
           </div>
-          <div style={{ flex: 1, background: '#0f172a', borderRadius: '6px', padding: '4px 10px', fontSize: '0.72rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span>{`https://ar-mattandgloss-decorators.com${path}`}</span>
+          <div style={{ flex: 1, minWidth: 0, background: '#0f172a', borderRadius: '6px', padding: '4px 10px', fontSize: '0.72rem', color: '#94a3b8', display: 'flex', alignItems: 'center', gap: '6px', overflow: 'hidden' }}>
+            <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{`https://ar-mattandgloss-decorators.com${path}`}</span>
           </div>
           <span style={{ fontSize: '0.68rem', color: '#94a3b8', fontWeight: 700 }}>
             {previewDevice === 'desktop' ? 'DESKTOP 1240px' : 'MOBILE 375px'}
@@ -1432,7 +1432,7 @@ export default function AdminDashboard() {
       <main className="ar-main-area">
         {/* Top Header Row */}
         <header className="ar-top-header admin-topbar">
-          <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+          <div className="ar-header-top-row">
             <button
               type="button"
               className="ar-mobile-menu-btn"
@@ -1742,7 +1742,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* 7-Day Rounded Bars */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '12px', textAlign: 'center' }}>
+                <div className="ar-chart-7day" style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '12px', textAlign: 'center' }}>
                   {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => {
                     const counts = [1, 2, 1, 3, 5, 2, 1];
                     const maxCount = 5;
@@ -1891,7 +1891,7 @@ export default function AdminDashboard() {
                       const badge = getStatusBadge(q.status);
                       return (
                         <tr key={q.id || q._id}>
-                          <td>
+                          <td data-label="Customer">
                             <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                               <div
                                 style={{
@@ -1918,11 +1918,11 @@ export default function AdminDashboard() {
                               </div>
                             </div>
                           </td>
-                          <td style={{ color: '#505050', fontSize: '0.82rem' }}>
+                          <td data-label="Contact" style={{ color: '#505050', fontSize: '0.82rem' }}>
                             <div>{q.phone || '—'}</div>
                             <div style={{ color: '#787878' }}>{q.email || '—'}</div>
                           </td>
-                          <td>
+                          <td data-label="Service / Budget">
                             <div style={{ fontWeight: 700, color: '#505050', fontSize: '0.84rem' }}>
                               {q.service || 'General Painting'}
                             </div>
@@ -1930,10 +1930,10 @@ export default function AdminDashboard() {
                               {q.budget || 'Custom estimate'}
                             </div>
                           </td>
-                          <td style={{ color: '#787878', fontSize: '0.84rem', fontWeight: 600 }}>
+                          <td data-label="Postcode" style={{ color: '#787878', fontSize: '0.84rem', fontWeight: 600 }}>
                             {q.postcode || '—'}
                           </td>
-                          <td>
+                          <td data-label="Status">
                             <span
                               className="ar-pill"
                               style={{ background: badge.bg, color: badge.text }}
@@ -1941,7 +1941,7 @@ export default function AdminDashboard() {
                               {q.status || 'New'}
                             </span>
                           </td>
-                          <td style={{ textAlign: 'right' }}>
+                          <td data-label="Actions" style={{ textAlign: 'right' }}>
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                               <button
                                 type="button"
@@ -1998,7 +1998,7 @@ export default function AdminDashboard() {
         {/* TAB 2: INQUIRIES & LEADS MANAGER                          */}
         {/* ========================================================= */}
         {activeTab === 'inquiries' && (
-          <div style={{ padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '32px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
             {/* Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
@@ -2046,7 +2046,7 @@ export default function AdminDashboard() {
                 placeholder="🔍 Search by customer name, phone, email, or postcode..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                style={{ flex: 1, minWidth: '280px', padding: '11px 16px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '0.88rem' }}
+                style={{ flex: '1 1 220px', minWidth: 0, padding: '11px 16px', borderRadius: '10px', border: '1px solid #cbd5e1', background: '#ffffff', fontSize: '0.88rem' }}
               />
               <select
                 value={serviceFilter}
@@ -2064,8 +2064,8 @@ export default function AdminDashboard() {
             </div>
 
             {/* Inquiries Table */}
-            <div style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
+            <div className="ar-table-container" style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', boxShadow: '0 2px 8px rgba(0,0,0,0.02)' }}>
+              <table className="ar-table" style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left', fontSize: '0.86rem' }}>
                 <thead>
                   <tr style={{ background: '#f8fafc', borderBottom: '1px solid #e2e8f0', color: '#64748b', fontSize: '0.75rem', fontWeight: 800, textTransform: 'uppercase' }}>
                     <th style={{ padding: '14px 20px' }}>Customer</th>
@@ -2088,23 +2088,23 @@ export default function AdminDashboard() {
                       const badge = getStatusBadge(q.status);
                       return (
                         <tr key={q.id || q._id} style={{ borderBottom: '1px solid #f1f5f9' }}>
-                          <td style={{ padding: '16px 20px' }}>
+                          <td data-label="Customer" style={{ padding: '16px 20px' }}>
                             <div style={{ fontWeight: 800, color: '#505050' }}>{q.name}</div>
                             <div style={{ fontSize: '0.75rem', color: '#787878' }}>{q.email || 'No email provided'}</div>
                           </td>
-                          <td style={{ padding: '16px 16px', color: '#505050', fontWeight: 600 }}>
+                          <td data-label="Phone" style={{ padding: '16px 16px', color: '#505050', fontWeight: 600 }}>
                             <a href={`tel:${q.phone}`} style={{ color: '#12251F', textDecoration: 'none' }}>
                               {q.phone}
                             </a>
                           </td>
-                          <td style={{ padding: '16px 16px' }}>
+                          <td data-label="Service / Budget" style={{ padding: '16px 16px' }}>
                             <div style={{ fontWeight: 700, color: '#505050' }}>{q.service || 'Painting'}</div>
                             <div style={{ fontSize: '0.75rem', color: '#787878', fontWeight: 700 }}>{q.budget || 'Custom Quote'}</div>
                           </td>
-                          <td style={{ padding: '16px 16px', color: '#475569', fontWeight: 600 }}>
+                          <td data-label="Postcode" style={{ padding: '16px 16px', color: '#475569', fontWeight: 600 }}>
                             {q.postcode || '—'}
                           </td>
-                          <td style={{ padding: '16px 16px' }}>
+                          <td data-label="Status" style={{ padding: '16px 16px' }}>
                             <select
                               value={q.status || 'New'}
                               onChange={(e) => handleStatusChange(q.id || q._id, e.target.value)}
@@ -2116,7 +2116,7 @@ export default function AdminDashboard() {
                               <option value="Booked">● Booked</option>
                             </select>
                           </td>
-                          <td style={{ padding: '16px 20px', textAlign: 'right' }}>
+                          <td data-label="Actions" style={{ padding: '16px 20px', textAlign: 'right' }}>
                             <div style={{ display: 'inline-flex', gap: '8px' }}>
                               <button
                                 onClick={() => setSelectedLead(q)}
@@ -2147,7 +2147,7 @@ export default function AdminDashboard() {
         {/* TAB 3: SERVICES CATALOG & SUB-PAGE MANAGERS               */}
         {/* ========================================================= */}
         {activeTab === 'services' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
             {selectedServiceSlug ? (() => {
               const subMeta = serviceSubPages.find((sp) => sp.slug === selectedServiceSlug);
@@ -2192,7 +2192,7 @@ export default function AdminDashboard() {
                   </div>
 
                   {/* Split Screen Layout: Left Form Controls, Right Live Browser Preview */}
-                  <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
+                  <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                       {selectedServiceSlug === 'limewash-specialist' ? (
                         <LimewashPageEditor
@@ -2267,7 +2267,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Split Screen Layout: Left Service Section Cards, Right 1:1 Browser Preview */}
-                <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
+                <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                     {services.map((svc, idx) => (
                       <div
@@ -2299,7 +2299,7 @@ export default function AdminDashboard() {
                         </div>
 
                         {/* Section Content Row */}
-                        <div style={{ display: 'grid', gridTemplateColumns: '116px 1fr', gap: '16px', alignItems: 'start' }}>
+                        <div className="ar-service-card-grid" style={{ display: 'grid', gridTemplateColumns: '116px 1fr', gap: '16px', alignItems: 'start' }}>
                           <div style={{ height: '88px', borderRadius: '10px', overflow: 'hidden', border: '1px solid #e2e8f0', background: '#f8fafc' }}>
                             <img
                               src={svc.heroImage || 'https://horizons-cdn.hostinger.com/f595585e-4a4f-4dfc-a114-05631f9697b2/bfda9f33af15cb04141cba80a461381f.jpg'}
@@ -2390,7 +2390,7 @@ export default function AdminDashboard() {
         {/* TAB 4: PORTFOLIO & PROJECTS MANAGER                       */}
         {/* ========================================================= */}
         {activeTab === 'portfolio' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
             {/* Top Action Ribbon */}
             <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
@@ -2434,7 +2434,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
+            <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
               <PortfolioPageEditor
                 settings={settings}
                 setSettings={setSettings}
@@ -2449,7 +2449,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Filter pills */}
-            <div style={{ display: 'flex', gap: '10px' }}>
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
               {['All', 'Interior', 'Exterior'].map((cat) => (
                 <button
                   key={cat}
@@ -2477,7 +2477,7 @@ export default function AdminDashboard() {
                 .filter((p) => portfolioFilter === 'All' || p.category === portfolioFilter)
                 .map((prj) => (
                   <div key={prj.id || prj._id} style={{ background: '#ffffff', borderRadius: '14px', border: '1px solid #e2e8f0', overflow: 'hidden', boxShadow: '0 2px 8px rgba(0,0,0,0.02)', display: 'flex', flexDirection: 'column' }}>
-                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', height: '140px', background: '#0f172a' }}>
+                    <div className="ar-keep-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', height: '140px', background: '#0f172a' }}>
                       <div style={{ position: 'relative', overflow: 'hidden' }}>
                         <img src={prj.imgBefore || prj.imgAfter} alt="Before" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                         <span style={{ position: 'absolute', bottom: '6px', left: '6px', background: 'rgba(0,0,0,0.7)', color: '#ffffff', fontSize: '0.65rem', fontWeight: 800, padding: '2px 6px', borderRadius: '4px' }}>
@@ -2562,7 +2562,7 @@ export default function AdminDashboard() {
         {/* TAB 5: CUSTOMER REVIEWS / TESTIMONIALS                    */}
         {/* ========================================================= */}
         {activeTab === 'reviews' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
             {/* Top Action Ribbon */}
             <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
@@ -2606,7 +2606,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
+            <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
               <TestimonialsPageEditor
                 settings={settings}
                 setSettings={setSettings}
@@ -2691,11 +2691,11 @@ export default function AdminDashboard() {
         {/* TAB 6: HOME PAGE MANAGER (ALL 8 SECTIONS DYNAMIC HUB)     */}
         {/* ========================================================= */}
         {(activeTab === 'home' || activeTab === 'hero') && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
             {/* Top Action Ribbon */}
             <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                 <button
                   onClick={() => setActiveTab('dashboard')}
                   style={{ background: 'none', border: 'none', color: '#64748b', fontSize: '0.85rem', fontWeight: 700, cursor: 'pointer' }}
@@ -2711,7 +2711,7 @@ export default function AdminDashboard() {
                   (Dynamic Manager for All 8 Active Home Sections)
                 </span>
               </div>
-              <div style={{ display: 'flex', gap: '10px' }}>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
                 <a
                   href="/#home"
                   target="_blank"
@@ -2762,7 +2762,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Split Screen Layout: Left Form Controls, Right Live Browser Preview */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
+            <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
 
               {/* LEFT SIDE: Section Form Editors */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -3680,7 +3680,7 @@ export default function AdminDashboard() {
         {/* TAB 8: FOOTER MANAGER (4 COLUMNS + LIVE PREVIEW)          */}
         {/* ========================================================= */}
         {activeTab === 'footer' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
             <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #E5E7EB', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -3704,7 +3704,7 @@ export default function AdminDashboard() {
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.05fr', gap: '24px', alignItems: 'start' }}>
+            <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: '1fr 1.05fr', gap: '24px', alignItems: 'start' }}>
 
               {/* Left Side: All 4 Footer Columns + Bottom Bar */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
@@ -4105,14 +4105,14 @@ export default function AdminDashboard() {
               </div>
 
               {/* Right Side: Light-Grey 4-Column Editorial Footer Live Preview */}
-              <div style={{ position: 'sticky', top: '84px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div className="ar-preview-sticky" style={{ position: 'sticky', top: '84px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ background: '#F4F5F4', borderRadius: '16px', padding: '24px 22px 18px', color: '#505050', border: '1px solid #E5E7EB', boxShadow: '0 8px 24px rgba(0,0,0,0.06)' }}>
                   <div style={{ fontSize: '0.66rem', fontWeight: 800, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#787878', marginBottom: '14px' }}>
                     Live 4-Column Footer Preview
                   </div>
 
                   {/* 4 Columns matching public Footer */}
-                  <div style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr 1.1fr 1fr', gap: '14px', alignItems: 'start', fontSize: '0.72rem' }}>
+                  <div className="ar-footer-preview-grid" style={{ display: 'grid', gridTemplateColumns: '1.35fr 1fr 1.1fr 1fr', gap: '14px', alignItems: 'start', fontSize: '0.72rem' }}>
                     {/* Col 1: Brand & About */}
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '8px' }}>
@@ -4186,6 +4186,7 @@ export default function AdminDashboard() {
                       {settings?.footer?.locationsHeading || 'London Locations'}
                     </h5>
                     <div
+                      className="ar-footer-locations-grid"
                       style={{
                         display: 'grid',
                         gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
@@ -4246,7 +4247,7 @@ export default function AdminDashboard() {
         {/* TAB 9: GLOBAL SITE SETTINGS & CONTACT                     */}
         {/* ========================================================= */}
         {activeTab === 'settings' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
 
             <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
@@ -4283,7 +4284,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Settings Sections */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.95fr', gap: '24px', alignItems: 'start' }}>
+            <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.95fr', gap: '24px', alignItems: 'start' }}>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
 
@@ -4404,7 +4405,7 @@ export default function AdminDashboard() {
         {/* TAB 10: LIMEWASH PAGE MANAGER                             */}
         {/* ========================================================= */}
         {activeTab === 'limewash' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
             <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
                 <button
@@ -4439,7 +4440,7 @@ export default function AdminDashboard() {
               </div>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
+            <div className="ar-split-layout" style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '24px', alignItems: 'start' }}>
               <LimewashPageEditor
                 settings={settings}
                 setSettings={setSettings}
@@ -4460,7 +4461,7 @@ export default function AdminDashboard() {
         {/* TAB 11: ADMIN MANAGER (USERNAME & PASSWORD)               */}
         {/* ========================================================= */}
         {activeTab === 'admin-manager' && (
-          <div style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
+          <div className="ar-tab-pad" style={{ padding: '28px 36px', display: 'flex', flexDirection: 'column', gap: '22px' }}>
             {/* Top Action Ribbon */}
             <div style={{ background: '#ffffff', padding: '16px 24px', borderRadius: '14px', border: '1px solid #e2e8f0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '14px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
@@ -4641,7 +4642,7 @@ export default function AdminDashboard() {
       {/* ========================================================= */}
       {selectedLead && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', justifyContent: 'flex-end', backdropFilter: 'blur(2px)' }}>
-          <div style={{ width: '480px', maxWidth: '100%', background: '#ffffff', height: '100%', padding: '32px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', boxShadow: '-8px 0 24px rgba(0,0,0,0.1)' }}>
+          <div className="ar-lead-drawer" style={{ width: '480px', maxWidth: '100%', background: '#ffffff', height: '100%', padding: '32px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: '20px', boxShadow: '-8px 0 24px rgba(0,0,0,0.1)' }}>
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #F1F3F2', paddingBottom: '16px' }}>
               <div>
@@ -4657,7 +4658,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Quick Actions */}
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+            <div className="ar-keep-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
               <a
                 href={`tel:${selectedLead.phone}`}
                 style={{ padding: '10px', borderRadius: '8px', background: '#f0fdf4', color: '#16a34a', border: '1px solid #bbf7d0', textAlign: 'center', textDecoration: 'none', fontWeight: 700, fontSize: '0.84rem' }}
@@ -4702,7 +4703,7 @@ export default function AdminDashboard() {
             {/* Change Status */}
             <div>
               <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>Update Pipeline Status</label>
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '8px' }}>
+              <div className="ar-keep-2col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginTop: '8px' }}>
                 {['New', 'Contacted', 'Quote Sent', 'Booked'].map((st) => (
                   <button
                     key={st}
@@ -4734,7 +4735,7 @@ export default function AdminDashboard() {
       {/* ========================================================= */}
       {showServiceModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ width: '560px', maxWidth: '100%', background: '#ffffff', borderRadius: '16px', padding: '28px', maxHeight: '90vh', overflowY: 'auto' }}>
+          <div className="ar-modal-card" style={{ width: '560px', maxWidth: '100%', background: '#ffffff', borderRadius: '16px', padding: '28px', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
                 {editingService ? 'Edit Service' : 'Add New Service'}
@@ -4799,7 +4800,7 @@ export default function AdminDashboard() {
       {/* ========================================================= */}
       {showPortfolioModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ width: '520px', maxWidth: '100%', background: '#ffffff', borderRadius: '16px', padding: '28px', maxHeight: '90vh', overflowY: 'auto' }}>
+          <div className="ar-modal-card" style={{ width: '520px', maxWidth: '100%', background: '#ffffff', borderRadius: '16px', padding: '28px', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
                 {editingPortfolio ? 'Edit Project' : 'Add Portfolio Project'}
@@ -4867,7 +4868,7 @@ export default function AdminDashboard() {
       {/* ========================================================= */}
       {showReviewModal && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 100, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '20px' }}>
-          <div style={{ width: '520px', maxWidth: '100%', background: '#ffffff', borderRadius: '16px', padding: '28px', maxHeight: '90vh', overflowY: 'auto' }}>
+          <div className="ar-modal-card" style={{ width: '520px', maxWidth: '100%', background: '#ffffff', borderRadius: '16px', padding: '28px', maxHeight: '90vh', overflowY: 'auto' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
                 {editingReview ? 'Edit Review' : 'Add Customer Review'}
@@ -4895,7 +4896,7 @@ export default function AdminDashboard() {
               <div>
                 <label style={{ fontSize: '0.76rem', fontWeight: 700, color: '#475569', display: 'block', marginBottom: '6px' }}>Star Rating</label>
                 <input type="hidden" name="rating" value={reviewRating} />
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' }}>
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}

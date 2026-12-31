@@ -620,9 +620,9 @@ export function ServiceDetail({ slug: propSlug }) {
                 {pageData.quoteLead}
               </p>
               <div className="ct">
-                <div><svg className="i"><use href="#ph" /></svg>{company.phone1} / {company.phone2}</div>
-                <div><svg className="i"><use href="#ml" /></svg>{company.email}</div>
-                <div><svg className="i"><use href="#mp" /></svg>{company.address}</div>
+                <div suppressHydrationWarning><svg className="i"><use href="#ph" /></svg>{company.phone1} / {company.phone2}</div>
+                <div suppressHydrationWarning><svg className="i"><use href="#ml" /></svg>{company.email}</div>
+                <div suppressHydrationWarning><svg className="i"><use href="#mp" /></svg>{company.address}</div>
               </div>
             </div>
 

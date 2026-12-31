@@ -206,7 +206,7 @@ nav>a.on:after,
 
 @media (max-width: 980px) {
 
-  nav,
+  nav:not(.admin-sidebar-nav),
   .tel,
   .hc .btn {
     display: none !important;

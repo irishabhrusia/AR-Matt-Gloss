@@ -1,5 +1,6 @@
 const nextConfig = {
   reactStrictMode: false,
+  allowedDevOrigins: ['4fzzcv5v-3000.inc1.devtunnels.ms', '*.devtunnels.ms'],
   typescript: {
     ignoreBuildErrors: true,
   },
